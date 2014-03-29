@@ -1,8 +1,7 @@
 Version: 1
-Previous: 58a1c424d29f6d945f754a488a24e7f646c7e0b4
-Head: 921ce5bce85a38bee7a6bcd3013b19ef0528895a
+Previous: 3057478cd3778b10182a550bafc536ff71009ecf
+Head: e779e53da9e8bf6e3047427ae411d938f29aa7bf
 Applied:
-  autofs-5.0.9-fix-assignment-in.patch: 896de2431f9f9d17313f6ff0d30fde71b9e46da5
-  refresh-temp: 921ce5bce85a38bee7a6bcd3013b19ef0528895a
+  autofs-5.0.9-fix-assignment-in.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
 Unapplied:
 Hidden:
