@@ -5,6 +5,8 @@ Date:   2014-03-31 09:46:02 +0800
 
 autofs-5.0.9 - add serialization to sasl init
 
+Attempt to resolve crash in sasl initialization.
+
 
 ---
 
