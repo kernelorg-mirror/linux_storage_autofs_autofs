@@ -1,0 +1,10 @@
+Bottom: 5aae4b46bd4e32a75dbb5e04cd7f5552e25e0250
+Top:    5aae4b46bd4e32a75dbb5e04cd7f5552e25e0250
+Author: Ian Kent <ikent@redhat.com>
+Date:   2014-03-31 10:42:10 +0800
+
+Refresh of autofs-5.0.9-add-serialization-to-sasl-init.patch
+
+---
+
+
