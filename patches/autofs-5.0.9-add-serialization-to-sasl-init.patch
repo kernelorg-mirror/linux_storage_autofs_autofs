@@ -1,0 +1,11 @@
+Bottom: 0a94acbf0c6d3acd375679154fa4f12108f362d9
+Top:    0a94acbf0c6d3acd375679154fa4f12108f362d9
+Author: Ian Kent <ikent@redhat.com>
+Date:   2014-03-31 09:46:02 +0800
+
+autofs-5.0.9 - add serialization to sasl init
+
+
+---
+
+
