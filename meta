@@ -1,9 +1,8 @@
 Version: 1
-Previous: 739918bf39d8daec81809cd61ff929be45a9fba8
-Head: d07804c70b3fad3226f413685315915ecb2e6ec9
+Previous: cf8a2481286c7af5a71e0c60c758433a9b36f2b4
+Head: f15dcc478dbf7c85adae10486d9f9c913ea03917
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-add-serialization-to-sasl-init.patch: f15dcc478dbf7c85adae10486d9f9c913ea03917
-  refresh-temp: d07804c70b3fad3226f413685315915ecb2e6ec9
 Unapplied:
 Hidden:
