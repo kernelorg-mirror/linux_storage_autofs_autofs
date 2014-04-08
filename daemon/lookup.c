@@ -1216,9 +1216,10 @@ void lookup_prune_one_cache(struct autofs_point *ap, struct mapent_cache *mc, ti
 
 		if (valid)
 			cache_delete(mc, key);
-		else if (me->status)
+		else if (this->status) {
+			cache_unlock(mc);
 			goto next;
-		else if (!is_mounted(_PROC_MOUNTS, path, MNTS_AUTOFS)) {
+		 } else if (!is_mounted(_PROC_MOUNTS, path, MNTS_AUTOFS)) {
 			dev_t devid = ap->dev;
 			status = CHE_FAIL;
 			if (ap->type == LKP_DIRECT)
