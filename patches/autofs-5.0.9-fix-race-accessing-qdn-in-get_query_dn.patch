@@ -5,6 +5,11 @@ Date:   2014-04-08 12:04:43 +0800
 
 autofs-5.0.9 - fix race accessing qdn in get_query_dn()
 
+Fix a couple of obvious problems in get_query_dn().
+
+First, check dn is not NULL before attempting to duplicate it.
+And also protect the update of qdn in the context by a mutex.
+
 
 ---
 
