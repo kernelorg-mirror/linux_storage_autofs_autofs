@@ -1,0 +1,31 @@
+Bottom: 6895e033607120213df6b45a0fb37c4d0ab3e39f
+Top:    2b1bce196371422d28c8b3ae2be4151c58954413
+Author: Ian Kent <raven@themaw.net>
+Date:   2014-04-08 11:52:44 +0800
+
+Refresh of autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch
+
+---
+
+diff --git a/daemon/lookup.c b/daemon/lookup.c
+index 04534b8..96cac37 100644
+--- a/daemon/lookup.c
++++ b/daemon/lookup.c
+@@ -671,7 +671,7 @@ int lookup_ghost(struct autofs_point *ap, const char *root)
+ 			/*
+ 			 * Map entries that have been created in the cache
+ 			 * due to a negative lookup but don't exist in the
+-			 * map source shoun't have directories created.
++			 * map source shouldn't have directories created.
+ 			 * me->status of negative entries that are present
+ 			 * in the map source will have me->status set to 0
+ 			 * in lookup_prune_one_cache().
+@@ -1215,6 +1215,8 @@ void lookup_prune_one_cache(struct autofs_point *ap, struct mapent_cache *mc, ti
+ 
+ 		if (valid)
+ 			cache_delete(mc, key);
++		else if (me->status)
++			goto next;
+ 		else if (!is_mounted(_PROC_MOUNTS, path, MNTS_AUTOFS)) {
+ 			dev_t devid = ap->dev;
+ 			status = CHE_FAIL;
