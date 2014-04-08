@@ -671,7 +671,7 @@ int lookup_ghost(struct autofs_point *ap, const char *root)
 			/*
 			 * Map entries that have been created in the cache
 			 * due to a negative lookup but don't exist in the
-			 * map source shoun't have directories created. 
+			 * map source shoun't have directories created.
 			 * me->status of negative entries that are present
 			 * in the map source will have me->status set to 0
 			 * in lookup_prune_one_cache().
