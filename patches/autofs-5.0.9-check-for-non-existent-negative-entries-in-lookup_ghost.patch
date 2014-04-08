@@ -1,5 +1,5 @@
 Bottom: 5aae4b46bd4e32a75dbb5e04cd7f5552e25e0250
-Top:    2b1bce196371422d28c8b3ae2be4151c58954413
+Top:    9edea575675f1719c5ac5e433d39683a497f55e7
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-04-08 11:26:11 +0800
 
@@ -22,14 +22,13 @@ on the next map read.
 ---
 
 diff --git a/daemon/lookup.c b/daemon/lookup.c
-index d6d9af9..96cac37 100644
+index d6d9af9..d662bdb 100644
 --- a/daemon/lookup.c
 +++ b/daemon/lookup.c
-@@ -668,9 +668,19 @@ int lookup_ghost(struct autofs_point *ap, const char *root)
+@@ -668,6 +668,17 @@ int lookup_ghost(struct autofs_point *ap, const char *root)
  		cache_readlock(mc);
  		me = cache_enumerate(mc, NULL);
  		while (me) {
--			if (!strcmp(me->key, "*"))
 +			/*
 +			 * Map entries that have been created in the cache
 +			 * due to a negative lookup but don't exist in the
@@ -39,14 +38,12 @@ index d6d9af9..96cac37 100644
 +			 * in lookup_prune_one_cache().
 +			 */
 +			if (me->status && !me->mapent)
++				goto next;
++
+ 			if (!strcmp(me->key, "*"))
  				goto next;
  
-+			if (!strcmp(me->key, "*"))
-+
- 			if (*me->key == '/') {
- 				/* It's a busy multi-mount - leave till next time */
- 				if (list_empty(&me->multi_list))
-@@ -1205,6 +1215,8 @@ void lookup_prune_one_cache(struct autofs_point *ap, struct mapent_cache *mc, ti
+@@ -1205,6 +1216,8 @@ void lookup_prune_one_cache(struct autofs_point *ap, struct mapent_cache *mc, ti
  
  		if (valid)
  			cache_delete(mc, key);
