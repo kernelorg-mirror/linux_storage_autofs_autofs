@@ -1,0 +1,26 @@
+Bottom: 9fd356866e45e09c38f97e3d8393373e1f981a69
+Top:    a6d3e673ae81345cf934471ebbe345ce53d0b9d0
+Author: Ian Kent <raven@themaw.net>
+Date:   2014-04-08 13:52:09 +0800
+
+Refresh of autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch
+
+---
+
+diff --git a/daemon/lookup.c b/daemon/lookup.c
+index d662bdb..3665fca 100644
+--- a/daemon/lookup.c
++++ b/daemon/lookup.c
+@@ -1216,9 +1216,10 @@ void lookup_prune_one_cache(struct autofs_point *ap, struct mapent_cache *mc, ti
+ 
+ 		if (valid)
+ 			cache_delete(mc, key);
+-		else if (me->status)
++		else if (this->status) {
++			cache_unlock(mc);
+ 			goto next;
+-		else if (!is_mounted(_PROC_MOUNTS, path, MNTS_AUTOFS)) {
++		 } else if (!is_mounted(_PROC_MOUNTS, path, MNTS_AUTOFS)) {
+ 			dev_t devid = ap->dev;
+ 			status = CHE_FAIL;
+ 			if (ap->type == LKP_DIRECT)
