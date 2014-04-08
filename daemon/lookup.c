@@ -668,8 +668,18 @@ int lookup_ghost(struct autofs_point *ap, const char *root)
 		cache_readlock(mc);
 		me = cache_enumerate(mc, NULL);
 		while (me) {
-			if (!strcmp(me->key, "*"))
+			/*
+			 * Map entries that have been created in the cache
+			 * due to a negative lookup but don't exist in the
+			 * map source shoun't have directories created. 
+			 * me->status of negative entries that are present
+			 * in the map source will have me->status set to 0
+			 * in lookup_prune_one_cache().
+			 */
+			if (me->status && !me->mapent)
 				goto next;
+
+			if (!strcmp(me->key, "*"))
 
 			if (*me->key == '/') {
 				/* It's a busy multi-mount - leave till next time */
