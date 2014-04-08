@@ -1,5 +1,5 @@
 Bottom: 5aae4b46bd4e32a75dbb5e04cd7f5552e25e0250
-Top:    6895e033607120213df6b45a0fb37c4d0ab3e39f
+Top:    2b1bce196371422d28c8b3ae2be4151c58954413
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-04-08 11:26:11 +0800
 
@@ -22,7 +22,7 @@ on the next map read.
 ---
 
 diff --git a/daemon/lookup.c b/daemon/lookup.c
-index d6d9af9..04534b8 100644
+index d6d9af9..96cac37 100644
 --- a/daemon/lookup.c
 +++ b/daemon/lookup.c
 @@ -668,9 +668,19 @@ int lookup_ghost(struct autofs_point *ap, const char *root)
@@ -33,7 +33,7 @@ index d6d9af9..04534b8 100644
 +			/*
 +			 * Map entries that have been created in the cache
 +			 * due to a negative lookup but don't exist in the
-+			 * map source shoun't have directories created.
++			 * map source shouldn't have directories created.
 +			 * me->status of negative entries that are present
 +			 * in the map source will have me->status set to 0
 +			 * in lookup_prune_one_cache().
@@ -46,3 +46,12 @@ index d6d9af9..04534b8 100644
  			if (*me->key == '/') {
  				/* It's a busy multi-mount - leave till next time */
  				if (list_empty(&me->multi_list))
+@@ -1205,6 +1215,8 @@ void lookup_prune_one_cache(struct autofs_point *ap, struct mapent_cache *mc, ti
+ 
+ 		if (valid)
+ 			cache_delete(mc, key);
++		else if (me->status)
++			goto next;
+ 		else if (!is_mounted(_PROC_MOUNTS, path, MNTS_AUTOFS)) {
+ 			dev_t devid = ap->dev;
+ 			status = CHE_FAIL;
