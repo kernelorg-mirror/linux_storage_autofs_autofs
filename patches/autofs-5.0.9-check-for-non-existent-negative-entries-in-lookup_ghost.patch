@@ -5,7 +5,11 @@ Date:   2014-04-08 11:26:11 +0800
 
 autofs-5.0.9 - check for non existent negative entries in lookup_ghost()
 
-
+Map entries that have been created in the cache due to a negative lookup
+but don't exist in the map source shouldn't have directories created.
+me->status of negative entries that are present
+in the map source will have me->status set to 0
+in lookup_prune_one_cache().
 
 
 ---
