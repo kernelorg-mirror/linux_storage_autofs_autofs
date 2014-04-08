@@ -680,6 +680,7 @@ int lookup_ghost(struct autofs_point *ap, const char *root)
 				goto next;
 
 			if (!strcmp(me->key, "*"))
+				goto next;
 
 			if (*me->key == '/') {
 				/* It's a busy multi-mount - leave till next time */
