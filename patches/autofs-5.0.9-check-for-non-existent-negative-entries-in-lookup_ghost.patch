@@ -12,6 +12,8 @@ This can be detected by checking me->status. For negative entries that
 are present in the map source me->status will have been set to 0 in
 lookup_prune_one_cache() so we can use that.
 
+Negavive entries that have been created in the same second as the map
+read should be
 There is a small race window for negavive entries that have been created
 in the same second as the map read but all we can only deal with that
 on the next map read.
