@@ -1,5 +1,5 @@
 Bottom: d41ea0f8c1b635d7f10f32e3b90dd4178582d47e
-Top:    a6d3e673ae81345cf934471ebbe345ce53d0b9d0
+Top:    edc7eeb6c4c9166e43a501aa7705dae6b5ecaa09
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-04-08 11:26:11 +0800
 
@@ -18,6 +18,18 @@ me->status > 0 and so will also be skipped by lookup_ghost().
 
 ---
 
+diff --git a/CHANGELOG b/CHANGELOG
+index cb63e22..65ebe09 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -1,6 +1,7 @@
+ ??/??/2014 autofs-5.0.10
+ ========================
+ - fix mistake in assignment.
++- check for non existent negative entries in lookup_ghost().
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
 diff --git a/daemon/lookup.c b/daemon/lookup.c
 index d6d9af9..3665fca 100644
 --- a/daemon/lookup.c
