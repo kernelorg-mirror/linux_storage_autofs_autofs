@@ -1,0 +1,21 @@
+Bottom: a6d3e673ae81345cf934471ebbe345ce53d0b9d0
+Top:    edc7eeb6c4c9166e43a501aa7705dae6b5ecaa09
+Author: Ian Kent <raven@themaw.net>
+Date:   2014-04-13 18:08:38 +0800
+
+Refresh of autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch
+
+---
+
+diff --git a/CHANGELOG b/CHANGELOG
+index cb63e22..65ebe09 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -1,6 +1,7 @@
+ ??/??/2014 autofs-5.0.10
+ ========================
+ - fix mistake in assignment.
++- check for non existent negative entries in lookup_ghost().
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
