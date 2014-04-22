@@ -130,8 +130,8 @@ OPTNTOUT	(-n{OPTWS}|-n{OPTWS}={OPTWS}|--negative-timeout{OPTWS}|--negative-timeo
 <INITIAL>{
 	{NL} | 
 	\x00 {
+		BEGIN(INITIAL);
 		if (optr != buff) {
-			BEGIN(INITIAL);
 			*optr = '\0';
 			strcpy(master_lval.strtype, buff);
 			return NILL;
