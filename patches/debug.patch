@@ -1,5 +1,5 @@
 Bottom: edc7eeb6c4c9166e43a501aa7705dae6b5ecaa09
-Top:    878d82ec6494bd8f5a63eca6b35fa4ae84c5282d
+Top:    68f4ad1176f8cb916ad4e1451cf95d97c658b0d7
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-04-22 10:03:07 +0800
 
@@ -30,10 +30,18 @@ index 11caf5b..3fa99f2 100644
  		local_free_vars();
  		return 0;
 diff --git a/lib/master_tok.l b/lib/master_tok.l
-index a55cc76..f3dfd1c 100644
+index a55cc76..e54b490 100644
 --- a/lib/master_tok.l
 +++ b/lib/master_tok.l
-@@ -467,6 +467,8 @@ int my_yyinput(char *buffer, int max_size)
+@@ -448,6 +448,7 @@ void master_set_scan_buffer(const char *buffer)
+ 	 * need for 2 NULLS when parsing in memeory buffers).
+ 	 */
+ 	line_lim = line + strlen(buffer) + 1;
++	debug(LOGOPT_ANY, "buff %s", buf);
+ }
+ 
+ #define min(a,b) (((a) < (b)) ? (a) : (b))
+@@ -467,6 +468,8 @@ int my_yyinput(char *buffer, int max_size)
  
  void master_set_scan_buffer(const char *buffer)
  {
