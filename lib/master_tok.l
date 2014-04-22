@@ -439,6 +439,8 @@ void master_set_scan_buffer(const char *buffer)
 	memset(buff, 0, sizeof(buff));
 	optr = buff;
 
+	YY_FLUSH_BUFFER;
+
 	line = buffer;
 	line_pos = &line[0];
 	/*
@@ -448,6 +450,8 @@ void master_set_scan_buffer(const char *buffer)
 	 * need for 2 NULLS when parsing in memeory buffers).
 	 */
 	line_lim = line + strlen(buffer) + 1;
+	debug(LOGOPT_ANY, "buff \"%s\"", buff);
+	debug(LOGOPT_ANY, "buffer \"%s\"", buffer);
 }
 
 #define min(a,b) (((a) < (b)) ? (a) : (b))
