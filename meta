@@ -1,11 +1,12 @@
 Version: 1
-Previous: 4d525da01588f697bfb156813e2dacd9cbca943c
-Head: dd5159c262c0e60c9f7a971b88a42a087efcf1f8
+Previous: 7a0dbb541dd9e0986d93e90dbc40863f88063826
+Head: 9b20501634015e5a2b0d5d5fae9df5e564926ea3
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
   autofs-5.0.9-add-serialization-to-sasl-init.patch: e65293491ab4e3fad84aec0dd15b3c8d3a6f4e2b
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: b1ad6eaa7b45911d7ff31dac5c6a17322c3c6715
   debug.patch: dd5159c262c0e60c9f7a971b88a42a087efcf1f8
+  refresh-temp: 9b20501634015e5a2b0d5d5fae9df5e564926ea3
 Unapplied:
 Hidden:
