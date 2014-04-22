@@ -1,5 +1,5 @@
 Bottom: edc7eeb6c4c9166e43a501aa7705dae6b5ecaa09
-Top:    e99e4cdd0091c237f9394c035e7ccbf2f1ce6536
+Top:    878d82ec6494bd8f5a63eca6b35fa4ae84c5282d
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-04-22 10:03:07 +0800
 
@@ -8,6 +8,27 @@ debug
 
 ---
 
+diff --git a/lib/master_parse.y b/lib/master_parse.y
+index 11caf5b..3fa99f2 100644
+--- a/lib/master_parse.y
++++ b/lib/master_parse.y
+@@ -75,7 +75,7 @@ static unsigned int debug;
+ 
+ static int lineno;
+ 
+-#define YYDEBUG 0
++#define YYDEBUG 1
+ 
+ #ifndef YYENABLE_NLS
+ #define YYENABLE_NLS 0
+@@ -744,6 +744,7 @@ int master_parse_entry(const char *buffer, unsigned int default_timeout, unsigne
+ 	master_set_scan_buffer(buffer);
+ 
+ 	ret = master_parse();
++	debug(LOGOPT_ANY, "ret %d", ret);
+ 	if (ret != 0) {
+ 		local_free_vars();
+ 		return 0;
 diff --git a/lib/master_tok.l b/lib/master_tok.l
 index a55cc76..f3dfd1c 100644
 --- a/lib/master_tok.l
