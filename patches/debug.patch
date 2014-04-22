@@ -1,5 +1,5 @@
 Bottom: edc7eeb6c4c9166e43a501aa7705dae6b5ecaa09
-Top:    b82808adb4904b17343e9948b29a6d65d2aa2d43
+Top:    d4720089ffb24743e746582a74212d800bb6773a
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-04-22 10:03:07 +0800
 
@@ -30,10 +30,18 @@ index 11caf5b..3fa99f2 100644
  		local_free_vars();
  		return 0;
 diff --git a/lib/master_tok.l b/lib/master_tok.l
-index a55cc76..72d20f4 100644
+index a55cc76..75c108a 100644
 --- a/lib/master_tok.l
 +++ b/lib/master_tok.l
-@@ -448,6 +448,8 @@ void master_set_scan_buffer(const char *buffer)
+@@ -131,6 +131,7 @@ OPTNTOUT	(-n{OPTWS}|-n{OPTWS}={OPTWS}|--negative-timeout{OPTWS}|--negative-timeo
+ 	{NL} | 
+ 	\x00 {
+ 		if (optr != buff) {
++			BEGIN(INITIAL);
+ 			*optr = '\0';
+ 			strcpy(master_lval.strtype, buff);
+ 			return NILL;
+@@ -448,6 +449,8 @@ void master_set_scan_buffer(const char *buffer)
  	 * need for 2 NULLS when parsing in memeory buffers).
  	 */
  	line_lim = line + strlen(buffer) + 1;
@@ -42,11 +50,3 @@ index a55cc76..72d20f4 100644
  }
  
  #define min(a,b) (((a) < (b)) ? (a) : (b))
-@@ -467,6 +469,8 @@ int my_yyinput(char *buffer, int max_size)
- 
- void master_set_scan_buffer(const char *buffer)
- {
-+	memset(buff, 0, sizeof(buff));
-+	optr = buff;
- 	line = buffer;
- }
