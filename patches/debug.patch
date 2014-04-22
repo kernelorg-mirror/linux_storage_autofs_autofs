@@ -1,5 +1,5 @@
 Bottom: edc7eeb6c4c9166e43a501aa7705dae6b5ecaa09
-Top:    edc7eeb6c4c9166e43a501aa7705dae6b5ecaa09
+Top:    e5bb7210b7a8f609621c04807483d6083e02d074
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-04-22 10:03:07 +0800
 
@@ -8,4 +8,14 @@ debug
 
 ---
 
-
+diff --git a/lib/master_tok.l b/lib/master_tok.l
+index a55cc76..e6338f8 100644
+--- a/lib/master_tok.l
++++ b/lib/master_tok.l
+@@ -467,6 +467,7 @@ int my_yyinput(char *buffer, int max_size)
+ 
+ void master_set_scan_buffer(const char *buffer)
+ {
++	memset(buff, 0, sizeof(buff));
+ 	line = buffer;
+ }
