@@ -1,0 +1,23 @@
+Bottom: e1c64b31261e483a3529821ba94c8cc21c0496b7
+Top:    b82808adb4904b17343e9948b29a6d65d2aa2d43
+Author: Ian Kent <ikent@redhat.com>
+Date:   2014-04-22 10:40:14 +0800
+
+Refresh of debug.patch
+
+---
+
+diff --git a/lib/master_tok.l b/lib/master_tok.l
+index eba14dc..72d20f4 100644
+--- a/lib/master_tok.l
++++ b/lib/master_tok.l
+@@ -448,7 +448,8 @@ void master_set_scan_buffer(const char *buffer)
+ 	 * need for 2 NULLS when parsing in memeory buffers).
+ 	 */
+ 	line_lim = line + strlen(buffer) + 1;
+-	debug(LOGOPT_ANY, "buff %s", buff);
++	debug(LOGOPT_ANY, "buff \"%s\"", buff);
++	debug(LOGOPT_ANY, "buffer \"%s\"", buffer);
+ }
+ 
+ #define min(a,b) (((a) < (b)) ? (a) : (b))
