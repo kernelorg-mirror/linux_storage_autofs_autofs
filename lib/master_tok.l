@@ -131,6 +131,7 @@ OPTNTOUT	(-n{OPTWS}|-n{OPTWS}={OPTWS}|--negative-timeout{OPTWS}|--negative-timeo
 	{NL} | 
 	\x00 {
 		if (optr != buff) {
+			BEGIN(INITIAL);
 			*optr = '\0';
 			strcpy(master_lval.strtype, buff);
 			return NILL;
@@ -469,8 +470,6 @@ int my_yyinput(char *buffer, int max_size)
 
 void master_set_scan_buffer(const char *buffer)
 {
-	memset(buff, 0, sizeof(buff));
-	optr = buff;
 	line = buffer;
 }
 
