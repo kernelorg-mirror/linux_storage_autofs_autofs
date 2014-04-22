@@ -1,0 +1,23 @@
+Bottom: d4720089ffb24743e746582a74212d800bb6773a
+Top:    959851471356bb55a12139e04aab4ac24b4e4905
+Author: Ian Kent <ikent@redhat.com>
+Date:   2014-04-22 11:14:44 +0800
+
+Refresh of debug.patch
+
+---
+
+diff --git a/lib/master_tok.l b/lib/master_tok.l
+index 75c108a..e352d72 100644
+--- a/lib/master_tok.l
++++ b/lib/master_tok.l
+@@ -130,8 +130,8 @@ OPTNTOUT	(-n{OPTWS}|-n{OPTWS}={OPTWS}|--negative-timeout{OPTWS}|--negative-timeo
+ <INITIAL>{
+ 	{NL} | 
+ 	\x00 {
++		BEGIN(INITIAL);
+ 		if (optr != buff) {
+-			BEGIN(INITIAL);
+ 			*optr = '\0';
+ 			strcpy(master_lval.strtype, buff);
+ 			return NILL;
