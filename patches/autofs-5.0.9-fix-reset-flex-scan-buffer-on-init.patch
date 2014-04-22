@@ -3,7 +3,7 @@ Top:    d03cf7c0e573e5ff6f728fdb5b1706316f674aa9
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-04-22 10:03:07 +0800
 
-autofs-5.0.9 - fix reset scan buffer on init
+autofs-5.0.9 - fix reset flex scan buffer on init
 
 If a scan results in an error the flex scan buffer is sometimes
 not properly reset for the next scan.
