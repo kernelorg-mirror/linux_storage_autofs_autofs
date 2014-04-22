@@ -1,0 +1,10 @@
+Bottom: 2e5ea30e5c1fc7f2e92f87bb34d1e96791558231
+Top:    2e5ea30e5c1fc7f2e92f87bb34d1e96791558231
+Author: Ian Kent <ikent@redhat.com>
+Date:   2014-04-22 11:55:04 +0800
+
+Refresh of autofs-5.0.9-fix-reset-flex-scan-buffer-on-init.patch
+
+---
+
+
