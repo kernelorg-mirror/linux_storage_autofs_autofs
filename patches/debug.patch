@@ -1,5 +1,5 @@
 Bottom: edc7eeb6c4c9166e43a501aa7705dae6b5ecaa09
-Top:    959851471356bb55a12139e04aab4ac24b4e4905
+Top:    c6f729d98857fad4ca078e5142ba1223e8135cae
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-04-22 10:03:07 +0800
 
@@ -30,10 +30,10 @@ index 11caf5b..3fa99f2 100644
  		local_free_vars();
  		return 0;
 diff --git a/lib/master_tok.l b/lib/master_tok.l
-index a55cc76..e352d72 100644
+index a55cc76..ea77b81 100644
 --- a/lib/master_tok.l
 +++ b/lib/master_tok.l
-@@ -130,6 +130,7 @@ OPTNTOUT	(-n{OPTWS}|-n{OPTWS}={OPTWS}|--negative-timeout{OPTWS}|--negative-timeo
+@@ -130,11 +130,12 @@ OPTNTOUT	(-n{OPTWS}|-n{OPTWS}={OPTWS}|--negative-timeout{OPTWS}|--negative-timeo
  <INITIAL>{
  	{NL} | 
  	\x00 {
@@ -41,6 +41,12 @@ index a55cc76..e352d72 100644
  		if (optr != buff) {
  			*optr = '\0';
  			strcpy(master_lval.strtype, buff);
+-			return NILL;
+ 		}
++		return NILL;
+ 	}
+ 
+ 	#.*  { return COMMENT; }
 @@ -448,6 +449,8 @@ void master_set_scan_buffer(const char *buffer)
  	 * need for 2 NULLS when parsing in memeory buffers).
  	 */
