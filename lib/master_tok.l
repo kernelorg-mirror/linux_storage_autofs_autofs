@@ -467,6 +467,7 @@ int my_yyinput(char *buffer, int max_size)
 
 void master_set_scan_buffer(const char *buffer)
 {
+	memset(buff, 0, sizeof(buff));
 	line = buffer;
 }
 
