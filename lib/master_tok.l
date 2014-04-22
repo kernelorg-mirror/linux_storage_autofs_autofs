@@ -134,8 +134,8 @@ OPTNTOUT	(-n{OPTWS}|-n{OPTWS}={OPTWS}|--negative-timeout{OPTWS}|--negative-timeo
 		if (optr != buff) {
 			*optr = '\0';
 			strcpy(master_lval.strtype, buff);
-			return NILL;
 		}
+		return NILL;
 	}
 
 	#.*  { return COMMENT; }
