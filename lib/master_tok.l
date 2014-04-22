@@ -131,6 +131,7 @@ OPTNTOUT	(-n{OPTWS}|-n{OPTWS}={OPTWS}|--negative-timeout{OPTWS}|--negative-timeo
 	{NL} | 
 	\x00 {
 		if (optr != buff) {
+			BEGIN(INITIAL);
 			*optr = '\0';
 			strcpy(master_lval.strtype, buff);
 			return NILL;
@@ -448,6 +449,8 @@ void master_set_scan_buffer(const char *buffer)
 	 * need for 2 NULLS when parsing in memeory buffers).
 	 */
 	line_lim = line + strlen(buffer) + 1;
+	debug(LOGOPT_ANY, "buff \"%s\"", buff);
+	debug(LOGOPT_ANY, "buffer \"%s\"", buffer);
 }
 
 #define min(a,b) (((a) < (b)) ? (a) : (b))
