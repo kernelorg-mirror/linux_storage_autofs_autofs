@@ -75,7 +75,7 @@ static unsigned int debug;
 
 static int lineno;
 
-#define YYDEBUG 1
+#define YYDEBUG 0
 
 #ifndef YYENABLE_NLS
 #define YYENABLE_NLS 0
@@ -744,7 +744,6 @@ int master_parse_entry(const char *buffer, unsigned int default_timeout, unsigne
 	master_set_scan_buffer(buffer);
 
 	ret = master_parse();
-	debug(LOGOPT_ANY, "ret %d", ret);
 	if (ret != 0) {
 		local_free_vars();
 		return 0;
