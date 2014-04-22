@@ -1,0 +1,21 @@
+Bottom: 68a0d9a8676e49b8c63e62b268af7ffabd8ebb51
+Top:    2e5ea30e5c1fc7f2e92f87bb34d1e96791558231
+Author: Ian Kent <ikent@redhat.com>
+Date:   2014-04-22 11:54:55 +0800
+
+Refresh of autofs-5.0.9-fix-reset-flex-scan-buffer-on-init.patch
+
+---
+
+diff --git a/CHANGELOG b/CHANGELOG
+index 65ebe09..68afc32 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -2,6 +2,7 @@
+ ========================
+ - fix mistake in assignment.
+ - check for non existent negative entries in lookup_ghost().
++- fix reset flex scan buffer on init.
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
