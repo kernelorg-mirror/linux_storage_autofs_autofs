@@ -448,7 +448,7 @@ void master_set_scan_buffer(const char *buffer)
 	 * need for 2 NULLS when parsing in memeory buffers).
 	 */
 	line_lim = line + strlen(buffer) + 1;
-	debug(LOGOPT_ANY, "buff %s", buf);
+	debug(LOGOPT_ANY, "buff %s", buff);
 }
 
 #define min(a,b) (((a) < (b)) ? (a) : (b))
