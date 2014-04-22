@@ -1,5 +1,5 @@
 Bottom: edc7eeb6c4c9166e43a501aa7705dae6b5ecaa09
-Top:    68f4ad1176f8cb916ad4e1451cf95d97c658b0d7
+Top:    e1c64b31261e483a3529821ba94c8cc21c0496b7
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-04-22 10:03:07 +0800
 
@@ -30,14 +30,14 @@ index 11caf5b..3fa99f2 100644
  		local_free_vars();
  		return 0;
 diff --git a/lib/master_tok.l b/lib/master_tok.l
-index a55cc76..e54b490 100644
+index a55cc76..eba14dc 100644
 --- a/lib/master_tok.l
 +++ b/lib/master_tok.l
 @@ -448,6 +448,7 @@ void master_set_scan_buffer(const char *buffer)
  	 * need for 2 NULLS when parsing in memeory buffers).
  	 */
  	line_lim = line + strlen(buffer) + 1;
-+	debug(LOGOPT_ANY, "buff %s", buf);
++	debug(LOGOPT_ANY, "buff %s", buff);
  }
  
  #define min(a,b) (((a) < (b)) ? (a) : (b))
