@@ -1142,6 +1142,45 @@ static void become_daemon(unsigned foreground, unsigned daemon_check)
 	}
 }
 
+/*
+ * If this process is cloned without the standard io file descriptors
+ * try and fill the desriptor slots. First try and open /dev/console
+ * so there will be some record of stdio messages if there's some
+ * other fail. But if that fails the only thing that can be tried is
+ * to open the null device and hope for the best since there's no way
+ * to know what a valid output descriptor might be.
+ */
+unsigned int check_stdio_descriptors(void)
+{
+	int in, out, err;
+
+	in = dup2(STDIN_FILENO, STDIN_FILENO);
+	if (in == -1 && errno == EBADF)
+		in = open("/dev/console", O_RDWR);
+	if (in == -1)
+		in = open("/dev/null", O_RDWR);
+	if (in != STDIN_FILENO)
+		return 0;
+
+	out = dup2(STDOUT_FILENO, STDOUT_FILENO);
+	if (out == -1 && errno == EBADF)
+		out = open("/dev/console", O_RDWR);
+	if (out == -1)
+		out = open("/dev/null", O_RDWR);
+	if (out != STDOUT_FILENO)
+		return 0;
+
+	err = dup2(STDERR_FILENO, STDERR_FILENO);
+	if (err == -1 && errno == EBADF)
+		err = open("/dev/console", O_RDWR);
+	if (err == -1)
+		err = open("/dev/null", O_RDWR);
+	if (err != STDERR_FILENO)
+		return 0;
+
+	return 1;
+}
+
 static unsigned long getnumopt(char *str, char option)
 {
 	unsigned long val;
@@ -1940,6 +1979,9 @@ int main(int argc, char *argv[])
 		{"force", 0, 0, 'F'},
 		{0, 0, 0, 0}
 	};
+
+	if (!check_stdio_descriptors())
+		dump_core();
 
 	sigfillset(&block_sigs);
 	/* allow for the dropping of core files */
