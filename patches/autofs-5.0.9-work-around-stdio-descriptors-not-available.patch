@@ -1,4 +1,4 @@
-Bottom: 75e7235a82243165e0ca44403b7db2b33d44f4cb
+Bottom: 9e2cc202ff4495bf96b98f2cbabfc3893c9fae90
 Top:    7811bf7c4efe40b7c8257cccba969b95317e3cd4
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-04-24 12:48:26 +0800
@@ -70,51 +70,3 @@ index 0dd6477..e28f790 100644
  	sigfillset(&block_sigs);
  	/* allow for the dropping of core files */
  	sigdelset(&block_sigs, SIGABRT);
-diff --git a/lib/mounts.c b/lib/mounts.c
-index 868dcb1..f4eb8d5 100644
---- a/lib/mounts.c
-+++ b/lib/mounts.c
-@@ -118,10 +118,19 @@ unsigned int query_kproto_ver(void)
- 		return 0;
- 	}
- 
-+	ops = get_ioctl_ops();
-+	if (!ops) {
-+		umount(t_dir);
-+		close(pipefd[0]);
-+		rmdir(t_dir);
-+		return 0;
-+	}
-+
- 	ops->open(LOGOPT_NONE, &ioctlfd, st.st_dev, t_dir);
- 	if (ioctlfd == -1) {
- 		umount(t_dir);
- 		close(pipefd[0]);
-+		close_ioctl_ctl();
- 		rmdir(t_dir);
- 		return 0;
- 	}
-@@ -133,6 +142,7 @@ unsigned int query_kproto_ver(void)
- 		ops->close(LOGOPT_NONE, ioctlfd);
- 		umount(t_dir);
- 		close(pipefd[0]);
-+		close_ioctl_ctl();
- 		rmdir(t_dir);
- 		return 0;
- 	}
-@@ -142,6 +152,7 @@ unsigned int query_kproto_ver(void)
- 		ops->close(LOGOPT_NONE, ioctlfd);
- 		umount(t_dir);
- 		close(pipefd[0]);
-+		close_ioctl_ctl();
- 		rmdir(t_dir);
- 		return 0;
- 	}
-@@ -149,6 +160,7 @@ unsigned int query_kproto_ver(void)
- 	ops->close(LOGOPT_NONE, ioctlfd);
- 	umount(t_dir);
- 	close(pipefd[0]);
-+	close_ioctl_ctl();
- 	rmdir(t_dir);
- 
- 	return 1;
