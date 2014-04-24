@@ -1177,6 +1177,7 @@ unsigned int check_stdio_descriptors(void)
 		err = open("/dev/null", O_RDWR);
 	if (err != STDERR_FILENO)
 		return 0;
+
 	return 1;
 }
 
