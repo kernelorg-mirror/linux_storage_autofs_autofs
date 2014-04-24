@@ -1,5 +1,5 @@
 Bottom: 9e2cc202ff4495bf96b98f2cbabfc3893c9fae90
-Top:    7811bf7c4efe40b7c8257cccba969b95317e3cd4
+Top:    ce8e97f668d4423c46239dd7aea7597dfcc028b9
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-04-24 12:48:26 +0800
 
@@ -12,10 +12,10 @@ process is cloned then try and work around it by re-opening them.
 ---
 
 diff --git a/daemon/automount.c b/daemon/automount.c
-index 0dd6477..e28f790 100644
+index 0dd6477..ea09aac 100644
 --- a/daemon/automount.c
 +++ b/daemon/automount.c
-@@ -1142,6 +1142,44 @@ static void become_daemon(unsigned foreground, unsigned daemon_check)
+@@ -1142,6 +1142,45 @@ static void become_daemon(unsigned foreground, unsigned daemon_check)
  	}
  }
  
@@ -54,13 +54,14 @@ index 0dd6477..e28f790 100644
 +		err = open("/dev/null", O_RDWR);
 +	if (err != STDERR_FILENO)
 +		return 0;
++
 +	return 1;
 +}
 +
  static unsigned long getnumopt(char *str, char option)
  {
  	unsigned long val;
-@@ -1941,6 +1979,9 @@ int main(int argc, char *argv[])
+@@ -1941,6 +1980,9 @@ int main(int argc, char *argv[])
  		{0, 0, 0, 0}
  	};
  
