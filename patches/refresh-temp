@@ -1,0 +1,20 @@
+Bottom: 7811bf7c4efe40b7c8257cccba969b95317e3cd4
+Top:    ce8e97f668d4423c46239dd7aea7597dfcc028b9
+Author: Ian Kent <raven@themaw.net>
+Date:   2014-04-24 13:06:31 +0800
+
+Refresh of autofs-5.0.9-work-around-stdio-descriptors-not-available.patch
+
+---
+
+diff --git a/daemon/automount.c b/daemon/automount.c
+index e28f790..ea09aac 100644
+--- a/daemon/automount.c
++++ b/daemon/automount.c
+@@ -1177,6 +1177,7 @@ unsigned int check_stdio_descriptors(void)
+ 		err = open("/dev/null", O_RDWR);
+ 	if (err != STDERR_FILENO)
+ 		return 0;
++
+ 	return 1;
+ }
