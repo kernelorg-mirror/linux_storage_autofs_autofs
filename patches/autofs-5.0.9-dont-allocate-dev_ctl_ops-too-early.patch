@@ -1,0 +1,21 @@
+Bottom: 7811bf7c4efe40b7c8257cccba969b95317e3cd4
+Top:    7811bf7c4efe40b7c8257cccba969b95317e3cd4
+Author: Ian Kent <raven@themaw.net>
+Date:   2014-04-24 13:03:52 +0800
+
+autofs-5.0.9 - dont allocate dev_ctl_ops too early
+
+If the standard io file descriptors have been closed by the cloning
+process the file handle for autofs device control can correspond to
+a descriptor number of one of the standard io descriptors which will
+be closed when the process is daemonized.
+
+Avoid this by closing the device control descriptor opened when
+performing sanity checks at startup so that it can be opened
+on a higher numbered file descriptor after the process has switched
+to daemon mode.
+
+
+---
+
+
