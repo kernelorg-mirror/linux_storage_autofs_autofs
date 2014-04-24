@@ -1,0 +1,14 @@
+Bottom: 75e7235a82243165e0ca44403b7db2b33d44f4cb
+Top:    75e7235a82243165e0ca44403b7db2b33d44f4cb
+Author: Ian Kent <raven@themaw.net>
+Date:   2014-04-24 12:48:26 +0800
+
+autofs-5.0.9 - work around stdio descriptors not available
+
+If the stdio file descriptors have been closed when the automount
+process is cloned then try and work around it by re-opening them.
+
+
+---
+
+
