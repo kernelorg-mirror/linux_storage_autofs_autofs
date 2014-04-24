@@ -1,5 +1,5 @@
 Bottom: 75e7235a82243165e0ca44403b7db2b33d44f4cb
-Top:    9e2cc202ff4495bf96b98f2cbabfc3893c9fae90
+Top:    b976ba60a59fcd5030a4a3ce3eb9ae5223fdea1e
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-04-24 13:03:52 +0800
 
@@ -19,9 +19,18 @@ to daemon mode.
 ---
 
 diff --git a/lib/mounts.c b/lib/mounts.c
-index 868dcb1..f4eb8d5 100644
+index 868dcb1..af78067 100644
 --- a/lib/mounts.c
 +++ b/lib/mounts.c
+@@ -77,7 +77,7 @@ unsigned int linux_version_code(void)
+ 
+ unsigned int query_kproto_ver(void)
+ {
+-	struct ioctl_ops *ops = get_ioctl_ops();
++	struct ioctl_ops *ops;
+ 	char dir[] = "/tmp/autoXXXXXX", *t_dir;
+ 	char options[MAX_OPTIONS_LEN + 1];
+ 	pid_t pgrp = getpgrp();
 @@ -118,10 +118,19 @@ unsigned int query_kproto_ver(void)
  		return 0;
  	}

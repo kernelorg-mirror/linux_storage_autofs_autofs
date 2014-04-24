@@ -1,14 +1,13 @@
 Version: 1
-Previous: 9c4d16c124c9af2a98d8a2c3fd10349aa339c3c3
-Head: 5e3d5538753d2b9a000cb201f630a4ca6a78edd5
+Previous: 0698b1aa8e58e603ab5201b316c297a789e1e2d9
+Head: c56b4a300c07b75382e5850ffb76565acfc9c2df
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
   autofs-5.0.9-fix-reset-flex-scan-buffer-on-init.patch: 81b05e61275932e80751dbe78115e1ccafe04ee6
   autofs-5.0.9-add-serialization-to-sasl-init.patch: b442e155ebed04b9463d5f3e0698051066d2a662
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: 3f8119ffaa4dcf444864910902776e4a32d3ca31
-  autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch: 33c64f4464802e19ec086de7327295f2749a28b2
-  refresh-temp: 5e3d5538753d2b9a000cb201f630a4ca6a78edd5
+  autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch: c56b4a300c07b75382e5850ffb76565acfc9c2df
 Unapplied:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: b21a64289e87ef490af799b75708612852cdd8e4
 Hidden:
