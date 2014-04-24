@@ -1,0 +1,22 @@
+Bottom: 9e2cc202ff4495bf96b98f2cbabfc3893c9fae90
+Top:    b976ba60a59fcd5030a4a3ce3eb9ae5223fdea1e
+Author: Ian Kent <raven@themaw.net>
+Date:   2014-04-24 13:22:16 +0800
+
+Refresh of autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch
+
+---
+
+diff --git a/lib/mounts.c b/lib/mounts.c
+index f4eb8d5..af78067 100644
+--- a/lib/mounts.c
++++ b/lib/mounts.c
+@@ -77,7 +77,7 @@ unsigned int linux_version_code(void)
+ 
+ unsigned int query_kproto_ver(void)
+ {
+-	struct ioctl_ops *ops = get_ioctl_ops();
++	struct ioctl_ops *ops;
+ 	char dir[] = "/tmp/autoXXXXXX", *t_dir;
+ 	char options[MAX_OPTIONS_LEN + 1];
+ 	pid_t pgrp = getpgrp();
