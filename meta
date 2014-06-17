@@ -1,6 +1,6 @@
 Version: 1
-Previous: 6114f680c27cd64fca9dbd2e17f820caff24b2ea
-Head: b25a3438c4df1f197307e65a7450e184c95398d0
+Previous: c1e45d2afe6437ec3ada1efa4ddf3e366201f9d7
+Head: 47597d0eaf117b1a2685a97202f8a04127a19528
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
@@ -9,7 +9,6 @@ Applied:
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: 3f8119ffaa4dcf444864910902776e4a32d3ca31
   autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch: c56b4a300c07b75382e5850ffb76565acfc9c2df
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
-  autofs-5.0.5-wait-for-master-map-available-at-start.patch: 89a4dfb10ed477f79f192857fef004b689b25ea3
-  refresh-temp: b25a3438c4df1f197307e65a7450e184c95398d0
+  autofs-5.0.5-wait-for-master-map-available-at-start.patch: 47597d0eaf117b1a2685a97202f8a04127a19528
 Unapplied:
 Hidden:

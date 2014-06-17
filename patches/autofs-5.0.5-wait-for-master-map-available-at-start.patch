@@ -1,5 +1,5 @@
 Bottom: 64684120efc1fc07f8cc20c12bd311370938f63a
-Top:    d1b1d27ff1ea1feb162f521fb1095c2eb6ebe1ce
+Top:    880e2dc8079f32b8e44a3a9c716f9cecc9baa008
 Author: Ian Kent <raven@themaw.net>
 Date:   2011-03-07 13:03:55 +0800
 
@@ -25,7 +25,7 @@ index 68afc32..a995dda 100644
  28/03/2014 autofs-5.0.9
  =======================
 diff --git a/daemon/automount.c b/daemon/automount.c
-index ea09aac..880a1b9 100644
+index ea09aac..ced49fa 100644
 --- a/daemon/automount.c
 +++ b/daemon/automount.c
 @@ -1323,9 +1323,10 @@ static void *do_read_master(void *arg)
@@ -126,7 +126,7 @@ index ea09aac..880a1b9 100644
 +			       program);
 +		else
 +			logerr("%s: failed to read master map, "
-+			       "send HUP signal to force!",
++			       "will retry in background!",
 +			       program);
  	}
  
