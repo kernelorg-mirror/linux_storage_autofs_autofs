@@ -1,0 +1,15 @@
+Bottom: 64684120efc1fc07f8cc20c12bd311370938f63a
+Top:    64684120efc1fc07f8cc20c12bd311370938f63a
+Author: Ian Kent <raven@themaw.net>
+Date:   2011-03-07 13:03:55 +0800
+
+autofs-5.0.5 - wait for master map available at start
+
+If the network map source isn't available at start the master map
+can't be read. In this case we should wait until it is available
+so we can get a startup map.
+
+
+---
+
+
