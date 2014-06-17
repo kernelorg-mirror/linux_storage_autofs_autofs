@@ -2003,6 +2003,7 @@ int main(int argc, char *argv[])
 	unsigned dumpmaps, foreground, have_global_options;
 	unsigned master_read;
 	time_t timeout;
+	time_t age = time(NULL);
 	struct rlimit rlim;
 	const char *options = "+hp:t:vmdD:fVrO:l:n:CF";
 	static const struct option long_options[] = {
@@ -2396,7 +2397,7 @@ int main(int argc, char *argv[])
 		dh_tirpc = dlopen("libtirpc.so.1", RTLD_NOW);
 #endif
 
-	master_read = master_read_master(master_list, time(NULL), 0);
+	master_read = master_read_master(master_list, age, 0);
 	if (!master_read) {
 		if (foreground)
 			logerr("%s: failed to read master map, "
@@ -2404,7 +2405,7 @@ int main(int argc, char *argv[])
 			       program);
 		else
 			logerr("%s: failed to read master map, "
-			       "will retry in background!",
+			       "send HUP signal to force!",
 			       program);
 	}
 
