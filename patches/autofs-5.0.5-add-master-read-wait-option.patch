@@ -3,7 +3,10 @@ Top:    e31a2d2f090c31710325c91f6dd3875fe727fe78
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-06-17 09:03:26 +0800
 
-utofs-5.0.5 - add master read wait option
+autofs-5.0.5 - add master read wait option
+
+Add command line and configuration options to set the amount of time to
+wait for the master map to become available at program start.
 
 
 ---
