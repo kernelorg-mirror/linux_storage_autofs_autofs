@@ -1,0 +1,21 @@
+Bottom: d1b1d27ff1ea1feb162f521fb1095c2eb6ebe1ce
+Top:    880e2dc8079f32b8e44a3a9c716f9cecc9baa008
+Author: Ian Kent <raven@themaw.net>
+Date:   2014-06-17 08:55:10 +0800
+
+Refresh of autofs-5.0.5-wait-for-master-map-available-at-start.patch
+
+---
+
+diff --git a/daemon/automount.c b/daemon/automount.c
+index 880a1b9..ced49fa 100644
+--- a/daemon/automount.c
++++ b/daemon/automount.c
+@@ -2405,7 +2405,7 @@ int main(int argc, char *argv[])
+ 			       program);
+ 		else
+ 			logerr("%s: failed to read master map, "
+-			       "send HUP signal to force!",
++			       "will retry in background!",
+ 			       program);
+ 	}
