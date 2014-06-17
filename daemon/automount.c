@@ -2405,7 +2405,7 @@ int main(int argc, char *argv[])
 			       program);
 		else
 			logerr("%s: failed to read master map, "
-			       "send HUP signal to force!",
+			       "will retry in background!",
 			       program);
 	}
 
