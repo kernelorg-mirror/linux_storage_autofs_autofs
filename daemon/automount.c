@@ -1749,6 +1749,9 @@ static void usage(void)
 		"	-C --dont-check-daemon\n"
 		"			don't check if daemon is already running\n"
 		"	-F --force	forceably clean up known automounts at start\n"
+		"	-M --master-wait n\n"
+		"			maximum time to wait for the master map to\n"
+		"			become available at start up\n"
 		"	-V --version	print version, build config and exit\n"
 		, program);
 }
