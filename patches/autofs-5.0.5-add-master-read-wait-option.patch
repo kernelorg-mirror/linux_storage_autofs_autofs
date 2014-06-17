@@ -1,5 +1,5 @@
 Bottom: d6dc0c1d57ca790d4632d76cbfcbc9c3bb0ac0da
-Top:    3230448a6aee813cfd4fed4d48694d5e8b08b5c6
+Top:    81cf8560cfc0dcf33b7cdb1a91ec67006b309920
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-06-17 09:03:26 +0800
 
@@ -24,10 +24,20 @@ index a995dda..48c13f5 100644
  28/03/2014 autofs-5.0.9
  =======================
 diff --git a/daemon/automount.c b/daemon/automount.c
-index 3c76c6b..66376aa 100644
+index 3c76c6b..03b1b3d 100644
 --- a/daemon/automount.c
 +++ b/daemon/automount.c
-@@ -1963,10 +1963,11 @@ int main(int argc, char *argv[])
+@@ -1749,6 +1749,9 @@ static void usage(void)
+ 		"	-C --dont-check-daemon\n"
+ 		"			don't check if daemon is already running\n"
+ 		"	-F --force	forceably clean up known automounts at start\n"
++		"	-M --master-wait n\n"
++		"			maximum time to wait for the master map to\n"
++		"			become available at start up\n"
+ 		"	-V --version	print version, build config and exit\n"
+ 		, program);
+ }
+@@ -1963,10 +1966,11 @@ int main(int argc, char *argv[])
  	unsigned ghost, logging, daemon_check;
  	unsigned dumpmaps, foreground, have_global_options;
  	unsigned master_read;
@@ -40,7 +50,7 @@ index 3c76c6b..66376aa 100644
  	static const struct option long_options[] = {
  		{"help", 0, 0, 'h'},
  		{"pid-file", 1, 0, 'p'},
-@@ -1983,6 +1984,7 @@ int main(int argc, char *argv[])
+@@ -1983,6 +1987,7 @@ int main(int argc, char *argv[])
  		{"set-log-priority", 1, 0, 'l'},
  		{"dont-check-daemon", 0, 0, 'C'},
  		{"force", 0, 0, 'F'},
@@ -48,7 +58,7 @@ index 3c76c6b..66376aa 100644
  		{0, 0, 0, 0}
  	};
  
-@@ -2003,6 +2005,7 @@ int main(int argc, char *argv[])
+@@ -2003,6 +2008,7 @@ int main(int argc, char *argv[])
  	nfs_mount_uses_string_options = check_nfs_mount_version(&vers, &check);
  
  	kpkt_len = get_kpkt_len();
@@ -56,7 +66,7 @@ index 3c76c6b..66376aa 100644
  	timeout = defaults_get_timeout();
  	ghost = defaults_get_browse_mode();
  	logging = defaults_get_logging();
-@@ -2062,6 +2065,10 @@ int main(int argc, char *argv[])
+@@ -2062,6 +2068,10 @@ int main(int argc, char *argv[])
  			dumpmaps = 1;
  			break;
  
@@ -142,14 +152,14 @@ index 1095406..08ea1dc 100644
  Set the default timeout for caching failed key lookups (program default
  60). If the equivalent command line option is given it will override this
 diff --git a/man/automount.8 b/man/automount.8
-index 79e53f0..6b5ba05 100644
+index 79e53f0..0a52737 100644
 --- a/man/automount.8
 +++ b/man/automount.8
 @@ -37,6 +37,10 @@ The internal program default is 10 minutes, but the default
  installed configuration overrides this and sets the timeout
  to 5 minutes to be consistent with earlier autofs releases.
  .TP
-+.I "\-M, \-\-master-wait"
++.I "\-M, \-\-master-wait <seconds>"
 +Set the maximum time to wait for the master map to become available
 +if it cannot be read at program start.
 +.TP
