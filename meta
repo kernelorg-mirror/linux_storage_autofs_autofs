@@ -1,5 +1,5 @@
 Version: 1
-Previous: e49bc30e867f73a3f7f52507beae861d5aa5c525
+Previous: 7d224d3225be205195ec1e33db66b3dd71b9094a
 Head: c56b4a300c07b75382e5850ffb76565acfc9c2df
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
@@ -9,6 +9,6 @@ Applied:
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: 3f8119ffaa4dcf444864910902776e4a32d3ca31
   autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch: c56b4a300c07b75382e5850ffb76565acfc9c2df
 Unapplied:
-  autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
   autofs-5.0.5-wait-for-master-map-available-at-start.patch: 47597d0eaf117b1a2685a97202f8a04127a19528
 Hidden:
+  autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
