@@ -1,13 +1,12 @@
 Version: 1
-Previous: 55b7f9133fc13a54ff85966d40020d8c7936f32d
-Head: 98098c1e272cd6e1ae049776c4680104afd217be
+Previous: 50459baa372e887e86595f890b50ac858d29e7db
+Head: 3c230e15f8eb8e7d9d6df4b9e7349f6e949cf577
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
   autofs-5.0.9-fix-reset-flex-scan-buffer-on-init.patch: 81b05e61275932e80751dbe78115e1ccafe04ee6
   autofs-5.0.5-wait-for-master-map-available-at-start.patch: b468cb3bc04f45149f97444fd13dce48dde5e32b
-  autofs-5.0.5-add-master-read-wait-option.patch: ba9c43eddf53436d233b6de27ef2dca62986312a
-  refresh-temp: 98098c1e272cd6e1ae049776c4680104afd217be
+  autofs-5.0.5-add-master-read-wait-option.patch: 3c230e15f8eb8e7d9d6df4b9e7349f6e949cf577
 Unapplied:
   autofs-5.0.9-add-serialization-to-sasl-init.patch: b442e155ebed04b9463d5f3e0698051066d2a662
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: 3f8119ffaa4dcf444864910902776e4a32d3ca31

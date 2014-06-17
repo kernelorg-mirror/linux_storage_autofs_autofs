@@ -1,5 +1,5 @@
 Bottom: d6dc0c1d57ca790d4632d76cbfcbc9c3bb0ac0da
-Top:    d6dc0c1d57ca790d4632d76cbfcbc9c3bb0ac0da
+Top:    e31a2d2f090c31710325c91f6dd3875fe727fe78
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-06-17 09:03:26 +0800
 
@@ -8,4 +8,15 @@ utofs-5.0.5 - add master read wait option
 
 ---
 
-
+diff --git a/CHANGELOG b/CHANGELOG
+index a995dda..48c13f5 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -4,6 +4,7 @@
+ - check for non existent negative entries in lookup_ghost().
+ - fix reset flex scan buffer on init.
+ - wait for master map available at start.
++- add master read wait option.
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
