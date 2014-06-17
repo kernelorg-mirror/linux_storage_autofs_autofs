@@ -1,6 +1,6 @@
 Version: 1
-Previous: f0194bd7a0a1c7d9ed79de9e9941b854898296f7
-Head: 03afe97d704b8b488d8dc29632d8851bb9841727
+Previous: 107fa79da9aa0d50e1a5660c856715098ca903c2
+Head: fda62787921de8253e707ec67a3cf183061f19ac
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
@@ -10,5 +10,6 @@ Applied:
   autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch: c56b4a300c07b75382e5850ffb76565acfc9c2df
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
   autofs-5.0.5-wait-for-master-map-available-at-start.patch: 03afe97d704b8b488d8dc29632d8851bb9841727
+  refresh-temp: fda62787921de8253e707ec67a3cf183061f19ac
 Unapplied:
 Hidden:
