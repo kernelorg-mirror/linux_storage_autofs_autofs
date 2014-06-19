@@ -1,5 +1,5 @@
 Bottom: eafe3e7747c431492daedf30083a5da588b319d5
-Top:    09e967131136f76168931dc5ed3c59ab5933f33b
+Top:    4880323a4929e903816daf1699756b5f65de3785
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-03-31 09:46:02 +0800
 
@@ -14,6 +14,18 @@ sensible thing to do.
 
 ---
 
+diff --git a/CHANGELOG b/CHANGELOG
+index 48c13f5..ca66aed 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -5,6 +5,7 @@
+ - fix reset flex scan buffer on init.
+ - wait for master map available at start.
+ - add master read wait option.
++- add serialization to sasl init.
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
 diff --git a/modules/lookup_ldap.c b/modules/lookup_ldap.c
 index c22d100..44205fd 100644
 --- a/modules/lookup_ldap.c
