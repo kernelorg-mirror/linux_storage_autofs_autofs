@@ -5,7 +5,11 @@ Date:   2014-03-31 09:46:02 +0800
 
 autofs-5.0.9 - add serialization to sasl init
 
-Attempt to resolve crash in sasl initialization.
+Attempt to resolve crash in sasl initialization. We know that the
+initial connection calls to connect to an LDAP server are not
+thread safe and it looks like the sasl code doesn't take that into
+consideration so adding serialization with a mutex is probably a
+sensible thing to do.
 
 
 ---
