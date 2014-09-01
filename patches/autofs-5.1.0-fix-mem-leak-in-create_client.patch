@@ -1,0 +1,29 @@
+Bottom: 4ba03e7b7d3b77f9d19e8eb9ebb683d3e53ba785
+Top:    ac7f09ced806b955600026c8e3bcfd9270ca4db8
+Author: Ian Kent <raven@themaw.net>
+Date:   2014-09-01 09:05:40 +0800
+
+autofs-5.1.0 - fix memory leak in create_client()
+
+In create_client(), if the target host is unreachable the function
+exists without freeing the addrinfo data returned from getaddrinfo(3).
+
+
+---
+
+diff --git a/lib/rpc_subs.c b/lib/rpc_subs.c
+index 5d6ead0..846c40e 100644
+--- a/lib/rpc_subs.c
++++ b/lib/rpc_subs.c
+@@ -720,8 +720,10 @@ static int create_client(struct conn_info *info, CLIENT **client)
+ 		ret = rpc_do_create_client(haddr->ai_addr, info, &fd, client);
+ 		if (ret == 0)
+ 			break;
+-		if (ret == -EHOSTUNREACH)
++		if (ret == -EHOSTUNREACH) {
++			freeaddrinfo(ai);
+ 			goto out_close;
++		}
+ 
+ 		if (!info->client && fd != RPC_ANYSOCK) {
+ 			close(fd);
