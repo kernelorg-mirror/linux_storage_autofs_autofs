@@ -1,0 +1,21 @@
+Bottom: e0eb6d5236dba40e1946126ae79fe7b3bb55cb13
+Top:    ce15f49bf7c2b7bf29814eabd18b679b7f799a32
+Author: Ian Kent <ikent@redhat.com>
+Date:   2014-09-01 09:06:39 +0800
+
+Refresh of autofs-5.1.0-fix-mem-leak-in-create_client.patch
+
+---
+
+diff --git a/CHANGELOG b/CHANGELOG
+index 943032c..38dcd1a 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -9,6 +9,7 @@
+ - dont allocate dev_ctl_ops too early.
+ - fix race accessing qdn in get_query_dn().
+ - fix incorrect round robin host detection.
++- fix memory leak in create_client().
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
