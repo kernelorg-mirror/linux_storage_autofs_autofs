@@ -1,5 +1,5 @@
 Bottom: 643290447f1bd36e5a145095e3b20af0a4af74e0
-Top:    55d6b61913f6b6b0c004490f7969f6015faf787b
+Top:    81da17e97e70eb0c16cc7d7b3f0f9acb14b6c735
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-04-08 12:04:43 +0800
 
@@ -13,6 +13,18 @@ And also protect the update of qdn in the context by a mutex.
 
 ---
 
+diff --git a/CHANGELOG b/CHANGELOG
+index 61f1051..76e8a13 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -7,6 +7,7 @@
+ - add master read wait option.
+ - add serialization to sasl init.
+ - dont allocate dev_ctl_ops too early.
++- fix race accessing qdn in get_query_dn().
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
 diff --git a/modules/lookup_ldap.c b/modules/lookup_ldap.c
 index 44205fd..a40b6fe 100644
 --- a/modules/lookup_ldap.c
