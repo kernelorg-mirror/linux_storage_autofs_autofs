@@ -3,7 +3,7 @@ Top:    ce15f49bf7c2b7bf29814eabd18b679b7f799a32
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-09-01 09:05:40 +0800
 
-autofs-5.1.0 - fix memory leak in create_client()
+autofs-5.0.9 - fix memory leak in create_client()
 
 In create_client(), if the target host is unreachable the function
 exists without freeing the addrinfo data returned from getaddrinfo(3).
