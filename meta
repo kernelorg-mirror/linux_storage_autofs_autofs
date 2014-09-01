@@ -1,6 +1,6 @@
 Version: 1
-Previous: 0828932cb711ae84f00c0c9856e6ef88d00e55ab
-Head: ab11582338f1d2b6b79a48054d2d2118cab07a68
+Previous: 139b056bef860a6e723df79f339323d4acc30252
+Head: 2e578335e7c6f9050fdbe8841514f0d3b1adb1ec
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
@@ -10,7 +10,7 @@ Applied:
   autofs-5.0.9-add-serialization-to-sasl-init.patch: 27a3340e0b10c157f9a5aa6bc265da4aa853a98b
   autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch: 652b18415e5d76347ecb3760f756904feafd69e5
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: f9e7955dad35939d6565f817e02b59575d9de347
-  autofs-5.0.9-fix-incorrect-round-robin-host-detection.patch: ab11582338f1d2b6b79a48054d2d2118cab07a68
+  autofs-5.0.9-fix-incorrect-round-robin-host-detection.patch: 2e578335e7c6f9050fdbe8841514f0d3b1adb1ec
 Unapplied:
   autofs-5.1.0-fix-mem-leak-in-create_client.patch: 86999cfb35d9ac8d1bf1acacd1117c761e5ff5de
   autofs-5.1.0-fix-memory-leak-in-get_exports.patch: 308f92a4c192c4a6b4ff7dd9cc462f247e9eff5d

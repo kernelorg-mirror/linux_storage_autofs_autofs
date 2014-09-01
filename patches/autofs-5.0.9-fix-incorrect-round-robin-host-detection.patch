@@ -3,7 +3,7 @@ Top:    bc34c3e7c70f8d7c3441c8e72d69b84fb6d74557
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-09-01 09:01:03 +0800
 
-autofs-5.1.0 - fix incorrect round robin host detection
+autofs-5.0.9 - fix incorrect round robin host detection
 
 
 
