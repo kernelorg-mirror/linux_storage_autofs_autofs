@@ -1,5 +1,5 @@
 Version: 1
-Previous: 4a7270a606afa17ea54e56d94502e7c5bc93422a
+Previous: f705ddd7a794d95f31451f0b5030937b990a552d
 Head: 27a3340e0b10c157f9a5aa6bc265da4aa853a98b
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
@@ -9,6 +9,7 @@ Applied:
   autofs-5.0.9-add-master-read-wait-option.patch: 8ce219a599f0e3481e8e3a583f784762e35bbc55
   autofs-5.0.9-add-serialization-to-sasl-init.patch: 27a3340e0b10c157f9a5aa6bc265da4aa853a98b
 Unapplied:
+  autofs-5.1.0-fix-typo-in-flagdir-configure-option.patch: 3aac10f7b72a7156013bf82fb2c544de75892091
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: 9a2af1fbfb33fcdba22b001480a46ca38d526372
   autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch: 7c9497825d2e1f4eafbfab023eba62b78cb3d920
 Hidden:
