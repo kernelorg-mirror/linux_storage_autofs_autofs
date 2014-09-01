@@ -1,0 +1,10 @@
+Bottom: 3d2186d5f1c81427b1b1fe953d9f88c65a3a7c5b
+Top:    3d2186d5f1c81427b1b1fe953d9f88c65a3a7c5b
+Author: Ian Kent <ikent@redhat.com>
+Date:   2014-09-01 09:10:34 +0800
+
+Refresh of autofs-5.0.9-fix-memory-leak-in-get_exports.patch
+
+---
+
+
