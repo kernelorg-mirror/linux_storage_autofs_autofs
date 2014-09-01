@@ -1,6 +1,6 @@
 Bottom: 3d2186d5f1c81427b1b1fe953d9f88c65a3a7c5b
 Top:    7243939286a6785edceeaf78040521e5af697ba3
-Author: Ian Kent <ikent@redhat.com>
+Author: Michael Tokarev <mjt@tls.msk.ru>
 Date:   2014-09-01 08:52:38 +0800
 
 autofs-5.0.9 - fix typo in flagdir configure option
