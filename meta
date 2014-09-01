@@ -1,6 +1,6 @@
 Version: 1
-Previous: e4073ff6d8f1606d1cbca49fd0b44f4f2229b26f
-Head: 6d7bb026ce59d48cfddd7cd8d4428f18bb0c1e92
+Previous: 2922c18db0bcef0b06f270cede57799201b86b8d
+Head: d190c54a8d251bdbbc053664cc986b486737c849
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
@@ -10,8 +10,7 @@ Applied:
   autofs-5.0.9-add-serialization-to-sasl-init.patch: 27a3340e0b10c157f9a5aa6bc265da4aa853a98b
   autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch: 652b18415e5d76347ecb3760f756904feafd69e5
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: f9e7955dad35939d6565f817e02b59575d9de347
-  autofs-5.0.9-fix-typo-in-flagdir-configure-option.patch: f8d0e5a8cd172f3d6345e42fbe6903a05d22af03
-  refresh-temp: 6d7bb026ce59d48cfddd7cd8d4428f18bb0c1e92
+  autofs-5.0.9-fix-typo-in-flagdir-configure-option.patch: d190c54a8d251bdbbc053664cc986b486737c849
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
