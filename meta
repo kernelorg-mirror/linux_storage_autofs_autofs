@@ -1,6 +1,6 @@
 Version: 1
-Previous: b41ace38adb645df0f74df867c78f8ac4bf28040
-Head: 586d8a05d889e3ccfd232cb9d11c62bd0338bd90
+Previous: 5a32cc58822f3223c8887f8f25c65db3a5f02c5c
+Head: 652b18415e5d76347ecb3760f756904feafd69e5
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
@@ -8,8 +8,7 @@ Applied:
   autofs-5.0.9-wait-for-master-map-available-at-start.patch: f7c4a64fc6f1cc9458b1813bca0d3b7a1d1451e4
   autofs-5.0.9-add-master-read-wait-option.patch: 8ce219a599f0e3481e8e3a583f784762e35bbc55
   autofs-5.0.9-add-serialization-to-sasl-init.patch: 27a3340e0b10c157f9a5aa6bc265da4aa853a98b
-  autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch: 9970f6eacae064f48bc44cf3b6fe882ea3e6ead5
-  refresh-temp: 586d8a05d889e3ccfd232cb9d11c62bd0338bd90
+  autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch: 652b18415e5d76347ecb3760f756904feafd69e5
 Unapplied:
   autofs-5.0.9-fix-typo-in-flagdir-configure-option.patch: 39b4643293b1d632cdde5c1e9e3efa04962e9e53
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: 9a2af1fbfb33fcdba22b001480a46ca38d526372

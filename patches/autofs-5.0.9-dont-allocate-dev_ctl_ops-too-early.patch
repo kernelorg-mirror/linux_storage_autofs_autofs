@@ -1,5 +1,5 @@
 Bottom: 4880323a4929e903816daf1699756b5f65de3785
-Top:    63597d49a5d36605f6ca72ee1222a83bd18b0fd2
+Top:    643290447f1bd36e5a145095e3b20af0a4af74e0
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-04-24 13:03:52 +0800
 
@@ -18,6 +18,18 @@ to daemon mode.
 
 ---
 
+diff --git a/CHANGELOG b/CHANGELOG
+index ca66aed..61f1051 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -6,6 +6,7 @@
+ - wait for master map available at start.
+ - add master read wait option.
+ - add serialization to sasl init.
++- dont allocate dev_ctl_ops too early.
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
 diff --git a/lib/mounts.c b/lib/mounts.c
 index 868dcb1..af78067 100644
 --- a/lib/mounts.c
