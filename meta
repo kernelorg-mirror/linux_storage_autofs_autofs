@@ -1,6 +1,6 @@
 Version: 1
-Previous: 9492a1feeecf26b1ad3cbd5f705440121311ea0a
-Head: bef0da23b8c2564eee656a0c69c4a25b49d35ab5
+Previous: 4bf23828ff8524af0782c216c1384b8b73ec8f9a
+Head: 2088d67735c14fdf61028c3ca986290e83c2bf8c
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
@@ -13,6 +13,7 @@ Applied:
   autofs-5.1.0-fix-incorrect-round-robin-host-detection.patch: ab11582338f1d2b6b79a48054d2d2118cab07a68
   autofs-5.1.0-fix-mem-leak-in-create_client.patch: 86999cfb35d9ac8d1bf1acacd1117c761e5ff5de
   autofs-5.1.0-fix-memory-leak-in-get_exports.patch: bef0da23b8c2564eee656a0c69c4a25b49d35ab5
+  refresh-temp: 2088d67735c14fdf61028c3ca986290e83c2bf8c
 Unapplied:
   autofs-5.0.9-fix-typo-in-flagdir-configure-option.patch: 8991cbdf4e2830ef0dec1e27894f4085e360ab8b
 Hidden:
