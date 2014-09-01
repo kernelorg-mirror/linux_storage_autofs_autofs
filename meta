@@ -1,6 +1,6 @@
 Version: 1
-Previous: 67ba3eef8a1cfb0842c3676cf5f1a9199cefbb73
-Head: 86999cfb35d9ac8d1bf1acacd1117c761e5ff5de
+Previous: 9492a1feeecf26b1ad3cbd5f705440121311ea0a
+Head: bef0da23b8c2564eee656a0c69c4a25b49d35ab5
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
@@ -12,8 +12,8 @@ Applied:
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: f9e7955dad35939d6565f817e02b59575d9de347
   autofs-5.1.0-fix-incorrect-round-robin-host-detection.patch: ab11582338f1d2b6b79a48054d2d2118cab07a68
   autofs-5.1.0-fix-mem-leak-in-create_client.patch: 86999cfb35d9ac8d1bf1acacd1117c761e5ff5de
+  autofs-5.1.0-fix-memory-leak-in-get_exports.patch: bef0da23b8c2564eee656a0c69c4a25b49d35ab5
 Unapplied:
   autofs-5.0.9-fix-typo-in-flagdir-configure-option.patch: 8991cbdf4e2830ef0dec1e27894f4085e360ab8b
-  autofs-5.1.0-fix-memory-leak-in-get_exports.patch: f2d1dd23979672807e7210992664ce36038ae589
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
