@@ -1,5 +1,5 @@
 Version: 1
-Previous: 221f09a279c36c1103e91e745c000bbeea976a7d
+Previous: a6457790746864badd231261979e38de3c756a78
 Head: 5ee867aa4585816ea7fe62d2dc30a219a544dbfb
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
@@ -12,7 +12,7 @@ Applied:
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: f9e7955dad35939d6565f817e02b59575d9de347
   autofs-5.0.9-fix-incorrect-round-robin-host-detection.patch: 2e578335e7c6f9050fdbe8841514f0d3b1adb1ec
   autofs-5.0.9-fix-mem-leak-in-create_client.patch: dad8c5690b45ae3b913c15ce783f0bd92e1168c4
-  autofs-5.1.0-fix-memory-leak-in-get_exports.patch: 5ee867aa4585816ea7fe62d2dc30a219a544dbfb
+  autofs-5.0.9-fix-memory-leak-in-get_exports.patch: 5ee867aa4585816ea7fe62d2dc30a219a544dbfb
 Unapplied:
   autofs-5.0.9-fix-typo-in-flagdir-configure-option.patch: 382cb00a52cfe3f9ebdb80f7d796e5c380dfb08c
 Hidden:
