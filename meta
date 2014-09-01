@@ -1,6 +1,6 @@
 Version: 1
-Previous: d8c18fc6b50721f24eef5e9e1e5049d06e775928
-Head: 90172a85d2e123763a476fde654f22d05b8d9453
+Previous: 5b712da9f10001f9643d3a166e0b346cc3d9910c
+Head: bdfc13950ea2b79a3b1301e741a1f9393473a05c
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
@@ -12,6 +12,7 @@ Applied:
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: f9e7955dad35939d6565f817e02b59575d9de347
   autofs-5.0.9-fix-typo-in-flagdir-configure-option.patch: d190c54a8d251bdbbc053664cc986b486737c849
   autofs-5.1.0-fix-incorrect-round-robin-host-detection.patch: 90172a85d2e123763a476fde654f22d05b8d9453
+  refresh-temp: bdfc13950ea2b79a3b1301e741a1f9393473a05c
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
