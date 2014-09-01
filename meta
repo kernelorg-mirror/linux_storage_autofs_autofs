@@ -1,5 +1,5 @@
 Version: 1
-Previous: 2922c18db0bcef0b06f270cede57799201b86b8d
+Previous: 2902e1aa6635d6df1bf4895c022c75b66465bd83
 Head: d190c54a8d251bdbbc053664cc986b486737c849
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
@@ -12,5 +12,6 @@ Applied:
   autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: f9e7955dad35939d6565f817e02b59575d9de347
   autofs-5.0.9-fix-typo-in-flagdir-configure-option.patch: d190c54a8d251bdbbc053664cc986b486737c849
 Unapplied:
+  autofs-5.1.0-fix-incorrect-round-robin-host-detection.patch: 9c9920e2f2b690943f85906a76ac1ba9a6c4f979
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
