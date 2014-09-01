@@ -1,5 +1,5 @@
 Bottom: bc34c3e7c70f8d7c3441c8e72d69b84fb6d74557
-Top:    e0eb6d5236dba40e1946126ae79fe7b3bb55cb13
+Top:    ce15f49bf7c2b7bf29814eabd18b679b7f799a32
 Author: Ian Kent <raven@themaw.net>
 Date:   2014-09-01 09:05:40 +0800
 
@@ -11,6 +11,18 @@ exists without freeing the addrinfo data returned from getaddrinfo(3).
 
 ---
 
+diff --git a/CHANGELOG b/CHANGELOG
+index 943032c..38dcd1a 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -9,6 +9,7 @@
+ - dont allocate dev_ctl_ops too early.
+ - fix race accessing qdn in get_query_dn().
+ - fix incorrect round robin host detection.
++- fix memory leak in create_client().
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
 diff --git a/lib/rpc_subs.c b/lib/rpc_subs.c
 index 5d6ead0..846c40e 100644
 --- a/lib/rpc_subs.c
