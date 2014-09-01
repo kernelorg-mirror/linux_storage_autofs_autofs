@@ -1,48 +1,11 @@
-Bottom: 75ec89d984cc2c7121550f96746a92ee5b318cef
-Top:    013741b988494a66e6e35337044f11f7c3dea388
+Bottom: 4880323a4929e903816daf1699756b5f65de3785
+Top:    4880323a4929e903816daf1699756b5f65de3785
 Author: Ian Kent <ikent@redhat.com>
-Date:   2014-09-01 08:47:42 +0800
+Date:   2014-09-01 08:52:38 +0800
 
 autofs-5.1.0 - fix typo in flagdir configure option
 
 
 ---
 
-diff --git a/CHANGELOG b/CHANGELOG
-index 96f4c2b..84a887b 100644
---- a/CHANGELOG
-+++ b/CHANGELOG
-@@ -27,6 +27,7 @@
- - fix out of order clearing of options buffer.
- - fix reset amd lexer scan buffer.
- - ignore multiple commas in options strings.
-+- fix typo in flagdir configure option.
- 
- 04/06/2014 autofs-5.1.0
- =======================
-diff --git a/configure b/configure
-index dcb82cd..2349bf9 100755
---- a/configure
-+++ b/configure
-@@ -2381,7 +2381,7 @@ if test "${with_flagdir+set}" = set; then :
- 	then
- 		:
- 	else
--		filagdir="${withval}"
-+		flagdir="${withval}"
- 	fi
- 
- fi
-diff --git a/configure.in b/configure.in
-index cd3e7a3..b92f3c5 100644
---- a/configure.in
-+++ b/configure.in
-@@ -114,7 +114,7 @@ AC_ARG_WITH(flagdir,
- 	then
- 		:
- 	else
--		filagdir="${withval}"
-+		flagdir="${withval}"
- 	fi
- )
- AC_MSG_CHECKING([for autofs flag file directory])
+
