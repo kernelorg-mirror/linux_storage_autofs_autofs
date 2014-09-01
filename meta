@@ -1,6 +1,6 @@
 Version: 1
-Previous: 8ddba1c8e324d66f21ced48c2a91da414ca006c9
-Head: 652b18415e5d76347ecb3760f756904feafd69e5
+Previous: 3620e90666431a93f6a1666a16bba71497ef41bb
+Head: e063fd6cf78e0fe27c2b38c365d73c452176d048
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
   autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch: b75c05ed3df42ed60f3b3c726e5bcb05345e91ea
@@ -9,8 +9,8 @@ Applied:
   autofs-5.0.9-add-master-read-wait-option.patch: 8ce219a599f0e3481e8e3a583f784762e35bbc55
   autofs-5.0.9-add-serialization-to-sasl-init.patch: 27a3340e0b10c157f9a5aa6bc265da4aa853a98b
   autofs-5.0.9-dont-allocate-dev_ctl_ops-too-early.patch: 652b18415e5d76347ecb3760f756904feafd69e5
+  autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: e063fd6cf78e0fe27c2b38c365d73c452176d048
 Unapplied:
   autofs-5.0.9-fix-typo-in-flagdir-configure-option.patch: 944b64b6d190542293afe97cfd8269eacdbfa02c
-  autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch: 9a2af1fbfb33fcdba22b001480a46ca38d526372
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
