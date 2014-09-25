@@ -3,7 +3,7 @@ Top:    09b26eccd804eb56852fff6d2ad87935244704c4
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-09-25 10:20:51 +0800
 
-autofs-5.1.0 - clarify multiple mounts description
+autofs-5.0.9 - clarify multiple mounts description
 
 Try and clarify the "Multiple Mounts" and "Replicated Server" sections
 in the autofs(5) man page.
