@@ -1,5 +1,5 @@
 Version: 1
-Previous: 7d3f7de209d62a19763c7d0a2332cd750a835e79
+Previous: 51cd8e83c524be69cb6579264396f7eca6920023
 Head: 068ed9cfe57b6f775dee38687925bb9b516d7a49
 Applied:
   autofs-5.0.9-fix-mistake-in-assignment.patch: e779e53da9e8bf6e3047427ae411d938f29aa7bf
@@ -15,7 +15,7 @@ Applied:
   autofs-5.0.9-fix-memory-leak-in-get_exports.patch: 10e148accaa217e5ac8da7e730498e582efb0680
   autofs-5.0.9-fix-typo-in-flagdir-configure-option.patch: 444715c0db30c950ca3708354d602114b96225ce
   autofs-5.0.9-clarify-multiple-mounts-description.patch: a62941f7b28e02a55ae7842ded29e093172f106e
-  autofs-5.1.0-gaurd-against-incorrect-umount-return.patch: 068ed9cfe57b6f775dee38687925bb9b516d7a49
+  autofs-5.0.9-gaurd-against-incorrect-umount-return.patch: 068ed9cfe57b6f775dee38687925bb9b516d7a49
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
