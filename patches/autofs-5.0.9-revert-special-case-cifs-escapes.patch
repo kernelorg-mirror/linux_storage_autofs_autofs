@@ -3,7 +3,7 @@ Top:    c912dda43d88c8b173b9b8e078f458621e701f9b
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-10-15 14:10:41 +0800
 
-autofs-5.1.0 - revert special case cifs escapes
+autofs-5.0.9 - revert special case cifs escapes
 
 The patch this reverts added an additional dquote on the mount location
 to revolve "\"s but this causes inconsistent quoting between the lookup
