@@ -3,7 +3,7 @@ Top:    1c34419e397eca307c89070071da19e5898d3a0b
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-10-15 12:52:35 +0800
 
-autofs-5.1.0 - update man page autofs(8) for systemd
+autofs-5.0.9 - update man page autofs(8) for systemd
 
 Update the autofs(8) man page to account for systems using systemd.
 
