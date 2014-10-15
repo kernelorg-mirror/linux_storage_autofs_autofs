@@ -1,8 +1,8 @@
 Version: 1
-Previous: 9f38c173f8937b5dc2eae4a037df6201da3b9692
+Previous: e042dc19f243237c3ab0abef21182ec0a381148a
 Head: 64c1666b35dbd38311df5b7fe9c5b35a97e51334
 Applied:
-  autofs-5.1.0-revert-special-case-cifs-escapes.patch: 64c1666b35dbd38311df5b7fe9c5b35a97e51334
+  autofs-5.0.9-revert-special-case-cifs-escapes.patch: 64c1666b35dbd38311df5b7fe9c5b35a97e51334
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
