@@ -1,0 +1,108 @@
+Bottom: 1c34419e397eca307c89070071da19e5898d3a0b
+Top:    c912dda43d88c8b173b9b8e078f458621e701f9b
+Author: Ian Kent <ikent@redhat.com>
+Date:   2014-10-15 14:10:41 +0800
+
+autofs-5.1.0 - revert special case cifs escapes
+
+The patch this reverts added an additional dquote on the mount location
+to revolve "\"s but this causes inconsistent quoting between the lookup
+key and the mount location when it is substituted using the &.
+
+As described in the original patch:
+"Since "\" is a valid seperator for cifs shares it can't be used to escape
+characters in the share name passed to mount.cifs. So we have no choice
+but to require that the seperator we use is "/" and de-quote the string
+before sending it to mount.cifs."
+
+We do need to require that the seperator "/" is used which alone should
+eliminate the need for an additional dequote and expect that invalid
+share name mounts will fail.
+
+
+---
+
+diff --git a/CHANGELOG b/CHANGELOG
+index e707045..3f2695f 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -15,6 +15,7 @@
+ - clarify multiple mounts description.
+ - gaurd against incorrect umount return.
+ - update man page autofs(8) for systemd.
++- revert special case cifs escapes.
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
+diff --git a/modules/mount_generic.c b/modules/mount_generic.c
+index 79e3d32..f04e750 100644
+--- a/modules/mount_generic.c
++++ b/modules/mount_generic.c
+@@ -39,7 +39,6 @@ int mount_mount(struct autofs_point *ap, const char *root, const char *name, int
+ {
+ 	char fullpath[PATH_MAX];
+ 	char buf[MAX_ERR_BUF];
+-	char *loc;
+ 	int err;
+ 	int len, status, existed = 1;
+ 
+@@ -75,44 +74,22 @@ int mount_mount(struct autofs_point *ap, const char *root, const char *name, int
+ 	if (!status)
+ 		existed = 0;
+ 
+-	/*
+-	 * Special case quoting for cifs share names.
+-	 *
+-	 * Since "\" is a valid seperator for cifs shares it can't be
+-	 * used to escape characters in the share name passed to
+-	 * mount.cifs. So we have no choice but to require that the
+-	 * seperator we use is "/" and de-quote the string before
+-	 * sending it to mount.cifs.
+-	 */
+-	loc = NULL;
+-	if (strcmp(fstype, "cifs"))
+-		loc = strdup(what);
+-	else
+-		loc = dequote(what, strlen(what), ap->logopt);
+-	if (!loc) {
+-		error(ap->logopt,
+-		      MODPREFIX "failed to alloc buffer for mount location");
+-		return 1;
+-	}
+-
+ 	if (options && options[0]) {
+ 		debug(ap->logopt,
+ 		      MODPREFIX "calling mount -t %s " SLOPPY "-o %s %s %s",
+-		      fstype, options, loc, fullpath);
++		      fstype, options, what, fullpath);
+ 
+ 		err = spawn_mount(ap->logopt, "-t", fstype,
+-			     SLOPPYOPT "-o", options, loc, fullpath, NULL);
++			     SLOPPYOPT "-o", options, what, fullpath, NULL);
+ 	} else {
+ 		debug(ap->logopt, MODPREFIX "calling mount -t %s %s %s",
+-		      fstype, loc, fullpath);
+-		err = spawn_mount(ap->logopt, "-t", fstype, loc, fullpath, NULL);
++		      fstype, what, fullpath);
++		err = spawn_mount(ap->logopt, "-t", fstype, what, fullpath, NULL);
+ 	}
+ 
+ 	if (err) {
+ 		info(ap->logopt, MODPREFIX "failed to mount %s (type %s) on %s",
+-		     loc, fstype, fullpath);
+-
+-		free(loc);
++		     what, fstype, fullpath);
+ 
+ 		if (ap->type != LKP_INDIRECT)
+ 			return 1;
+@@ -123,8 +100,7 @@ int mount_mount(struct autofs_point *ap, const char *root, const char *name, int
+ 		return 1;
+ 	} else {
+ 		debug(ap->logopt, MODPREFIX "mounted %s type %s on %s",
+-		     loc, fstype, fullpath);
+-		free(loc);
++		     what, fstype, fullpath);
+ 		return 0;
+ 	}
+ }
