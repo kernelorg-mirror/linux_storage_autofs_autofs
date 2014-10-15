@@ -3,7 +3,7 @@ Top:    01a33cf750298834984b0cb290f61736c52d3373
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-10-15 12:50:56 +0800
 
-autofs-5.1.0 - gaurd against incorrect umount return
+autofs-5.0.9 - gaurd against incorrect umount return
 
 If umount(8) returns a fail but the mount is actually umounted autofs
 can incorrectly try reconstruct mount triggers. This can lead to the
