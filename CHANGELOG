@@ -34,6 +34,7 @@
 - gaurd against incorrect umount return.
 - update man page autofs(8) for systemd.
 - fix fix master map type check.
+- init qdn before use in get_query_dn().
 
 04/06/2014 autofs-5.1.0
 =======================
