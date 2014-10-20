@@ -15,6 +15,37 @@
 - clarify multiple mounts description.
 - gaurd against incorrect umount return.
 - update man page autofs(8) for systemd.
+- init qdn before use in get_query_dn().
+
+04/06/2014 autofs-5.1.0
+=======================
+- fix mistake in assignment.
+- add amd map format parser.
+- check for non existent negative entries in lookup_ghost().
+- fix reset flex scan buffer on init.
+- fix fix negative status being reset on map read.
+- amd lookup update lookup ldap to handle amd keys.
+  - inadvertantly dropped from initial series.
+- amd lookup update lookup hesiod to handle amd keys.
+  - inadvertantly dropped from initial series.
+- fix wildcard key lookup.
+- fix out of order amd timestamp lookup.
+- fix ldap default schema config.
+- fix ldap default master map name config.
+- fix map format init in lookup_init().
+- fix incorrect max key length in defaults get_hash().
+- fix xfn sets incorrect lexer state.
+- fix old style key lookup.
+- fix expire when server not responding.
+- fix ldap_uri config update.
+- fix typo in conf_load_autofs_defaults().
+- fix hash on confg option add and delete.
+- add plus to path match pattern.
+- fix multi entry ldap option handling.
+- cleanup options in amd_parse.c
+- allow empty value for some map options.
+- allow empty value in macro selectors.
+>>>>>>> patched
 
 28/03/2014 autofs-5.0.9
 =======================
