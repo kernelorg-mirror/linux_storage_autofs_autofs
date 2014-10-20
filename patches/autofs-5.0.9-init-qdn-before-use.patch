@@ -3,7 +3,7 @@ Top:    b32de7fc72e400fb433687b22fa86cbd664c4d9b
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-10-20 10:34:39 +0800
 
-autofs-5.1.0 - init qdn before use in get_query_dn()
+autofs-5.0.9 .9 .9 .9 .9 .9 .9 .9 .9 - init qdn before use in get_query_dn()
 
 Ensure qdn is initialized before use in case there's garbage in it.
 
