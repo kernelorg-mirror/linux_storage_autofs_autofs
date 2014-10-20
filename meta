@@ -1,9 +1,9 @@
 Version: 1
-Previous: 10e78de7829f78985374f0eaae2c5ecf8d994d64
-Head: 6fa3bda48a4600e18ae25aa2ff9d526368573b59
+Previous: df6d17d82ca1c236dfee8c0583093a9dcae16685
+Head: a65fb8ab1bcc20da7cb035615f512b4f9e7d9263
 Applied:
   autofs-5.0.9-init-qdn-before-use.patch: 6fa3bda48a4600e18ae25aa2ff9d526368573b59
+  autofs-5.0.9-revert-special-case-cifs-escapes.patch: a65fb8ab1bcc20da7cb035615f512b4f9e7d9263
 Unapplied:
-  autofs-5.0.9-revert-special-case-cifs-escapes.patch: 5ea52c300031237ad9193556d6251adb602e942c
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
