@@ -3,7 +3,7 @@ Top:    852a2a7caac87685e15275904e2f95d3e213b549
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-10-24 13:59:59 +0800
 
-autofs-5.1.0 - fix typo in update_hosts_mounts()
+autofs-5.0.9 - fix typo in update_hosts_mounts()
 
 Correct the stutter in the update exports message.
 
