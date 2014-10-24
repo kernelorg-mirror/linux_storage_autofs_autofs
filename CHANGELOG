@@ -16,6 +16,7 @@
 - gaurd against incorrect umount return.
 - update man page autofs(8) for systemd.
 - init qdn before use in get_query_dn().
+- fix typo in update_hosts_mounts().
 
 28/03/2014 autofs-5.0.9
 =======================
