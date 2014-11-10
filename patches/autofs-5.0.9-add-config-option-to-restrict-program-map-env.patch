@@ -1,5 +1,5 @@
 Bottom: e2846bf4c0d68237ccd626a964d8a5bc566cfa83
-Top:    7286351b1510249620899e9365c14491631365d7
+Top:    ff2c982b91f0830f6885df141f06ede3bbaa503d
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-11-10 14:37:44 +0800
 
@@ -65,3 +65,19 @@ index 41945f5..00e23f4 100644
  unsigned int defaults_get_ldap_timeout(void)
  {
  	int res;
+diff --git a/man/autofs.5 b/man/autofs.5
+index 46f3eb4..7d53049 100644
+--- a/man/autofs.5
++++ b/man/autofs.5
+@@ -189,6 +189,11 @@ SHOST	Short hostname (domain part removed if present)
+ .fi
+ .RE
+ .sp
++if enabled in the autofs configuration these additional variables will
++be set in the environment for program map execution (beware, enabling
++this can allow a privilege escalation).
++.RE
++.sp
+ Additional entries can be defined with the -Dvariable=Value map-option to
+ .BR automount (8).
+ .SS Executable Maps
