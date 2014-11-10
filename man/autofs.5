@@ -189,6 +189,11 @@ SHOST	Short hostname (domain part removed if present)
 .fi
 .RE
 .sp
+if enabled in the autofs configuration these additional variables will
+be set in the environment for program map execution (beware, enabling
+this can allow a privilege escalation).
+.RE
+.sp
 Additional entries can be defined with the -Dvariable=Value map-option to
 .BR automount (8).
 .SS Executable Maps
