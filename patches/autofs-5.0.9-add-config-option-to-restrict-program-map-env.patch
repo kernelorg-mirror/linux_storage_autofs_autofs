@@ -1,0 +1,18 @@
+Bottom: e2846bf4c0d68237ccd626a964d8a5bc566cfa83
+Top:    e2846bf4c0d68237ccd626a964d8a5bc566cfa83
+Author: Ian Kent <ikent@redhat.com>
+Date:   2014-11-10 14:37:44 +0800
+
+autofs-5.0.9 - add config option to restrict program map env
+
+Enabling the extended environment (including $HOME, for example) for
+program maps opens automount(8) to a privilege escalation.
+
+Rather than just removing the entended environment a configuration
+option is added to disable it by default so that those who wish to
+use it can do so if they wish.
+
+
+---
+
+
