@@ -1,0 +1,53 @@
+Bottom: 23c4c19870caee7b3c0fa3f8d2341d54e58f27fe
+Top:    ea40d9cf1376d612df167b22f47ded611faec3a0
+Author: Ian Kent <ikent@redhat.com>
+Date:   2014-11-10 14:55:41 +0800
+
+Refresh of autofs-5.0.9-add-config-option-to-restrict-program-map-env.patch
+
+---
+
+diff --git a/redhat/autofs.sysconfig.in b/redhat/autofs.sysconfig.in
+index 1902ade..3753dc8 100644
+--- a/redhat/autofs.sysconfig.in
++++ b/redhat/autofs.sysconfig.in
+@@ -58,6 +58,17 @@ MOUNT_NFS_DEFAULT_PROTOCOL=4
+ #
+ #LOGGING="none"
+ #
++# EXTRA_PROGRAM_MAP_ENV - set additional environment that is available
++#                         for use in map entries when a program map is
++#                         run. Since program maps are run as the
++#                         privileded user this opens automount(8) to
++#                         potential user privilege escalation when the
++#                         program map is written in a language that
++#                         can load components from, for example, a
++#                         user home directory.
++#
++# EXTRA_PROGRAM_MAP_ENV="no"
++#
+ # Define base dn for map dn lookup.
+ #
+ # Define server URIs
+diff --git a/samples/autofs.conf.default.in b/samples/autofs.conf.default.in
+index 5fa030a..5627aa6 100644
+--- a/samples/autofs.conf.default.in
++++ b/samples/autofs.conf.default.in
+@@ -57,6 +57,17 @@ BROWSE_MODE="no"
+ #
+ #LOGGING="none"
+ #
++# EXTRA_PROGRAM_MAP_ENV - set additional environment that is available
++#                         for use in map entries when a program map is
++#                         run. Since program maps are run as the
++#                         privileded user this opens automount(8) to
++#                         potential user privilege escalation when the
++#                         program map is written in a language that
++#                         can load components from, for example, a
++#                         user home directory.
++#
++# EXTRA_PROGRAM_MAP_ENV="no"
++#
+ # Define server URIs
+ #
+ # LDAP_URI - space seperated list of server uris of the form
