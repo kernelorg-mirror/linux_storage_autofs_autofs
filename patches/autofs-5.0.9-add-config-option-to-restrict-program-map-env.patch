@@ -1,5 +1,5 @@
 Bottom: e2846bf4c0d68237ccd626a964d8a5bc566cfa83
-Top:    ea40d9cf1376d612df167b22f47ded611faec3a0
+Top:    e6bdfb507ee616f199734376ca53d281ee369043
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-11-10 14:37:44 +0800
 
@@ -15,6 +15,18 @@ use it can do so if they wish.
 
 ---
 
+diff --git a/CHANGELOG b/CHANGELOG
+index 7932e62..bade237 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -18,6 +18,7 @@
+ - init qdn before use in get_query_dn().
+ - fix typo in update_hosts_mounts().
+ - revert special case cifs escapes.
++- add config option to restrict program map env.
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
 diff --git a/include/defaults.h b/include/defaults.h
 index 1181d25..3c513e1 100644
 --- a/include/defaults.h
