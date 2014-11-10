@@ -36,6 +36,7 @@
 #define ENV_NAME_NEGATIVE_TIMEOUT	"NEGATIVE_TIMEOUT"
 #define ENV_NAME_BROWSE_MODE		"BROWSE_MODE"
 #define ENV_NAME_LOGGING		"LOGGING"
+#define ENV_NAME_EXTRA_PROGRAM_MAP_ENV	"EXTRA_PROGRAM_MAP_ENV"
 
 #define LDAP_URI			"LDAP_URI"
 #define ENV_LDAP_TIMEOUT		"LDAP_TIMEOUT"
@@ -640,6 +641,17 @@ unsigned int defaults_get_logging(void)
 	free(res);
 
 	return logging;
+}
+
+unsigned int defaults_get_extra_program_map_env(void)
+{
+	int res;
+
+	res = get_env_yesno(ENV_NAME_EXTRA_PROGRAM_MAP_ENV);
+	if (res < 0)
+		res = DEFAULT_EXTRA_PROGRAM_MAP_ENV;
+
+	return res;
 }
 
 unsigned int defaults_get_ldap_timeout(void)
