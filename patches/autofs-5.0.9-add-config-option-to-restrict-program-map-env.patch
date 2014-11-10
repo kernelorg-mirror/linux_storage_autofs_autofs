@@ -1,5 +1,5 @@
 Bottom: e2846bf4c0d68237ccd626a964d8a5bc566cfa83
-Top:    f9b9f0580d24e3a3c0f22e1b7391b82fcec50d86
+Top:    23c4c19870caee7b3c0fa3f8d2341d54e58f27fe
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-11-10 14:37:44 +0800
 
@@ -100,3 +100,17 @@ index 46f3eb4..7d53049 100644
  Additional entries can be defined with the -Dvariable=Value map-option to
  .BR automount (8).
  .SS Executable Maps
+diff --git a/modules/lookup_program.c b/modules/lookup_program.c
+index 6ce94e4..1d95f5f 100644
+--- a/modules/lookup_program.c
++++ b/modules/lookup_program.c
+@@ -271,7 +271,8 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
+ 		 * MAPFMT_DEFAULT must be "sun" for ->parse_init() to have setup
+ 		 * the macro table.
+ 		 */
+-		if (ctxt->mapfmt && strcmp(ctxt->mapfmt, "MAPFMT_DEFAULT")) {
++		if (defaults_get_extra_program_map_env() &&
++		    ctxt->mapfmt && strcmp(ctxt->mapfmt, "MAPFMT_DEFAULT")) {
+ 			struct parse_context *pctxt = (struct parse_context *) ctxt->parse->context;
+ 			/* Add standard environment as seen by sun map parser */
+ 			pctxt->subst = addstdenv(pctxt->subst);
