@@ -18,6 +18,7 @@
 - init qdn before use in get_query_dn().
 - fix typo in update_hosts_mounts().
 - revert special case cifs escapes.
+- add config option to restrict program map env.
 
 28/03/2014 autofs-5.0.9
 =======================
