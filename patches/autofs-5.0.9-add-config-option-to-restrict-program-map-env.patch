@@ -1,5 +1,5 @@
 Bottom: e2846bf4c0d68237ccd626a964d8a5bc566cfa83
-Top:    ff2c982b91f0830f6885df141f06ede3bbaa503d
+Top:    f9b9f0580d24e3a3c0f22e1b7391b82fcec50d86
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-11-10 14:37:44 +0800
 
@@ -65,6 +65,25 @@ index 41945f5..00e23f4 100644
  unsigned int defaults_get_ldap_timeout(void)
  {
  	int res;
+diff --git a/man/auto.master.5.in b/man/auto.master.5.in
+index 08ea1dc..fe66477 100644
+--- a/man/auto.master.5.in
++++ b/man/auto.master.5.in
+@@ -258,6 +258,14 @@ options replace the global options (program default "yes", append options).
+ .TP
+ .B LOGGING
+ set default log level "none", "verbose" or "debug" (program default "none").
++.TP
++.B EXTRA_PROGRAM_MAP_ENV
++.br
++set additional environment that is available for use in map entries when
+++a program map is run. Since program maps are run as the privileded user
+++this opens automount(8) to potential user privilege escalation when the
+++program map is written in a language that can load components from, for
+++example, a user home directory (program default "no").
+ .SH BUILTIN MAP -hosts
+ If "-hosts" is given as the map then accessing a key under the mount point
+ which corresponds to a hostname will allow access to the exports of that
 diff --git a/man/autofs.5 b/man/autofs.5
 index 46f3eb4..7d53049 100644
 --- a/man/autofs.5
