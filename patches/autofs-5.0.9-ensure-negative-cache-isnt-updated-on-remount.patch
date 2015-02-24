@@ -3,7 +3,7 @@ Top:    9d974694f9fc5309cd9fce0d9132f9b26be20c96
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-02-24 18:17:39 +0800
 
-autofs-5.1.0 - ensure negative cache isn't updated on remount
+autofs-5.0.9 .9 .9 .9 .9 .9 .9 .9 .9 - ensure negative cache isn't updated on remount
 
 The negative cache shouldn't be updated when re-connecting at
 startup but a couple of lookup modules didn't check for this
