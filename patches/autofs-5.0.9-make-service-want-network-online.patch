@@ -3,7 +3,7 @@ Top:    15f1091604414e67a5fd3b254bf9ae9b83a9044f
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-02-24 18:06:12 +0800
 
-autofs-5.1.0 - make service want network-online
+autofs-5.0.9 - make service want network-online
 
 autofs often fails to start properly in Fedora with recent systemd.
 
