@@ -3,7 +3,7 @@ Top:    6200fb58971ca37677f9adaafcc69b01f1f7b572
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-02-24 18:04:11 +0800
 
-autofs-5.1.0 - dont pass sloppy option for other than nfs mounts
+autofs-5.0.9 - dont pass sloppy option for other than nfs mounts
 
 Historically autofs added an option to mounts, called the sloppy
 option, meant to allow mount(8) to ignore invalid mount options.
