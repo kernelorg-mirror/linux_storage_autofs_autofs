@@ -1,11 +1,11 @@
 Version: 1
-Previous: 76c8fbe4431822e21cce21247696dd8a2d76df3f
-Head: 4c28e3b55dd73e13d35b9e20c2f42bea07cbb3ca
+Previous: a8ef9a6c2489cb5bdf0fbfd6ff1b1e77199d4209
+Head: a91ccda26f9eaca13941aadeea2f60a0bebb7bdd
 Applied:
+Unapplied:
   autofs-5.0.9-init-qdn-before-use.patch: 6fa3bda48a4600e18ae25aa2ff9d526368573b59
   autofs-5.0.9-fix-typo-in-update_hosts_mounts.patch: 771fadcaf150d1821bf7867dfbfbc37f2b9977aa
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: bc07712b757c605a1cb7a42898fb8403da857c8c
   autofs-5.0.9-add-config-option-to-restrict-program-map-env.patch: 4c28e3b55dd73e13d35b9e20c2f42bea07cbb3ca
-Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
