@@ -3,7 +3,7 @@ Top:    fe189a995cdb000171a5e77debeb617b604b7fb9
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-02-24 18:14:54 +0800
 
-autofs-5.1.0 - make negative cache update consistent for all lookup modules
+autofs-5.0.9 - make negative cache update consistent for all lookup modules
 
 Use common function for negative cache update everywhere to ensure consistency.
 
