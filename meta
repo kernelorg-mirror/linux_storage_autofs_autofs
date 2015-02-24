@@ -1,6 +1,6 @@
 Version: 1
-Previous: b0d03b9dee41d1f95c24988ed2859a0c77212c7e
-Head: 1473a1ecd9d04fb45f4de6a171f44de52ad5d8cb
+Previous: 0d492256ef19568065135a2e91eb626c883ae150
+Head: dac8f81e7252925c104da5ea37c49cbedf7420ab
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -9,6 +9,7 @@ Applied:
   autofs-5.0.9-fix-typo-in-update_hosts_mounts.patch: cc934add1669f548919181d6b355fa0b49b662c9
   autofs-5.0.9-make-negative-cache-update-consistent-for-all-lookup-modules.patch: dfeed01d143e1742f860d0e9d365173c2e36add9
   autofs-5.0.9-ensure-negative-cache-isnt-updated-on-remount.patch: 1473a1ecd9d04fb45f4de6a171f44de52ad5d8cb
+  autofs-5.1.0-dont-add-wildcard-to-negative-cache.patch: dac8f81e7252925c104da5ea37c49cbedf7420ab
 Unapplied:
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: bc07712b757c605a1cb7a42898fb8403da857c8c
   autofs-5.0.9-add-config-option-to-restrict-program-map-env.patch: 4c28e3b55dd73e13d35b9e20c2f42bea07cbb3ca
