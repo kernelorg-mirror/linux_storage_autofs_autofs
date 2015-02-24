@@ -1,11 +1,12 @@
 Version: 1
-Previous: 2c9d9b1c8bdbb3de02e47013155038c0ceb53674
-Head: a52abb18ff0bdc2b3e0a8d17dd1eb060f940de80
+Previous: f8b09c1223aa0a638371de126b7602b4e0db4c1b
+Head: 7a91d2ff5dd2ebdfd5a79bf46b59f68e99e36a19
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
   autofs-5.0.9-fix-fix-master-map-type-check.patch: aad9f2b3a148dc4fb8033568ea63a3f880776cc9
   autofs-5.0.9-init-qdn-before-use.patch: a52abb18ff0bdc2b3e0a8d17dd1eb060f940de80
+  refresh-temp: 7a91d2ff5dd2ebdfd5a79bf46b59f68e99e36a19
 Unapplied:
   autofs-5.0.9-fix-typo-in-update_hosts_mounts.patch: 771fadcaf150d1821bf7867dfbfbc37f2b9977aa
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: bc07712b757c605a1cb7a42898fb8403da857c8c
