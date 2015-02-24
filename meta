@@ -1,5 +1,5 @@
 Version: 1
-Previous: 0f084252686c85789dce45e33dae3f16195169b0
+Previous: 586c9db5e9ce2039fd2a117fe64c69fb954019b1
 Head: cc934add1669f548919181d6b355fa0b49b662c9
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
@@ -8,6 +8,7 @@ Applied:
   autofs-5.0.9-init-qdn-before-use.patch: 961e70b5ed00834397d4688c3e59a338f8111472
   autofs-5.0.9-fix-typo-in-update_hosts_mounts.patch: cc934add1669f548919181d6b355fa0b49b662c9
 Unapplied:
+  autofs-5.1.0-make-negative-cache-update-consistent-for-all-lookup-modules.patch: 9a6647c3f77dd8db71282f471953452affbc1dba
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: bc07712b757c605a1cb7a42898fb8403da857c8c
   autofs-5.0.9-add-config-option-to-restrict-program-map-env.patch: 4c28e3b55dd73e13d35b9e20c2f42bea07cbb3ca
 Hidden:
