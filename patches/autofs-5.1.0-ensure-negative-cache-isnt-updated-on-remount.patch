@@ -1,0 +1,54 @@
+Bottom: fe189a995cdb000171a5e77debeb617b604b7fb9
+Top:    9d974694f9fc5309cd9fce0d9132f9b26be20c96
+Author: Ian Kent <ikent@redhat.com>
+Date:   2015-02-24 18:17:39 +0800
+
+autofs-5.1.0 - ensure negative cache isn't updated on remount
+
+The negative cache shouldn't be updated when re-connecting at
+startup but a couple of lookup modules didn't check for this
+case.
+
+
+---
+
+diff --git a/CHANGELOG b/CHANGELOG
+index b81a2cd..572f9a7 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -21,6 +21,7 @@
+ - init qdn before use in get_query_dn().
+ - fix typo in update_hosts_mounts().
+ - make negative cache update consistent for all lookup modules.
++- ensure negative cache isn't updated on remount.
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
+diff --git a/modules/lookup_hosts.c b/modules/lookup_hosts.c
+index 02bf970..0d48356 100644
+--- a/modules/lookup_hosts.c
++++ b/modules/lookup_hosts.c
+@@ -151,6 +151,9 @@ static int do_parse_mount(struct autofs_point *ap, struct map_source *source,
+ 	if (ret) {
+ 		struct mapent_cache *mc = source->mc;
+ 
++		/* Don't update negative cache when re-connecting */
++		if (ap->flags & MOUNT_FLAG_REMOUNT)
++			return NSS_STATUS_TRYAGAIN;
+ 		cache_writelock(mc);
+ 		cache_update_negative(mc, source, name, ap->negative_timeout);
+ 		cache_unlock(mc);
+diff --git a/modules/lookup_program.c b/modules/lookup_program.c
+index e40b177..c5ca95a 100644
+--- a/modules/lookup_program.c
++++ b/modules/lookup_program.c
+@@ -448,6 +448,9 @@ out_free:
+ 		free(mapent);
+ 
+ 	if (ret) {
++		/* Don't update negative cache when re-connecting */
++		if (ap->flags & MOUNT_FLAG_REMOUNT)
++			return NSS_STATUS_TRYAGAIN;
+ 		cache_writelock(mc);
+ 		cache_update_negative(mc, source, name, ap->negative_timeout);
+ 		cache_unlock(mc);
