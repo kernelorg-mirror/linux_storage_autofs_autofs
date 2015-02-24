@@ -1,5 +1,5 @@
-Bottom: b32de7fc72e400fb433687b22fa86cbd664c4d9b
-Top:    852a2a7caac87685e15275904e2f95d3e213b549
+Bottom: 0f990964da7f95283755d661471b9a9240bff78e
+Top:    152e5302498b2ac40d1c876a199c1ca00b70cf74
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-10-24 13:59:59 +0800
 
@@ -11,12 +11,12 @@ Correct the stutter in the update exports message.
 ---
 
 diff --git a/CHANGELOG b/CHANGELOG
-index 8c7713d..9b44af8 100644
+index 692783e..9b16bc6 100644
 --- a/CHANGELOG
 +++ b/CHANGELOG
-@@ -16,6 +16,7 @@
- - gaurd against incorrect umount return.
- - update man page autofs(8) for systemd.
+@@ -19,6 +19,7 @@
+ - make service want network-online.
+ - fix fix master map type check.
  - init qdn before use in get_query_dn().
 +- fix typo in update_hosts_mounts().
  
