@@ -3,7 +3,7 @@ Top:    6b96108f22ac3ca9513c79ada46bb7c606789281
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-02-24 18:08:33 +0800
 
-autofs-5.1.0 - fix fix master map type check
+autofs-5.0.9 - fix fix master map type check
 
 The map type is of the form <type>[,<format>] but the master map type
 check for the old style map syntax wasn't allowing for <format> to be
