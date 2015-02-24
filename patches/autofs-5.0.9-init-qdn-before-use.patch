@@ -1,5 +1,5 @@
 Bottom: 6b96108f22ac3ca9513c79ada46bb7c606789281
-Top:    6b96108f22ac3ca9513c79ada46bb7c606789281
+Top:    0f990964da7f95283755d661471b9a9240bff78e
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-10-20 10:34:39 +0800
 
@@ -10,4 +10,28 @@ Ensure qdn is initialized before use in case there's garbage in it.
 
 ---
 
-
+diff --git a/CHANGELOG b/CHANGELOG
+index 2e80139..692783e 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -18,6 +18,7 @@
+ - dont pass sloppy option for other than nfs mounts.
+ - make service want network-online.
+ - fix fix master map type check.
++- init qdn before use in get_query_dn().
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
+diff --git a/modules/lookup_ldap.c b/modules/lookup_ldap.c
+index a40b6fe..9540937 100644
+--- a/modules/lookup_ldap.c
++++ b/modules/lookup_ldap.c
+@@ -325,7 +325,7 @@ LDAP *init_ldap_connection(unsigned logopt, const char *uri, struct lookup_conte
+ static int get_query_dn(unsigned logopt, LDAP *ldap, struct lookup_context *ctxt, const char *class, const char *key)
+ {
+ 	char buf[MAX_ERR_BUF];
+-	char *query, *dn, *qdn;
++	char *query, *dn, *qdn = NULL;
+ 	LDAPMessage *result = NULL, *e;
+ 	char *attrs[2];
+ 	struct berval **value;
