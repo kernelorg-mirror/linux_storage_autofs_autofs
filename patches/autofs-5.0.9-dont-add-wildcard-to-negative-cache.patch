@@ -3,7 +3,7 @@ Top:    d6b3e833f7d81eaaa0e9ef39e28e45aa4bf60437
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-02-24 18:18:57 +0800
 
-autofs-5.1.0 - dont add wildcard to negative cache
+autofs-5.0.9 - dont add wildcard to negative cache
 
 If the wilcard is added to the negative cache it prevents any
 further matching of the wildcard for the given map.
