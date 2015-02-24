@@ -1,5 +1,5 @@
-Bottom: 1c34419e397eca307c89070071da19e5898d3a0b
-Top:    b32de7fc72e400fb433687b22fa86cbd664c4d9b
+Bottom: 6b96108f22ac3ca9513c79ada46bb7c606789281
+Top:    6b96108f22ac3ca9513c79ada46bb7c606789281
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-10-20 10:34:39 +0800
 
@@ -10,28 +10,4 @@ Ensure qdn is initialized before use in case there's garbage in it.
 
 ---
 
-diff --git a/CHANGELOG b/CHANGELOG
-index e707045..8c7713d 100644
---- a/CHANGELOG
-+++ b/CHANGELOG
-@@ -15,6 +15,7 @@
- - clarify multiple mounts description.
- - gaurd against incorrect umount return.
- - update man page autofs(8) for systemd.
-+- init qdn before use in get_query_dn().
- 
- 28/03/2014 autofs-5.0.9
- =======================
-diff --git a/modules/lookup_ldap.c b/modules/lookup_ldap.c
-index a40b6fe..9540937 100644
---- a/modules/lookup_ldap.c
-+++ b/modules/lookup_ldap.c
-@@ -325,7 +325,7 @@ LDAP *init_ldap_connection(unsigned logopt, const char *uri, struct lookup_conte
- static int get_query_dn(unsigned logopt, LDAP *ldap, struct lookup_context *ctxt, const char *class, const char *key)
- {
- 	char buf[MAX_ERR_BUF];
--	char *query, *dn, *qdn;
-+	char *query, *dn, *qdn = NULL;
- 	LDAPMessage *result = NULL, *e;
- 	char *attrs[2];
- 	struct berval **value;
+

@@ -1,12 +1,12 @@
 Version: 1
-Previous: a18a9926ed69ab28d8e0bb1a382c09c0bc42832d
-Head: aad9f2b3a148dc4fb8033568ea63a3f880776cc9
+Previous: 2c9d9b1c8bdbb3de02e47013155038c0ceb53674
+Head: a52abb18ff0bdc2b3e0a8d17dd1eb060f940de80
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
   autofs-5.0.9-fix-fix-master-map-type-check.patch: aad9f2b3a148dc4fb8033568ea63a3f880776cc9
+  autofs-5.0.9-init-qdn-before-use.patch: a52abb18ff0bdc2b3e0a8d17dd1eb060f940de80
 Unapplied:
-  autofs-5.0.9-init-qdn-before-use.patch: 6fa3bda48a4600e18ae25aa2ff9d526368573b59
   autofs-5.0.9-fix-typo-in-update_hosts_mounts.patch: 771fadcaf150d1821bf7867dfbfbc37f2b9977aa
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: bc07712b757c605a1cb7a42898fb8403da857c8c
   autofs-5.0.9-add-config-option-to-restrict-program-map-env.patch: 4c28e3b55dd73e13d35b9e20c2f42bea07cbb3ca
