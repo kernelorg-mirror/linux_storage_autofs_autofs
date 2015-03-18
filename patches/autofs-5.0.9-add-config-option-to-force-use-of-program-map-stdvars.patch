@@ -3,7 +3,7 @@ Top:    968f7ef50b0a87bc8bf76bd594d9f43214c86730
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-03-18 12:25:22 +0800
 
-autofs-5.1.0 - add config option to force use of program map stdvars
+autofs-5.0.9 - add config option to force use of program map stdvars
 
 Enabling the extended environment (including $HOME, for example) for
 program maps opens automount(8) to a privilege escalation.
