@@ -1,6 +1,6 @@
 Version: 1
-Previous: 7824e2930ad6c86db11f08c2b1486726b15ba9bf
-Head: 2823e47d734ad57cf6800edc590f1e2224701f13
+Previous: 67d06b299bc43be19ef54476d2e486463fbdb875
+Head: 22dc975102391d4cd3bed986350300663d8fb7ff
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -11,7 +11,6 @@ Applied:
   autofs-5.0.9-ensure-negative-cache-isnt-updated-on-remount.patch: 1473a1ecd9d04fb45f4de6a171f44de52ad5d8cb
   autofs-5.0.9-dont-add-wildcard-to-negative-cache.patch: 986d91e85ddd74aeded802aab01bf8892c2c8019
   autofs-5.0.9-add-a-prefix-to-program-map-stdvars.patch: 22dc975102391d4cd3bed986350300663d8fb7ff
-  refresh-temp: 2823e47d734ad57cf6800edc590f1e2224701f13
 Unapplied:
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: bc07712b757c605a1cb7a42898fb8403da857c8c
   autofs-5.0.9-add-config-option-to-restrict-program-map-env.patch: 4c28e3b55dd73e13d35b9e20c2f42bea07cbb3ca
