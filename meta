@@ -1,5 +1,5 @@
 Version: 1
-Previous: 0c16a29d850439545fe2c69e6d7cfa29c3fc0a33
+Previous: 59e25f4a7336c37ffc55d3ce269d1c5790289fa3
 Head: 986d91e85ddd74aeded802aab01bf8892c2c8019
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
@@ -11,6 +11,7 @@ Applied:
   autofs-5.0.9-ensure-negative-cache-isnt-updated-on-remount.patch: 1473a1ecd9d04fb45f4de6a171f44de52ad5d8cb
   autofs-5.0.9-dont-add-wildcard-to-negative-cache.patch: 986d91e85ddd74aeded802aab01bf8892c2c8019
 Unapplied:
+  autofs-5.1.0-add-a-prefix-to-program-map-stdvars.patch: fca1bc38e6157d28bb29becc089ce383f66a1319
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: bc07712b757c605a1cb7a42898fb8403da857c8c
   autofs-5.0.9-add-config-option-to-restrict-program-map-env.patch: 4c28e3b55dd73e13d35b9e20c2f42bea07cbb3ca
 Hidden:
