@@ -1,5 +1,5 @@
 Version: 1
-Previous: 1914f7eb7fe9913043fac48212003cc41fa17f24
+Previous: f230d7be676e54235cd4cbfdc37b9bea018ca1ec
 Head: c3597a8cb8be4ec73f09c1b5d60233d34507d1b5
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
@@ -15,6 +15,5 @@ Applied:
   autofs-5.0.9-fix-incorrect-check-in-parse_mount.patch: c3597a8cb8be4ec73f09c1b5d60233d34507d1b5
 Unapplied:
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: bc07712b757c605a1cb7a42898fb8403da857c8c
-  autofs-5.0.9-add-config-option-to-restrict-program-map-env.patch: 4c28e3b55dd73e13d35b9e20c2f42bea07cbb3ca
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
