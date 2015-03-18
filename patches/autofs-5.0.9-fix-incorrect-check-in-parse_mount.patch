@@ -3,7 +3,7 @@ Top:    78261d70b573b0220ce33d68b2624fb2c009d8fc
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-03-18 13:26:11 +0800
 
-autofs-5.1.0 - fix incorrect check in parse_mount()
+autofs-5.0.9 - fix incorrect check in parse_mount()
 
 The change to allow the use of the hosts map in map entries introduced
 an invalid check into parse_mount(). The case attempts to check the
