@@ -1,5 +1,5 @@
 Bottom: 3e0eb9a34f095e967a07c0ad613f1183c965256f
-Top:    03acd66f403c407124c884ab372f455c1aee26d4
+Top:    71531f1e2080742e9b8f5304113e4db202dd1ab3
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-03-18 12:25:22 +0800
 
@@ -48,7 +48,7 @@ index 1181d25..fe57914 100644
  unsigned int defaults_get_ldap_timeout(void);
  unsigned int defaults_get_ldap_network_timeout(void);
 diff --git a/lib/defaults.c b/lib/defaults.c
-index 41945f5..94ce511 100644
+index 41945f5..f99056f 100644
 --- a/lib/defaults.c
 +++ b/lib/defaults.c
 @@ -36,6 +36,7 @@
@@ -75,7 +75,7 @@ index 41945f5..94ce511 100644
 +{
 +	int res;
 +
-+	res = conf_get_yesno(autofs_gbl_sec, NAME_FORCE_STD_PROG_MAP_ENV);
++	res = conf_get_yesno(autofs_gbl_sec, ENV_NAME_FORCE_STD_PROG_MAP_ENV);
 +	if (res < 0)
 +		res = atoi(DEFAULT_FORCE_STD_PROG_MAP_ENV);
 +
