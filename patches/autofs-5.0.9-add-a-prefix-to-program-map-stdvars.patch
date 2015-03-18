@@ -3,7 +3,7 @@ Top:    3e0eb9a34f095e967a07c0ad613f1183c965256f
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-03-18 12:21:00 +0800
 
-autofs-5.1.0 - add a prefix to program map stdvars
+autofs-5.0.9 - add a prefix to program map stdvars
 
 When a program map uses an interpreted languages like python it's
 possible to load and execute arbitray code from a user home directory.
