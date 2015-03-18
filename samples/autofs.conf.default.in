@@ -56,6 +56,7 @@ BROWSE_MODE="no"
 # LOGGING - set default log level "none", "verbose" or "debug"
 #
 #LOGGING="none"
+#
 # FORCE_STANDARD_PROGRAM_MAP_ENV - disable the use of the "AUTOFS_"
 #			prefix for standard environemt variables when
 #			executing a program map. Since program maps
