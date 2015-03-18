@@ -1,5 +1,5 @@
 Bottom: 3e0eb9a34f095e967a07c0ad613f1183c965256f
-Top:    71531f1e2080742e9b8f5304113e4db202dd1ab3
+Top:    157a3c8817ebcc8d120126b9cc96db938e4e8bc1
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-03-18 12:25:22 +0800
 
@@ -140,14 +140,14 @@ index 865b881..d1f0ef7 100644
  			macro_setenv(pctxt->subst);
  		}
  		execl(ctxt->mapname, ctxt->mapname, name, NULL);
-diff --git a/samples/autofs.conf.default.in b/samples/autofs.conf.default.in
-index 5fa030a..3b97b5e 100644
---- a/samples/autofs.conf.default.in
-+++ b/samples/autofs.conf.default.in
-@@ -56,6 +56,16 @@ BROWSE_MODE="no"
- # LOGGING - set default log level "none", "verbose" or "debug"
+diff --git a/redhat/autofs.sysconfig.in b/redhat/autofs.sysconfig.in
+index 1902ade..0154632 100644
+--- a/redhat/autofs.sysconfig.in
++++ b/redhat/autofs.sysconfig.in
+@@ -58,6 +58,17 @@ MOUNT_NFS_DEFAULT_PROTOCOL=4
  #
  #LOGGING="none"
+ #
 +# FORCE_STANDARD_PROGRAM_MAP_ENV - disable the use of the "AUTOFS_"
 +#			prefix for standard environemt variables when
 +#			executing a program map. Since program maps
@@ -158,6 +158,29 @@ index 5fa030a..3b97b5e 100644
 +#			for example, a user home directory.
 +#
 +# FORCE_STANDARD_PROGRAM_MAP_ENV="no"
++#
+ # Define base dn for map dn lookup.
  #
  # Define server URIs
+diff --git a/samples/autofs.conf.default.in b/samples/autofs.conf.default.in
+index 5fa030a..71ce6b1 100644
+--- a/samples/autofs.conf.default.in
++++ b/samples/autofs.conf.default.in
+@@ -57,6 +57,17 @@ BROWSE_MODE="no"
  #
+ #LOGGING="none"
+ #
++# FORCE_STANDARD_PROGRAM_MAP_ENV - disable the use of the "AUTOFS_"
++#			prefix for standard environemt variables when
++#			executing a program map. Since program maps
++#			are run as the privileded user this opens
++#			automount(8) to potential user privilege
++#			escalation when the program map is written
++#			in a language that  can load components from,
++#			for example, a user home directory.
++#
++# FORCE_STANDARD_PROGRAM_MAP_ENV="no"
++#
+ # Define server URIs
+ #
+ # LDAP_URI - space seperated list of server uris of the form
