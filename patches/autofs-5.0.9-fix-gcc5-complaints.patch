@@ -3,7 +3,7 @@ Top:    3f68ce9a7de43b731312b28ad3389464a3eb53ce
 Author: Ian Kent <raven@themaw.net>
 Date:   2015-04-14 10:58:37 +0800
 
-autofs-5.1.0 - fix gcc5 complaints
+autofs-5.0.9 .9 .9 .9 .9 .9 .9 .9 .9 - fix gcc5 complaints
 
 gcc5 is not happy with the way dump_core() and master_get_logopt()
 are declared inline, remove the inline and let the compiler decide.
