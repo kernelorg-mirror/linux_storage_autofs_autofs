@@ -1,6 +1,6 @@
 Version: 1
-Previous: bd58a63398113351b5b1822a7b121f10dee3025d
-Head: 09e43f8387163147d003d97c2dd5b1d119e13b45
+Previous: 6510da50981123dc3fb129a680fcc34c3d4f2444
+Head: d9aad7a6f6b849f4dff266654ce3d5e2bb315e83
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -23,6 +23,7 @@ Applied:
   autofs-5.0.9-remove-unused-offset-handling-code.patch: 06c24043aed0be9bc4b62fa3616e42ea8f1e35db
   autofs-5.0.9-fix-mount-as-you-go-offset-selection.patch: 08be1d2c1ab3b930c39de653c47fa31ca0a14a18
   autofs-5.0.9-link-daemon-with-pthread-library.patch: 09e43f8387163147d003d97c2dd5b1d119e13b45
+  autofs-5.1.0-manpage-corrections.patch: d9aad7a6f6b849f4dff266654ce3d5e2bb315e83
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
