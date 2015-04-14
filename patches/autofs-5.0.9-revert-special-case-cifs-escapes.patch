@@ -1,5 +1,5 @@
 Bottom: 78261d70b573b0220ce33d68b2624fb2c009d8fc
-Top:    25f902244d8ee72a3b6107d4c720cd7b9f71959c
+Top:    0117f1b8fc4320f60281a960f9cd841f35fc6ba4
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-10-15 14:10:41 +0800
 
@@ -23,16 +23,10 @@ share name mounts will fail.
 ---
 
 diff --git a/CHANGELOG b/CHANGELOG
-index 2605c46..fd5b0ad 100644
+index 2605c46..d2e9259 100644
 --- a/CHANGELOG
 +++ b/CHANGELOG
-@@ -20,12 +20,10 @@
- - fix fix master map type check.
- - init qdn before use in get_query_dn().
- - fix typo in update_hosts_mounts().
--- make negative cache update consistent for all lookup modules.
--- ensure negative cache isn't updated on remount.
--- dont add wildcard to negative cache.
+@@ -26,6 +26,7 @@
  - add a prefix to program map stdvars.
  - add config option to force use of program map stdvars.
  - fix incorrect check in parse_mount().
