@@ -1,6 +1,6 @@
 Version: 1
-Previous: 744270be422a2c71b5d5da5ff9692f41807a1f81
-Head: 164ff12686c2434329a16b74e1eb73a7b5644c61
+Previous: 9ab3f31d92af3a0749dc2d6a4cc3e2fe7d3fbdb3
+Head: 40c66426dc5399236d5614f43e6326285e7d9dc8
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -14,7 +14,7 @@ Applied:
   autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch: 35a98ef904b0995c75efffc2bc613db839650b77
   autofs-5.0.9-fix-incorrect-check-in-parse_mount.patch: c3597a8cb8be4ec73f09c1b5d60233d34507d1b5
   autofs-5.0.9-handle-duplicates-in-multi-mounts.patch: 164ff12686c2434329a16b74e1eb73a7b5644c61
+  autofs-5.0.9-revert-special-case-cifs-escapes.patch: 40c66426dc5399236d5614f43e6326285e7d9dc8
 Unapplied:
-  autofs-5.0.9-revert-special-case-cifs-escapes.patch: b723cf4c8da9bddfb3f55c647e488823d1e66dad
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
