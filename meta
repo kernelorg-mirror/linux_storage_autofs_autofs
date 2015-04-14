@@ -1,6 +1,6 @@
 Version: 1
-Previous: e608a5100c8217c3070a620fcb376acc14b3fba7
-Head: dbb41933a37e617e253049a4a8ef5ba32508936d
+Previous: a9c0cc3cf5fe69a4031520660432192489a526e1
+Head: dfff512e0d1486686c7d6bb68f22f5c106c8e774
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -18,6 +18,7 @@ Applied:
   autofs-5.0.9-fix-map-option-parsing-for-strictatime.patch: 434a92ebf74be018a8944e4551969cb487c8a54c
   autofs-5.0.9-fix-showmount-search-in-auto_net.patch: 8c7d43d92bc6f6ba4c8832352fe551e36a0ef162
   autofs-5.0.9-fix-macro-usage-in-lookup_program_c.patch: dbb41933a37e617e253049a4a8ef5ba32508936d
+  refresh-temp: dfff512e0d1486686c7d6bb68f22f5c106c8e774
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
