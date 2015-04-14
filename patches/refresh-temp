@@ -1,0 +1,21 @@
+Bottom: 968f7ef50b0a87bc8bf76bd594d9f43214c86730
+Top:    37a37ca2e9278307ddbde0d8841149b342d45fee
+Author: Ian Kent <raven@themaw.net>
+Date:   2015-04-14 11:07:17 +0800
+
+Refresh of autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch
+
+---
+
+diff --git a/lib/defaults.c b/lib/defaults.c
+index f99056f..cbeda56 100644
+--- a/lib/defaults.c
++++ b/lib/defaults.c
+@@ -648,7 +648,7 @@ unsigned int defaults_force_std_prog_map_env(void)
+ {
+ 	int res;
+ 
+-	res = conf_get_yesno(autofs_gbl_sec, ENV_NAME_FORCE_STD_PROG_MAP_ENV);
++	res = get_env_yesno(ENV_NAME_FORCE_STD_PROG_MAP_ENV);
+ 	if (res < 0)
+ 		res = atoi(DEFAULT_FORCE_STD_PROG_MAP_ENV);
