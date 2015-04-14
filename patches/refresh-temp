@@ -1,0 +1,23 @@
+Bottom: 25f902244d8ee72a3b6107d4c720cd7b9f71959c
+Top:    0117f1b8fc4320f60281a960f9cd841f35fc6ba4
+Author: Ian Kent <raven@themaw.net>
+Date:   2015-04-14 10:34:33 +0800
+
+Refresh of autofs-5.0.9-revert-special-case-cifs-escapes.patch
+
+---
+
+diff --git a/CHANGELOG b/CHANGELOG
+index fd5b0ad..d2e9259 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -20,6 +20,9 @@
+ - fix fix master map type check.
+ - init qdn before use in get_query_dn().
+ - fix typo in update_hosts_mounts().
++- make negative cache update consistent for all lookup modules.
++- ensure negative cache isn't updated on remount.
++- dont add wildcard to negative cache.
+ - add a prefix to program map stdvars.
+ - add config option to force use of program map stdvars.
+ - fix incorrect check in parse_mount().
