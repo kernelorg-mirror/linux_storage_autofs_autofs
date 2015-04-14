@@ -1,0 +1,34 @@
+Bottom: c34bfc5b14994061f4b8f1597e587751b54b5434
+Top:    d78be425e34345bd4422cf51a192dac79f17834d
+Author: Ian Kent <raven@themaw.net>
+Date:   2015-04-14 10:57:39 +0800
+
+Refresh of autofs-5.0.9-fix-macro-usage-in-lookup_program_c.patch
+
+---
+
+diff --git a/CHANGELOG b/CHANGELOG
+index 693be8c..71a3f84 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -31,6 +31,7 @@
+ - fix map option parsing for 'strictatime'.
+ - fix showmount search in auto.net.
+ - remove obsolete comment in auto.net.
++- fix macro usage in lookup_program.c.
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
+diff --git a/modules/lookup_program.c b/modules/lookup_program.c
+index d1f0ef7..4dfa0f4 100644
+--- a/modules/lookup_program.c
++++ b/modules/lookup_program.c
+@@ -283,7 +283,7 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
+ 		 * MAPFMT_DEFAULT must be "sun" for ->parse_init() to have setup
+ 		 * the macro table.
+ 		 */
+-		if (ctxt->mapfmt && strcmp(ctxt->mapfmt, "MAPFMT_DEFAULT")) {
++		if (ctxt->mapfmt && !strcmp(ctxt->mapfmt, MAPFMT_DEFAULT)) {
+ 			struct parse_context *pctxt = (struct parse_context *) ctxt->parse->context;
+ 			/* Add standard environment as seen by sun map parser */
+ 			pctxt->subst = addstdenv(pctxt->subst, prefix);
