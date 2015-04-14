@@ -1,5 +1,5 @@
 Version: 1
-Previous: 404cbe1552cb9c2d7ce808ef60ebd3c9a4e5b160
+Previous: 67ea59b2f3e61d8c055e4cb673a3907073305aa8
 Head: 25eb4448ef1f1474f2d917d3aa140a1a4f526c4f
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
@@ -13,7 +13,7 @@ Applied:
   autofs-5.0.9-add-a-prefix-to-program-map-stdvars.patch: 22dc975102391d4cd3bed986350300663d8fb7ff
   autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch: 35a98ef904b0995c75efffc2bc613db839650b77
   autofs-5.0.9-fix-incorrect-check-in-parse_mount.patch: c3597a8cb8be4ec73f09c1b5d60233d34507d1b5
-  autofs-5.1.0-handle-duplicates-in-multi-mounts.patch: 25eb4448ef1f1474f2d917d3aa140a1a4f526c4f
+  autofs-5.0.9-handle-duplicates-in-multi-mounts.patch: 25eb4448ef1f1474f2d917d3aa140a1a4f526c4f
 Unapplied:
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: b723cf4c8da9bddfb3f55c647e488823d1e66dad
 Hidden:
