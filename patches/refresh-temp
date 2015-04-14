@@ -1,0 +1,64 @@
+Bottom: 0fa3c4d8fcd83b8c0a0e3703cd6c1a0ad7752b86
+Top:    d7274f7b48e6ad2ca206c1096187b62bb1574177
+Author: Ian Kent <raven@themaw.net>
+Date:   2015-04-14 10:46:22 +0800
+
+Refresh of autofs-5.1.0-fix-macro-usage-in-lookup_program_c.patch
+
+---
+
+diff --git a/CHANGELOG b/CHANGELOG
+index 995ee2e..418c3cc 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -29,6 +29,37 @@
+ - handle duplicates in multi mounts.
+ - revert special case cifs escapes.
+ - fix map option parsing for 'strictatime'.
++- fix macro usage in lookup_program.c.
++
++04/06/2014 autofs-5.1.0
++=======================
++- fix mistake in assignment.
++- add amd map format parser.
++- check for non existent negative entries in lookup_ghost().
++- fix reset flex scan buffer on init.
++- fix fix negative status being reset on map read.
++- amd lookup update lookup ldap to handle amd keys.
++  - inadvertantly dropped from initial series.
++- amd lookup update lookup hesiod to handle amd keys.
++  - inadvertantly dropped from initial series.
++- fix wildcard key lookup.
++- fix out of order amd timestamp lookup.
++- fix ldap default schema config.
++- fix ldap default master map name config.
++- fix map format init in lookup_init().
++- fix incorrect max key length in defaults get_hash().
++- fix xfn sets incorrect lexer state.
++- fix old style key lookup.
++- fix expire when server not responding.
++- fix ldap_uri config update.
++- fix typo in conf_load_autofs_defaults().
++- fix hash on confg option add and delete.
++- add plus to path match pattern.
++- fix multi entry ldap option handling.
++- cleanup options in amd_parse.c
++- allow empty value for some map options.
++- allow empty value in macro selectors.
++>>>>>>> patched
+ 
+ 28/03/2014 autofs-5.0.9
+ =======================
+diff --git a/modules/lookup_program.c b/modules/lookup_program.c
+index d1f0ef7..4dfa0f4 100644
+--- a/modules/lookup_program.c
++++ b/modules/lookup_program.c
+@@ -283,7 +283,7 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
+ 		 * MAPFMT_DEFAULT must be "sun" for ->parse_init() to have setup
+ 		 * the macro table.
+ 		 */
+-		if (ctxt->mapfmt && strcmp(ctxt->mapfmt, "MAPFMT_DEFAULT")) {
++		if (ctxt->mapfmt && !strcmp(ctxt->mapfmt, MAPFMT_DEFAULT)) {
+ 			struct parse_context *pctxt = (struct parse_context *) ctxt->parse->context;
+ 			/* Add standard environment as seen by sun map parser */
+ 			pctxt->subst = addstdenv(pctxt->subst, prefix);
