@@ -1,5 +1,5 @@
 Version: 1
-Previous: 9b0602f0c496887206af81cac090edd87c4768ed
+Previous: e066c6b8159f206323ff29092af17e4771353764
 Head: 434a92ebf74be018a8944e4551969cb487c8a54c
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
@@ -17,5 +17,6 @@ Applied:
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: 899b7b012ef6b0295607a9fe3e76005bb0b002b6
   autofs-5.0.9-fix-map-option-parsing-for-strictatime.patch: 434a92ebf74be018a8944e4551969cb487c8a54c
 Unapplied:
+  autofs-5.1.0-fix-macro-usage-in-lookup_program_c.patch: bbe3905e1ee69ae49b115f482bc76b2c1b877cd0
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
