@@ -3,7 +3,7 @@ Top:    4ba61af1a09bc48afc44472ae2e32b7a48ecfece
 Author: Ian Kent <raven@themaw.net>
 Date:   2015-04-14 10:45:37 +0800
 
-autofs-5.1.0 - fix macro usage in lookup_program.c
+autofs-5.0.9 - fix macro usage in lookup_program.c
 
 The macro MAPFMT_DEFAULT is used incorrectly in a comparison in
 modules/lookup_program.c:lookup_one().
