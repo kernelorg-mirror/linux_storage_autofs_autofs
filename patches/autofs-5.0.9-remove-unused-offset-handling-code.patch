@@ -3,7 +3,7 @@ Top:    23bc0714462d7c596a00c1cf33b05691d577fa81
 Author: Ian Kent <raven@themaw.net>
 Date:   2015-04-14 11:00:06 +0800
 
-autofs-5.1.0 - remove unused offset handling code
+autofs-5.0.9 - remove unused offset handling code
 
 Some offset handling functions were moved into the cache module
 a while ago and are now unused.
