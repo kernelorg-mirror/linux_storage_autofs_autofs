@@ -1,6 +1,6 @@
 Version: 1
-Previous: 9c727e4f696faaccee927b61d3c5fd605479f6d2
-Head: c3597a8cb8be4ec73f09c1b5d60233d34507d1b5
+Previous: 2aff5bf259bcb1af0ff71138a943af9f2c81c1b9
+Head: 164ff12686c2434329a16b74e1eb73a7b5644c61
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -13,8 +13,8 @@ Applied:
   autofs-5.0.9-add-a-prefix-to-program-map-stdvars.patch: 22dc975102391d4cd3bed986350300663d8fb7ff
   autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch: 35a98ef904b0995c75efffc2bc613db839650b77
   autofs-5.0.9-fix-incorrect-check-in-parse_mount.patch: c3597a8cb8be4ec73f09c1b5d60233d34507d1b5
-Unapplied:
   autofs-5.0.9-handle-duplicates-in-multi-mounts.patch: 164ff12686c2434329a16b74e1eb73a7b5644c61
+Unapplied:
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: 899b7b012ef6b0295607a9fe3e76005bb0b002b6
   autofs-5.0.9-fix-map-option-parsing-for-strictatime.patch: 434a92ebf74be018a8944e4551969cb487c8a54c
 Hidden:
