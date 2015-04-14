@@ -3,7 +3,7 @@ Top:    0fa3c4d8fcd83b8c0a0e3703cd6c1a0ad7752b86
 Author: Pete Beardmore <pete.beardmore@msn.com>
 Date:   2015-04-14 10:39:27 +0800
 
-autofs-5.1.0 - fix map option parsing for 'strictatime'
+autofs-5.0.9 - fix map option parsing for 'strictatime'
 
 Added a trivial token length check to ensure the 'strictatime'
 mount option is not consumed by string logic for the 'strict'
