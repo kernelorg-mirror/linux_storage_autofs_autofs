@@ -3,7 +3,7 @@ Top:    9522edd4f7368bd92fb1e8ccc5bfbe83bf1b0744
 Author: Ian Kent <raven@themaw.net>
 Date:   2015-04-14 11:01:15 +0800
 
-autofs-5.1.0 - fix mount as you go offset selection
+autofs-5.0.9 - fix mount as you go offset selection
 
 The function cache_get_offset() returns offsets to be mounted that
 are within the current current subtree for the mount-as-you-go
