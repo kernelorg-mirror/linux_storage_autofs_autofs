@@ -1,5 +1,5 @@
 Version: 1
-Previous: f764b76c509704bbff5cb3b283f01caf88f0a1ec
+Previous: c305852ca69bc15c1376bae7e8a736867c314074
 Head: ec2d73b7c0c7c95d663a9a994de0d2c6ceebdeba
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
@@ -17,7 +17,7 @@ Applied:
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: 899b7b012ef6b0295607a9fe3e76005bb0b002b6
   autofs-5.0.9-fix-map-option-parsing-for-strictatime.patch: 434a92ebf74be018a8944e4551969cb487c8a54c
   autofs-5.0.9-fix-showmount-search-in-auto_net.patch: 8c7d43d92bc6f6ba4c8832352fe551e36a0ef162
-  autofs-5.1.0-remove-obsolete-comment-in-auto_net.patch: ec2d73b7c0c7c95d663a9a994de0d2c6ceebdeba
+  autofs-5.0.9-remove-obsolete-comment-in-auto_net.patch: ec2d73b7c0c7c95d663a9a994de0d2c6ceebdeba
 Unapplied:
   autofs-5.0.9-fix-macro-usage-in-lookup_program_c.patch: 626336b4e04772cc836398af2ab636f19cbc79a0
 Hidden:
