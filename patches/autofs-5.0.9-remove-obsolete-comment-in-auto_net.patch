@@ -3,7 +3,7 @@ Top:    c34bfc5b14994061f4b8f1597e587751b54b5434
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-04-14 10:56:14 +0800
 
-autofs-5.1.0 - remove obsolete comment in auto.net
+autofs-5.0.9 .9 .9 .9 .9 .9 .9 .9 .9 - remove obsolete comment in auto.net
 
 The comment about showmount above the search for the binary
 is very old and hasn't been accurate for a long time.
