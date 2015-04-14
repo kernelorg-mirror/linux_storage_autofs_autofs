@@ -1,0 +1,21 @@
+Bottom: c7425d522250b93767b4a8408800c57f94d3b285
+Top:    0231823500cf6b6660d5158f664ea8d11a89f4e5
+Author: Ian Kent <raven@themaw.net>
+Date:   2015-04-14 10:33:10 +0800
+
+Refresh of autofs-5.0.9-revert-special-case-cifs-escapes.patch
+
+---
+
+diff --git a/CHANGELOG b/CHANGELOG
+index 110466d..89e1dd6 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -20,6 +20,7 @@
+ - fix fix master map type check.
+ - init qdn before use in get_query_dn().
+ - fix typo in update_hosts_mounts().
++- fix incorrect check in parse_mount().
+ - revert special case cifs escapes.
+ 
+ 28/03/2014 autofs-5.0.9
