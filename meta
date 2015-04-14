@@ -1,9 +1,9 @@
 Version: 1
-Previous: 8204ca141a36da26492f1385665ecf65179f8c35
-Head: a91ccda26f9eaca13941aadeea2f60a0bebb7bdd
+Previous: eaaa85cb4d9b0437057d5f8364d51622f78ae8f4
+Head: 3e3241240b5fb5a705fc9623fe073e5b1745566c
 Applied:
-Unapplied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
+Unapplied:
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
   autofs-5.0.9-fix-fix-master-map-type-check.patch: aad9f2b3a148dc4fb8033568ea63a3f880776cc9
   autofs-5.0.9-init-qdn-before-use.patch: 961e70b5ed00834397d4688c3e59a338f8111472
