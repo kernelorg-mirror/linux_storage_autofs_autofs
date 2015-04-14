@@ -1,5 +1,5 @@
 Bottom: 78261d70b573b0220ce33d68b2624fb2c009d8fc
-Top:    c7425d522250b93767b4a8408800c57f94d3b285
+Top:    0231823500cf6b6660d5158f664ea8d11a89f4e5
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-10-15 14:10:41 +0800
 
@@ -23,10 +23,10 @@ share name mounts will fail.
 ---
 
 diff --git a/CHANGELOG b/CHANGELOG
-index 2605c46..110466d 100644
+index 2605c46..89e1dd6 100644
 --- a/CHANGELOG
 +++ b/CHANGELOG
-@@ -20,12 +20,7 @@
+@@ -20,12 +20,8 @@
  - fix fix master map type check.
  - init qdn before use in get_query_dn().
  - fix typo in update_hosts_mounts().
@@ -35,7 +35,7 @@ index 2605c46..110466d 100644
 -- dont add wildcard to negative cache.
 -- add a prefix to program map stdvars.
 -- add config option to force use of program map stdvars.
--- fix incorrect check in parse_mount().
+ - fix incorrect check in parse_mount().
 +- revert special case cifs escapes.
  
  28/03/2014 autofs-5.0.9
