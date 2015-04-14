@@ -648,7 +648,7 @@ unsigned int defaults_force_std_prog_map_env(void)
 {
 	int res;
 
-	res = conf_get_yesno(autofs_gbl_sec, ENV_NAME_FORCE_STD_PROG_MAP_ENV);
+	res = get_env_yesno(ENV_NAME_FORCE_STD_PROG_MAP_ENV);
 	if (res < 0)
 		res = atoi(DEFAULT_FORCE_STD_PROG_MAP_ENV);
 
