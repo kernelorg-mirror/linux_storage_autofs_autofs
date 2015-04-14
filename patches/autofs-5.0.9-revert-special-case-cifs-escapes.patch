@@ -1,5 +1,5 @@
 Bottom: a8e261e155fd2bd059e0a8e9b2cec023d425e0bd
-Top:    2051cc724728679baa589bfa8ce8c5a5ed51b13e
+Top:    e85db5761cfa8f38e0d12203b1a4ebb6e4e466a8
 Author: Ian Kent <ikent@redhat.com>
 Date:   2014-10-15 14:10:41 +0800
 
@@ -35,7 +35,7 @@ index 402c96d..80a82dc 100644
  28/03/2014 autofs-5.0.9
  =======================
 diff --git a/modules/mount_generic.c b/modules/mount_generic.c
-index 2473b80..75cc456 100644
+index 2473b80..c4108e6 100644
 --- a/modules/mount_generic.c
 +++ b/modules/mount_generic.c
 @@ -39,7 +39,6 @@ int mount_mount(struct autofs_point *ap, const char *root, const char *name, int
@@ -46,7 +46,7 @@ index 2473b80..75cc456 100644
  	int err;
  	int len, status, existed = 1;
  
-@@ -75,26 +74,6 @@ int mount_mount(struct autofs_point *ap, const char *root, const char *name, int
+@@ -75,44 +74,22 @@ int mount_mount(struct autofs_point *ap, const char *root, const char *name, int
  	if (!status)
  		existed = 0;
  
@@ -73,8 +73,12 @@ index 2473b80..75cc456 100644
  	if (options && options[0]) {
  		debug(ap->logopt,
  		      MODPREFIX "calling mount -t %s -o %s %s %s",
-@@ -104,15 +83,13 @@ int mount_mount(struct autofs_point *ap, const char *root, const char *name, int
- 				  "-o", options, loc, fullpath, NULL);
+-		      fstype, options, loc, fullpath);
++		      fstype, options, what, fullpath);
+ 
+ 		err = spawn_mount(ap->logopt, "-t", fstype,
+-				  "-o", options, loc, fullpath, NULL);
++				  "-o", options, what, fullpath, NULL);
  	} else {
  		debug(ap->logopt, MODPREFIX "calling mount -t %s %s %s",
 -		      fstype, loc, fullpath);
