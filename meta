@@ -1,5 +1,5 @@
 Version: 1
-Previous: ce794de72b8f9301b4489241581a58813f2d4e3c
+Previous: 8a58dadae13879fd40d8ca5867d6213443158e56
 Head: 36ed1a19bdc5ad5499c380cefe3c1f9593148ecf
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
@@ -15,7 +15,7 @@ Applied:
   autofs-5.0.9-fix-incorrect-check-in-parse_mount.patch: c3597a8cb8be4ec73f09c1b5d60233d34507d1b5
   autofs-5.0.9-handle-duplicates-in-multi-mounts.patch: 164ff12686c2434329a16b74e1eb73a7b5644c61
   autofs-5.0.9-revert-special-case-cifs-escapes.patch: 899b7b012ef6b0295607a9fe3e76005bb0b002b6
-  autofs-5.1.0-fix-map-option-parsing-for-strictatime.patch: 36ed1a19bdc5ad5499c380cefe3c1f9593148ecf
+  autofs-5.0.9-fix-map-option-parsing-for-strictatime.patch: 36ed1a19bdc5ad5499c380cefe3c1f9593148ecf
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
