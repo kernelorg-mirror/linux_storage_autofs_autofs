@@ -3,7 +3,7 @@ Top:    f9cb6aee9efc8891c34e4f2eb56f503b9a84924e
 Author: Michael Tokarev <mjt@tls.msk.ru>
 Date:   2015-04-14 12:40:22 +0800
 
-autofs-5.1.0 - link daemon with pthread library
+autofs-5.0.9 - link daemon with pthread library
 
 automountd uses pthread functions but does not link
 with -lpthread.  This worked because other libraries
