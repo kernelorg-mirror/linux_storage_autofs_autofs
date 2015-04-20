@@ -1,5 +1,5 @@
 Bottom: 3e0eb9a34f095e967a07c0ad613f1183c965256f
-Top:    5f5fc399956c14c0d17454f8e96bf063ed393b2b
+Top:    37a37ca2e9278307ddbde0d8841149b342d45fee
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-03-18 12:25:22 +0800
 
@@ -121,19 +121,10 @@ index 46f3eb4..f8f0b8f 100644
  .BR automount (8).
  .SS Executable Maps
 diff --git a/modules/lookup_program.c b/modules/lookup_program.c
-index 865b881..0bbf4b4 100644
+index 865b881..d1f0ef7 100644
 --- a/modules/lookup_program.c
 +++ b/modules/lookup_program.c
-@@ -34,6 +34,8 @@
- 
- #define MODPREFIX "lookup(program): "
- 
-+static char pmap_prefix[] = "AUTOFS_";
-+
- struct lookup_context {
- 	const char *mapname;
- 	char *mapfmt;
-@@ -132,6 +134,7 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
+@@ -132,6 +132,7 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
  	int ret = 1;
  	int distance;
  	int alloci = 1;
@@ -141,7 +132,7 @@ index 865b881..0bbf4b4 100644
  
  	source = ap->entry->current;
  	ap->entry->current = NULL;
-@@ -267,6 +270,17 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
+@@ -267,6 +268,17 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
  			warn(ap->logopt,
  			     MODPREFIX "failed to set PWD to %s for map %s",
  			     ap->path, ctxt->mapname);
@@ -154,12 +145,12 @@ index 865b881..0bbf4b4 100644
 +		if (defaults_force_std_prog_map_env())
 +			prefix = NULL;
 +		else
-+			prefix = pmap_prefix;
++			prefix = "AUTOFS_";
 +
  		/*
  		 * MAPFMT_DEFAULT must be "sun" for ->parse_init() to have setup
  		 * the macro table.
-@@ -274,7 +288,7 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
+@@ -274,7 +286,7 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
  		if (ctxt->mapfmt && strcmp(ctxt->mapfmt, "MAPFMT_DEFAULT")) {
  			struct parse_context *pctxt = (struct parse_context *) ctxt->parse->context;
  			/* Add standard environment as seen by sun map parser */
