@@ -1,5 +1,5 @@
 Version: 1
-Previous: 93231685e82a125416549032408dd4c3e1ea9bd5
+Previous: e1b9de4c50a792e3bd43b055db9bf3da2c34b6fe
 Head: eea033057fe6d85b4e7a2e297ffff32e87cb5ee4
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
@@ -26,6 +26,5 @@ Applied:
   autofs-5.0.9-manpage-corrections.patch: eb09dbdca13cd7d4128692f33e0edc98441b6348
   autofs-5.1.0-fix-manpages-hyphenation.patch: eea033057fe6d85b4e7a2e297ffff32e87cb5ee4
 Unapplied:
-  debug-crash.patch: 573c3f23d437c92d4e2365bfbd8d0d3cd369b697
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
