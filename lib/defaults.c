@@ -101,6 +101,7 @@ static int get_env_yesno(const char *name)
 
 	error(LOGOPT_ANY, "call getenv name %s", name);
 	val = getenv(name);
+	error(LOGOPT_ANY, "val %s", val);
 	if (!val)
 		return -1;
 
