@@ -34,8 +34,6 @@
 
 #define MODPREFIX "lookup(program): "
 
-static char pmap_prefix[] = "AUTOFS_";
-
 struct lookup_context {
 	const char *mapname;
 	char *mapfmt;
@@ -279,7 +277,7 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
 		if (defaults_force_std_prog_map_env())
 			prefix = NULL;
 		else
-			prefix = pmap_prefix;
+			prefix = "AUTOFS_";
 
 		/*
 		 * MAPFMT_DEFAULT must be "sun" for ->parse_init() to have setup
