@@ -1,0 +1,36 @@
+Bottom: 8b4bd6e28b48bff2ec5cc7de40a58eb88c5f13dc
+Top:    03f6024587788eeee9cae3d69d83a8191ed9e8cc
+Author: Ian Kent <raven@themaw.net>
+Date:   2015-04-20 16:35:36 +0800
+
+Refresh of autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch
+
+---
+
+diff --git a/lib/defaults.c b/lib/defaults.c
+index be28436..a678fc7 100644
+--- a/lib/defaults.c
++++ b/lib/defaults.c
+@@ -99,13 +99,10 @@ static int get_env_yesno(const char *name)
+ 	const char *val;
+ 	int res = -1;
+ 
+-	error(LOGOPT_ANY, "call getenv name %s", name);
+ 	val = getenv(name);
+-	error(LOGOPT_ANY, "val %s", val);
+ 	if (!val)
+ 		return -1;
+ 
+-	error(LOGOPT_ANY, "val %s", val);
+ 	if (isdigit(*val))
+ 		res = atoi(val);
+ 	else if (!strcasecmp(val, "yes"))
+@@ -653,7 +650,7 @@ unsigned int defaults_force_std_prog_map_env(void)
+ 
+ 	res = get_env_yesno(ENV_NAME_FORCE_STD_PROG_MAP_ENV);
+ 	if (res < 0)
+-		res = atoi(DEFAULT_FORCE_STD_PROG_MAP_ENV);
++		res = DEFAULT_FORCE_STD_PROG_MAP_ENV;
+ 
+ 	return res;
+ }
