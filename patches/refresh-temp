@@ -1,0 +1,31 @@
+Bottom: 5f5fc399956c14c0d17454f8e96bf063ed393b2b
+Top:    37a37ca2e9278307ddbde0d8841149b342d45fee
+Author: Ian Kent <raven@themaw.net>
+Date:   2015-04-20 16:08:42 +0800
+
+Refresh of autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch
+
+---
+
+diff --git a/modules/lookup_program.c b/modules/lookup_program.c
+index 0bbf4b4..d1f0ef7 100644
+--- a/modules/lookup_program.c
++++ b/modules/lookup_program.c
+@@ -34,8 +34,6 @@
+ 
+ #define MODPREFIX "lookup(program): "
+ 
+-static char pmap_prefix[] = "AUTOFS_";
+-
+ struct lookup_context {
+ 	const char *mapname;
+ 	char *mapfmt;
+@@ -279,7 +277,7 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
+ 		if (defaults_force_std_prog_map_env())
+ 			prefix = NULL;
+ 		else
+-			prefix = pmap_prefix;
++			prefix = "AUTOFS_";
+ 
+ 		/*
+ 		 * MAPFMT_DEFAULT must be "sun" for ->parse_init() to have setup
