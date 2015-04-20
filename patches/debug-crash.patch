@@ -1,5 +1,5 @@
 Bottom: 8899917bfee6ec20c1e7fff2bf6e841fb18eae60
-Top:    7fbf907fc79e2faf254ae79fdb5a1ed328935e6d
+Top:    7f8ac3f8cb66a16ae9922417e434d8b19a332c18
 Author: Ian Kent <raven@themaw.net>
 Date:   2015-04-20 14:34:58 +0800
 
@@ -9,18 +9,22 @@ debug
 ---
 
 diff --git a/modules/lookup_program.c b/modules/lookup_program.c
-index 4dfa0f4..2ef7f96 100644
+index 4dfa0f4..c6d9556 100644
 --- a/modules/lookup_program.c
 +++ b/modules/lookup_program.c
-@@ -274,6 +274,7 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
+@@ -274,7 +274,10 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
  		 * variables to prevent system subversion by interpreted
  		 * languages.
  		 */
+-		if (defaults_force_std_prog_map_env())
 +		error(ap->logopt, "defaults_force_std_prog_map_env");
- 		if (defaults_force_std_prog_map_env())
++		int pmap = defaults_force_std_prog_map_env();
++		error(ap->logopt, "done");
++		if (pmap)
  			prefix = NULL;
  		else
-@@ -283,12 +284,14 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
+ 			prefix = "AUTOFS_";
+@@ -283,12 +286,14 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
  		 * MAPFMT_DEFAULT must be "sun" for ->parse_init() to have setup
  		 * the macro table.
  		 */
