@@ -1,6 +1,6 @@
 Version: 1
-Previous: 0aced92ea7e158f5736e7948c7277e3d3073aae0
-Head: ec50d908aa37c7fdedc154a817b7350bdd00504e
+Previous: e0ed089ab97307ce28fc151893a343f0f5808bad
+Head: 38858ff0037475619e8c75df929313ff87becea0
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -12,6 +12,7 @@ Applied:
   autofs-5.0.9-dont-add-wildcard-to-negative-cache.patch: 986d91e85ddd74aeded802aab01bf8892c2c8019
   autofs-5.0.9-add-a-prefix-to-program-map-stdvars.patch: 22dc975102391d4cd3bed986350300663d8fb7ff
   autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch: ec50d908aa37c7fdedc154a817b7350bdd00504e
+  refresh-temp: 38858ff0037475619e8c75df929313ff87becea0
 Unapplied:
   autofs-5.0.9-fix-incorrect-check-in-parse_mount.patch: 88b81c69397a1c3fefee0d468682b25959564d21
   autofs-5.0.9-handle-duplicates-in-multi-mounts.patch: 199f64be0d84a2d3e0643e5ad4959927a466e288
