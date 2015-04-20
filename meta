@@ -1,6 +1,6 @@
 Version: 1
-Previous: bf22cfabe65aabd465e8284075c5a0dc9ce08085
-Head: caf9f5bc44cd9b74d6b4d095736e4b8b98cbebe7
+Previous: ea522ea246a26bef2aa7fade6c1d67b5fe861a03
+Head: 118dd909b2dcdc08f091517d20a3a583f2c7367e
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -18,8 +18,8 @@ Applied:
   autofs-5.0.9-fix-map-option-parsing-for-strictatime.patch: b4d2d630ba857dbba782af5985d89bf0f9cdb872
   autofs-5.0.9-fix-showmount-search-in-auto_net.patch: f463789d2dbc4928a3c91941f86add7e788cce93
   autofs-5.0.9-remove-obsolete-comment-in-auto_net.patch: caf9f5bc44cd9b74d6b4d095736e4b8b98cbebe7
+  autofs-5.0.9-fix-macro-usage-in-lookup_program_c.patch: 118dd909b2dcdc08f091517d20a3a583f2c7367e
 Unapplied:
-  autofs-5.0.9-fix-macro-usage-in-lookup_program_c.patch: 096959df48ee974cc518b942bde1fd15854ffb9e
   autofs-5.0.9-fix-gcc5-complaints.patch: 2984baff9eb84cb5cb1e4b41be31e423987ead68
   autofs-5.0.9-remove-unused-offset-handling-code.patch: 06c24043aed0be9bc4b62fa3616e42ea8f1e35db
   autofs-5.0.9-fix-mount-as-you-go-offset-selection.patch: 08be1d2c1ab3b930c39de653c47fa31ca0a14a18
