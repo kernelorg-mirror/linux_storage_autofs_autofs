@@ -99,6 +99,7 @@ static int get_env_yesno(const char *name)
 	const char *val;
 	int res = -1;
 
+	error(LOGOPT_ANY, "call getenv name %s", name);
 	val = getenv(name);
 	if (!val)
 		return -1;
