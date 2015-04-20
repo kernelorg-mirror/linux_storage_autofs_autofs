@@ -1,5 +1,5 @@
 Bottom: 3e0eb9a34f095e967a07c0ad613f1183c965256f
-Top:    37a37ca2e9278307ddbde0d8841149b342d45fee
+Top:    1cd6c6693bc9f95e684ae71030979e647ba6fb54
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-03-18 12:25:22 +0800
 
@@ -48,7 +48,7 @@ index 1181d25..fe57914 100644
  unsigned int defaults_get_ldap_timeout(void);
  unsigned int defaults_get_ldap_network_timeout(void);
 diff --git a/lib/defaults.c b/lib/defaults.c
-index 41945f5..cbeda56 100644
+index 41945f5..51505cb 100644
 --- a/lib/defaults.c
 +++ b/lib/defaults.c
 @@ -36,6 +36,7 @@
@@ -59,7 +59,15 @@ index 41945f5..cbeda56 100644
  
  #define LDAP_URI			"LDAP_URI"
  #define ENV_LDAP_TIMEOUT		"LDAP_TIMEOUT"
-@@ -521,6 +522,7 @@ unsigned int defaults_read_config(unsigned int to_syslog)
+@@ -102,6 +103,7 @@ static int get_env_yesno(const char *name)
+ 	if (!val)
+ 		return -1;
+ 
++	error(LOGOPT_ANY, "val %s", val);
+ 	if (isdigit(*val))
+ 		res = atoi(val);
+ 	else if (!strcasecmp(val, "yes"))
+@@ -521,6 +523,7 @@ unsigned int defaults_read_config(unsigned int to_syslog)
  		    check_set_config_value(key, ENV_NAME_NEGATIVE_TIMEOUT, value, to_syslog) ||
  		    check_set_config_value(key, ENV_NAME_BROWSE_MODE, value, to_syslog) ||
  		    check_set_config_value(key, ENV_NAME_LOGGING, value, to_syslog) ||
@@ -67,7 +75,7 @@ index 41945f5..cbeda56 100644
  		    check_set_config_value(key, ENV_LDAP_TIMEOUT, value, to_syslog) ||
  		    check_set_config_value(key, ENV_LDAP_NETWORK_TIMEOUT, value, to_syslog) ||
  		    check_set_config_value(key, ENV_NAME_MAP_OBJ_CLASS, value, to_syslog) ||
-@@ -642,6 +644,17 @@ unsigned int defaults_get_logging(void)
+@@ -642,6 +645,17 @@ unsigned int defaults_get_logging(void)
  	return logging;
  }
  
