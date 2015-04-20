@@ -1,6 +1,6 @@
 Version: 1
-Previous: 6802df22b8334c8e0824ccfe4f41d2a059aebbd9
-Head: 0c15ceea561d9a4d6f62814ef9007fa884dc19b9
+Previous: ad56cf7620669339dcf0f4efd7e1d9e64b1208e7
+Head: 08b569e966dcab37f502ab407c4007eafd4fb66d
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -25,8 +25,7 @@ Applied:
   autofs-5.0.9-link-daemon-with-pthread-library.patch: 09e43f8387163147d003d97c2dd5b1d119e13b45
   autofs-5.0.9-manpage-corrections.patch: 263b001daab5aee5077891b1448b086d2fc798c2
   autofs-5.1.0-fix-manpages-hyphenation.patch: 4e4dab900ab2bf3d191eaae7fc23db401c3aec8f
-  debug-crash.patch: fd35baf2baa3df3858d838f93416e88f9a30dc78
-  refresh-temp: 0c15ceea561d9a4d6f62814ef9007fa884dc19b9
+  debug-crash.patch: 08b569e966dcab37f502ab407c4007eafd4fb66d
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
