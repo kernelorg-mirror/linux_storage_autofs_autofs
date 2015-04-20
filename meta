@@ -1,6 +1,6 @@
 Version: 1
-Previous: e1579af1a878a99886acab9ed5064e25de3168d5
-Head: 61ec36121f08ee4b7dcf5fe23fbd008277e72b03
+Previous: ba54e336593842b77a3b18444708a4732ba930a7
+Head: bd7751393f947c8d5924114d66d1baf2a60f2548
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -11,8 +11,7 @@ Applied:
   autofs-5.0.9-ensure-negative-cache-isnt-updated-on-remount.patch: 1473a1ecd9d04fb45f4de6a171f44de52ad5d8cb
   autofs-5.0.9-dont-add-wildcard-to-negative-cache.patch: 986d91e85ddd74aeded802aab01bf8892c2c8019
   autofs-5.0.9-add-a-prefix-to-program-map-stdvars.patch: 22dc975102391d4cd3bed986350300663d8fb7ff
-  autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch: f1674581355b1f0d042ebabb255451c14e4e8533
-  refresh-temp: 61ec36121f08ee4b7dcf5fe23fbd008277e72b03
+  autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch: bd7751393f947c8d5924114d66d1baf2a60f2548
 Unapplied:
   autofs-5.0.9-fix-incorrect-check-in-parse_mount.patch: 88b81c69397a1c3fefee0d468682b25959564d21
   autofs-5.0.9-handle-duplicates-in-multi-mounts.patch: 199f64be0d84a2d3e0643e5ad4959927a466e288
