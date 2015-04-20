@@ -99,13 +99,10 @@ static int get_env_yesno(const char *name)
 	const char *val;
 	int res = -1;
 
-	error(LOGOPT_ANY, "call getenv name %s", name);
 	val = getenv(name);
-	error(LOGOPT_ANY, "val %s", val);
 	if (!val)
 		return -1;
 
-	error(LOGOPT_ANY, "val %s", val);
 	if (isdigit(*val))
 		res = atoi(val);
 	else if (!strcasecmp(val, "yes"))
@@ -653,7 +650,7 @@ unsigned int defaults_force_std_prog_map_env(void)
 
 	res = get_env_yesno(ENV_NAME_FORCE_STD_PROG_MAP_ENV);
 	if (res < 0)
-		res = atoi(DEFAULT_FORCE_STD_PROG_MAP_ENV);
+		res = DEFAULT_FORCE_STD_PROG_MAP_ENV;
 
 	return res;
 }
