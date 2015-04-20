@@ -1,5 +1,5 @@
 Bottom: 3e0eb9a34f095e967a07c0ad613f1183c965256f
-Top:    c547325ef72fb3f95858f0e7904f6ce4c671c5da
+Top:    b60a51af62adb70b9d9e385b7c217c1f679cd639
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-03-18 12:25:22 +0800
 
@@ -48,14 +48,14 @@ index 1181d25..fe57914 100644
  unsigned int defaults_get_ldap_timeout(void);
  unsigned int defaults_get_ldap_network_timeout(void);
 diff --git a/lib/defaults.c b/lib/defaults.c
-index 41945f5..1a7cf65 100644
+index 41945f5..b0ac996 100644
 --- a/lib/defaults.c
 +++ b/lib/defaults.c
 @@ -36,6 +36,7 @@
  #define ENV_NAME_NEGATIVE_TIMEOUT	"NEGATIVE_TIMEOUT"
  #define ENV_NAME_BROWSE_MODE		"BROWSE_MODE"
  #define ENV_NAME_LOGGING		"LOGGING"
-+#define ENV_NAME_FORCE_STD_PROG_MAP_ENV	"FORCE_STANDARD_PROGRAM_MAP_ENV"
++#define ENV_NAME_FORCE_STD_PROG_MAP_ENV	"FORCE_STD_PROG_MAP_ENV"
  
  #define LDAP_URI			"LDAP_URI"
  #define ENV_LDAP_TIMEOUT		"LDAP_TIMEOUT"
