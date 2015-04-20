@@ -103,6 +103,7 @@ static int get_env_yesno(const char *name)
 	if (!val)
 		return -1;
 
+	error(LOGOPT_ANY, "val %s", val);
 	if (isdigit(*val))
 		res = atoi(val);
 	else if (!strcasecmp(val, "yes"))
