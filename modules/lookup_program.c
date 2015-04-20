@@ -274,7 +274,10 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
 		 * variables to prevent system subversion by interpreted
 		 * languages.
 		 */
-		if (defaults_force_std_prog_map_env())
+		error(ap->logopt, "defaults_force_std_prog_map_env");
+		int pmap = defaults_force_std_prog_map_env();
+		error(ap->logopt, "done");
+		if (pmap)
 			prefix = NULL;
 		else
 			prefix = "AUTOFS_";
@@ -283,12 +286,14 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
 		 * MAPFMT_DEFAULT must be "sun" for ->parse_init() to have setup
 		 * the macro table.
 		 */
+		error(ap->logopt, "check format");
 		if (ctxt->mapfmt && !strcmp(ctxt->mapfmt, MAPFMT_DEFAULT)) {
 			struct parse_context *pctxt = (struct parse_context *) ctxt->parse->context;
 			/* Add standard environment as seen by sun map parser */
 			pctxt->subst = addstdenv(pctxt->subst, prefix);
 			macro_setenv(pctxt->subst);
 		}
+		error(ap->logopt, "exec map %s name %s", ctxt->mapname, name);
 		execl(ctxt->mapname, ctxt->mapname, name, NULL);
 		_exit(255);	/* execl() failed */
 	}
