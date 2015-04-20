@@ -1,6 +1,6 @@
 Version: 1
-Previous: 50e79c9d15b60616558d4b2b8b0ebf12969f7957
-Head: eb96925af98594dbad177c0ab65536890fea2e7f
+Previous: 6c39dfc2efcfc1b9d813a7d1a0ef025205ee42fb
+Head: 4deb1c6bde0640cfe769202f8a063e4b09646bc2
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -26,6 +26,7 @@ Applied:
   autofs-5.0.9-manpage-corrections.patch: 263b001daab5aee5077891b1448b086d2fc798c2
   autofs-5.1.0-fix-manpages-hyphenation.patch: 4e4dab900ab2bf3d191eaae7fc23db401c3aec8f
   debug-crash.patch: eb96925af98594dbad177c0ab65536890fea2e7f
+  refresh-temp: 4deb1c6bde0640cfe769202f8a063e4b09646bc2
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
