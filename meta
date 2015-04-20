@@ -1,6 +1,6 @@
 Version: 1
-Previous: 65381e85df1a4712873cc9cf007179684fe86090
-Head: 4a3d2765e98e609d3aa204969f040fccd44d1eb0
+Previous: bf22cfabe65aabd465e8284075c5a0dc9ce08085
+Head: caf9f5bc44cd9b74d6b4d095736e4b8b98cbebe7
 Applied:
   autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
   autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
@@ -12,13 +12,13 @@ Applied:
   autofs-5.0.9-dont-add-wildcard-to-negative-cache.patch: 986d91e85ddd74aeded802aab01bf8892c2c8019
   autofs-5.0.9-add-a-prefix-to-program-map-stdvars.patch: 22dc975102391d4cd3bed986350300663d8fb7ff
   autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch: 4a3d2765e98e609d3aa204969f040fccd44d1eb0
+  autofs-5.0.9-fix-incorrect-check-in-parse_mount.patch: 0ce24d0724cb04da0f8e60a8f238a9dcf92c7623
+  autofs-5.0.9-handle-duplicates-in-multi-mounts.patch: 21b321f4e0980eb919d4498e4565912a6295c52f
+  autofs-5.0.9-revert-special-case-cifs-escapes.patch: 9ecf292a1813c6c999f4dc1a718cfff2f8d9945b
+  autofs-5.0.9-fix-map-option-parsing-for-strictatime.patch: b4d2d630ba857dbba782af5985d89bf0f9cdb872
+  autofs-5.0.9-fix-showmount-search-in-auto_net.patch: f463789d2dbc4928a3c91941f86add7e788cce93
+  autofs-5.0.9-remove-obsolete-comment-in-auto_net.patch: caf9f5bc44cd9b74d6b4d095736e4b8b98cbebe7
 Unapplied:
-  autofs-5.0.9-fix-incorrect-check-in-parse_mount.patch: 88b81c69397a1c3fefee0d468682b25959564d21
-  autofs-5.0.9-handle-duplicates-in-multi-mounts.patch: 199f64be0d84a2d3e0643e5ad4959927a466e288
-  autofs-5.0.9-revert-special-case-cifs-escapes.patch: e6e6e89fe0c42c3ea0199a41fb1f622c58aef3bb
-  autofs-5.0.9-fix-map-option-parsing-for-strictatime.patch: bc82ced49fc371f52cc1060b40c97211d31ee2f9
-  autofs-5.0.9-fix-showmount-search-in-auto_net.patch: b402496554bad8e57a344e26ab3cfc6f70bab52b
-  autofs-5.0.9-remove-obsolete-comment-in-auto_net.patch: 20fc598009e8252f596154ae7e437fb206360ad6
   autofs-5.0.9-fix-macro-usage-in-lookup_program_c.patch: 096959df48ee974cc518b942bde1fd15854ffb9e
   autofs-5.0.9-fix-gcc5-complaints.patch: 2984baff9eb84cb5cb1e4b41be31e423987ead68
   autofs-5.0.9-remove-unused-offset-handling-code.patch: 06c24043aed0be9bc4b62fa3616e42ea8f1e35db
