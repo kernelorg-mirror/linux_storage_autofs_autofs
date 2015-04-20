@@ -1,5 +1,5 @@
 Bottom: 3e0eb9a34f095e967a07c0ad613f1183c965256f
-Top:    8b4bd6e28b48bff2ec5cc7de40a58eb88c5f13dc
+Top:    03f6024587788eeee9cae3d69d83a8191ed9e8cc
 Author: Ian Kent <ikent@redhat.com>
 Date:   2015-03-18 12:25:22 +0800
 
@@ -48,7 +48,7 @@ index 1181d25..fe57914 100644
  unsigned int defaults_get_ldap_timeout(void);
  unsigned int defaults_get_ldap_network_timeout(void);
 diff --git a/lib/defaults.c b/lib/defaults.c
-index 41945f5..be28436 100644
+index 41945f5..a678fc7 100644
 --- a/lib/defaults.c
 +++ b/lib/defaults.c
 @@ -36,6 +36,7 @@
@@ -59,21 +59,7 @@ index 41945f5..be28436 100644
  
  #define LDAP_URI			"LDAP_URI"
  #define ENV_LDAP_TIMEOUT		"LDAP_TIMEOUT"
-@@ -98,10 +99,13 @@ static int get_env_yesno(const char *name)
- 	const char *val;
- 	int res = -1;
- 
-+	error(LOGOPT_ANY, "call getenv name %s", name);
- 	val = getenv(name);
-+	error(LOGOPT_ANY, "val %s", val);
- 	if (!val)
- 		return -1;
- 
-+	error(LOGOPT_ANY, "val %s", val);
- 	if (isdigit(*val))
- 		res = atoi(val);
- 	else if (!strcasecmp(val, "yes"))
-@@ -521,6 +525,7 @@ unsigned int defaults_read_config(unsigned int to_syslog)
+@@ -521,6 +522,7 @@ unsigned int defaults_read_config(unsigned int to_syslog)
  		    check_set_config_value(key, ENV_NAME_NEGATIVE_TIMEOUT, value, to_syslog) ||
  		    check_set_config_value(key, ENV_NAME_BROWSE_MODE, value, to_syslog) ||
  		    check_set_config_value(key, ENV_NAME_LOGGING, value, to_syslog) ||
@@ -81,7 +67,7 @@ index 41945f5..be28436 100644
  		    check_set_config_value(key, ENV_LDAP_TIMEOUT, value, to_syslog) ||
  		    check_set_config_value(key, ENV_LDAP_NETWORK_TIMEOUT, value, to_syslog) ||
  		    check_set_config_value(key, ENV_NAME_MAP_OBJ_CLASS, value, to_syslog) ||
-@@ -642,6 +647,17 @@ unsigned int defaults_get_logging(void)
+@@ -642,6 +644,17 @@ unsigned int defaults_get_logging(void)
  	return logging;
  }
  
@@ -91,7 +77,7 @@ index 41945f5..be28436 100644
 +
 +	res = get_env_yesno(ENV_NAME_FORCE_STD_PROG_MAP_ENV);
 +	if (res < 0)
-+		res = atoi(DEFAULT_FORCE_STD_PROG_MAP_ENV);
++		res = DEFAULT_FORCE_STD_PROG_MAP_ENV;
 +
 +	return res;
 +}
