@@ -803,7 +803,9 @@ int handle_packet_missing_indirect(struct autofs_point *ap, autofs_packet_missin
 
 	pthread_setcancelstate(PTHREAD_CANCEL_DISABLE, &state);
 
+	error(ap->logopt, "call master_mutex_lock");
 	master_mutex_lock();
+	error(ap->logopt, "done");
 
 	debug(ap->logopt, "token %ld, name %s, request pid %u",
 		(unsigned long) pkt->wait_queue_token, pkt->name, pkt->pid);

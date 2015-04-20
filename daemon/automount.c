@@ -1045,6 +1045,7 @@ static int handle_packet(struct autofs_point *ap)
 
 	switch (pkt.hdr.type) {
 	case autofs_ptype_missing_indirect:
+		error(ap->logopt, "call handle_packet_missing_indirect");
 		return handle_packet_missing_indirect(ap, &pkt.v5_packet);
 
 	case autofs_ptype_missing_direct:
