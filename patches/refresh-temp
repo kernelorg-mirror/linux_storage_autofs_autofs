@@ -1,0 +1,22 @@
+Bottom: b60a51af62adb70b9d9e385b7c217c1f679cd639
+Top:    c547325ef72fb3f95858f0e7904f6ce4c671c5da
+Author: Ian Kent <raven@themaw.net>
+Date:   2015-04-20 16:27:41 +0800
+
+Refresh of autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch
+
+---
+
+diff --git a/lib/defaults.c b/lib/defaults.c
+index b0ac996..1a7cf65 100644
+--- a/lib/defaults.c
++++ b/lib/defaults.c
+@@ -36,7 +36,7 @@
+ #define ENV_NAME_NEGATIVE_TIMEOUT	"NEGATIVE_TIMEOUT"
+ #define ENV_NAME_BROWSE_MODE		"BROWSE_MODE"
+ #define ENV_NAME_LOGGING		"LOGGING"
+-#define ENV_NAME_FORCE_STD_PROG_MAP_ENV	"FORCE_STD_PROG_MAP_ENV"
++#define ENV_NAME_FORCE_STD_PROG_MAP_ENV	"FORCE_STANDARD_PROGRAM_MAP_ENV"
+ 
+ #define LDAP_URI			"LDAP_URI"
+ #define ENV_LDAP_TIMEOUT		"LDAP_TIMEOUT"
