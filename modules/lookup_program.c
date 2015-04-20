@@ -275,7 +275,9 @@ int lookup_mount(struct autofs_point *ap, const char *name, int name_len, void *
 		 * languages.
 		 */
 		error(ap->logopt, "defaults_force_std_prog_map_env");
-		if (defaults_force_std_prog_map_env())
+		int pmap = defaults_force_std_prog_map_env();
+		error(ap->logopt, "done");
+		if (pmap)
 			prefix = NULL;
 		else
 			prefix = "AUTOFS_";
