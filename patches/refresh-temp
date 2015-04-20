@@ -1,0 +1,20 @@
+Bottom: c547325ef72fb3f95858f0e7904f6ce4c671c5da
+Top:    8b4bd6e28b48bff2ec5cc7de40a58eb88c5f13dc
+Author: Ian Kent <raven@themaw.net>
+Date:   2015-04-20 16:31:17 +0800
+
+Refresh of autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch
+
+---
+
+diff --git a/lib/defaults.c b/lib/defaults.c
+index 1a7cf65..be28436 100644
+--- a/lib/defaults.c
++++ b/lib/defaults.c
+@@ -101,6 +101,7 @@ static int get_env_yesno(const char *name)
+ 
+ 	error(LOGOPT_ANY, "call getenv name %s", name);
+ 	val = getenv(name);
++	error(LOGOPT_ANY, "val %s", val);
+ 	if (!val)
+ 		return -1;
