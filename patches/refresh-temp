@@ -1,0 +1,19 @@
+Bottom: c346a9ba27f03f9ca3c1d58c8db0d8db8f2b24e9
+Top:    12140a89e6778c0acba71ecd992172b334e2b712
+Author: Ian Kent <raven@themaw.net>
+Date:   2015-04-21 17:35:46 +0800
+
+Refresh of release-5.0.10
+
+---
+
+diff --git a/CHANGELOG b/CHANGELOG
+index f789e8a..e284f61 100644
+--- a/CHANGELOG
++++ b/CHANGELOG
+@@ -1,4 +1,4 @@
+-??/??/2014 autofs-5.0.10
++21/042015 autofs-5.0.10
+ ========================
+ - fix mistake in assignment.
+ - check for non existent negative entries in lookup_ghost().
