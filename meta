@@ -1,9 +1,8 @@
 Version: 1
-Previous: ddd1d7cb78c4fcdd808bf96c1c57224f5e08f2b4
-Head: 9152436c0ed080622c1f958bef78264527c60059
+Previous: a617ffe345646f292fbd1cd8f0092c8614d14945
+Head: 6a971903d1f747e8301e2ac845f874ff2b67e5ed
 Applied:
-  release-5.0.10: 678131a5de234c1d7c54518fe746ca52f3e2492f
-  refresh-temp: 9152436c0ed080622c1f958bef78264527c60059
+  release-5.0.10: 6a971903d1f747e8301e2ac845f874ff2b67e5ed
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
