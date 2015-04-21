@@ -1,0 +1,46 @@
+Bottom: 76eaad2d4bdb39cc2bb87e467b1a6ce68f40d4eb
+Top:    87aa741300bbe50c4c612ccfee264dc8ab5b4dca
+Author: Ian Kent <raven@themaw.net>
+Date:   2015-04-21 17:33:02 +0800
+
+Refresh of release-5.0.10
+
+---
+
+diff --git a/.autofs-5.0.9 b/.autofs-5.0.10
+similarity index 100%
+rename from .autofs-5.0.9
+rename to .autofs-5.0.10
+diff --git a/.version b/.version
+index bb09d45..b07ada5 100644
+--- a/.version
++++ b/.version
+@@ -1 +1 @@
+-5.0.9
++5.0.10
+diff --git a/configure b/configure
+index e2a15a3..0507d11 100755
+--- a/configure
++++ b/configure
+@@ -582,7 +582,7 @@ PACKAGE_STRING=
+ PACKAGE_BUGREPORT=
+ PACKAGE_URL=
+ 
+-ac_unique_file=".autofs-5.0.9"
++ac_unique_file=".autofs-5.0.10"
+ ac_default_prefix=/usr
+ # Factoring default headers for most tests.
+ ac_includes_default="\
+diff --git a/configure.in b/configure.in
+index 16a8ae3..fee922c 100644
+--- a/configure.in
++++ b/configure.in
+@@ -9,7 +9,7 @@ AC_PREREQ(2.5)
+ #
+ define([AC_CACHE_LOAD], )dnl
+ define([AC_CACHE_SAVE], )dnl
+-AC_INIT(.autofs-5.0.9)
++AC_INIT(.autofs-5.0.10)
+ 
+ #
+ # autofs installs by default in /usr
