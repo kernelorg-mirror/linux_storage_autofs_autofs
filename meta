@@ -1,8 +1,7 @@
 Version: 1
-Previous: b81e4a3bbd567e88c5afaa88725d1af8c9cbb626
+Previous: add01a32e359815fe4dfe80d443938a9792376d5
 Head: bda8dbb85df6f0bdeeb061dc8866a371677d5187
 Applied:
-  release-5.0.10: bda8dbb85df6f0bdeeb061dc8866a371677d5187
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
