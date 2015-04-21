@@ -1,30 +1,7 @@
 Version: 1
-Previous: e1b9de4c50a792e3bd43b055db9bf3da2c34b6fe
+Previous: c7b7fb43e72ee9e6ecb9194d346b996dc083d7ae
 Head: eea033057fe6d85b4e7a2e297ffff32e87cb5ee4
 Applied:
-  autofs-5.0.9-dont-pass-sloppy-option-for-other-than-nfs-mounts.patch: 3e3241240b5fb5a705fc9623fe073e5b1745566c
-  autofs-5.0.9-make-service-want-network-online.patch: 6f22a9a4787ad20d39830bbcff18771d87d5ef52
-  autofs-5.0.9-fix-fix-master-map-type-check.patch: aad9f2b3a148dc4fb8033568ea63a3f880776cc9
-  autofs-5.0.9-init-qdn-before-use.patch: 961e70b5ed00834397d4688c3e59a338f8111472
-  autofs-5.0.9-fix-typo-in-update_hosts_mounts.patch: cc934add1669f548919181d6b355fa0b49b662c9
-  autofs-5.0.9-make-negative-cache-update-consistent-for-all-lookup-modules.patch: dfeed01d143e1742f860d0e9d365173c2e36add9
-  autofs-5.0.9-ensure-negative-cache-isnt-updated-on-remount.patch: 1473a1ecd9d04fb45f4de6a171f44de52ad5d8cb
-  autofs-5.0.9-dont-add-wildcard-to-negative-cache.patch: 986d91e85ddd74aeded802aab01bf8892c2c8019
-  autofs-5.0.9-add-a-prefix-to-program-map-stdvars.patch: 22dc975102391d4cd3bed986350300663d8fb7ff
-  autofs-5.0.9-add-config-option-to-force-use-of-program-map-stdvars.patch: 4a3d2765e98e609d3aa204969f040fccd44d1eb0
-  autofs-5.0.9-fix-incorrect-check-in-parse_mount.patch: 0ce24d0724cb04da0f8e60a8f238a9dcf92c7623
-  autofs-5.0.9-handle-duplicates-in-multi-mounts.patch: 21b321f4e0980eb919d4498e4565912a6295c52f
-  autofs-5.0.9-revert-special-case-cifs-escapes.patch: 9ecf292a1813c6c999f4dc1a718cfff2f8d9945b
-  autofs-5.0.9-fix-map-option-parsing-for-strictatime.patch: b4d2d630ba857dbba782af5985d89bf0f9cdb872
-  autofs-5.0.9-fix-showmount-search-in-auto_net.patch: f463789d2dbc4928a3c91941f86add7e788cce93
-  autofs-5.0.9-remove-obsolete-comment-in-auto_net.patch: caf9f5bc44cd9b74d6b4d095736e4b8b98cbebe7
-  autofs-5.0.9-fix-macro-usage-in-lookup_program_c.patch: 118dd909b2dcdc08f091517d20a3a583f2c7367e
-  autofs-5.0.9-fix-gcc5-complaints.patch: d5bb15d3643636d6a59e9b1bcb66a9886c2ab87f
-  autofs-5.0.9-remove-unused-offset-handling-code.patch: 3803395b8ac74fded1a25fff72853eafdfbbd58c
-  autofs-5.0.9-fix-mount-as-you-go-offset-selection.patch: af7f12f56f2f45abf6ccf01b84dc78dec68d0376
-  autofs-5.0.9-link-daemon-with-pthread-library.patch: 7f5b69f84324029927a537b4b2cb04989ebbb2aa
-  autofs-5.0.9-manpage-corrections.patch: eb09dbdca13cd7d4128692f33e0edc98441b6348
-  autofs-5.1.0-fix-manpages-hyphenation.patch: eea033057fe6d85b4e7a2e297ffff32e87cb5ee4
 Unapplied:
 Hidden:
   autofs-5.0.9-work-around-stdio-descriptors-not-available.patch: 500e8c7bf9ede484b3dd1a47f9852642f018a7e0
