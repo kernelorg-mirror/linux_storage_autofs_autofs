@@ -802,7 +802,6 @@ struct master_mapent *master_new_mapent(struct master *master, const char *path,
 
 	entry->age = age;
 	entry->master = master;
-	entry->current = NULL;
 	entry->maps = NULL;
 	entry->ap = NULL;
 

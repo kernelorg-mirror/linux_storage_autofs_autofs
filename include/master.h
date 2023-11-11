@@ -49,7 +49,6 @@ struct master_mapent {
 	time_t age;
 	struct master *master;
 	pthread_rwlock_t source_lock;
-	struct map_source *current;
 	struct map_source *maps;
 	struct autofs_point *ap;
 	struct list_head list;

@@ -979,7 +979,6 @@ int master_parse_entry(const char *buffer, unsigned int default_timeout, unsigne
 	source->master_line = lineno;
 
 	entry->age = age;
-	entry->current = NULL;
 
 	if (new)
 		master_add_mapent(master, entry);
