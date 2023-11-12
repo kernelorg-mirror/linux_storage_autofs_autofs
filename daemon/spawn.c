@@ -96,8 +96,10 @@ static int timed_read(int pipe, char *buf, size_t len, int time)
 
 	ret = poll(pfd, 1, timeout);
 	if (ret <= 0) {
-		if (ret == 0)
+		if (ret == 0 || errno == EINTR)
 			ret = -ETIMEDOUT;
+		else
+			ret = -errno;
 		return ret;
 	}
 
