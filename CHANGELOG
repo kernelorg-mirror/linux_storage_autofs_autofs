@@ -54,6 +54,7 @@
 - use nobind instead of nosymlink.
 - make rmdir_path() more informative.
 - remove unused master map field.
+- fix error return in do_mount_indirect().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
