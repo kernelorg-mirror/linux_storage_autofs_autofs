@@ -1481,8 +1481,10 @@ static int tree_mnt_expire_list_work(struct tree_node *n, void *ptr)
 	 * as expiring the offset tree root itself (if theree is a root
 	 * offset).
 	 */
-	if (mnt->mp[mnt->len - 1] != '/')
+	if (mnt->mp[mnt->len - 1] != '/') {
+		__mnts_get_mount(mnt);
 		list_add(&mnt->expire, mnts);
+	}
 
 	return 1;
 }
@@ -1501,8 +1503,6 @@ void mnts_get_expire_list(struct list_head *mnts, struct autofs_point *ap)
 
 		if (!(mnt->flags & MNTS_MOUNTED))
 			continue;
-
-		__mnts_get_mount(mnt);
 
 		if (!tree) {
 			tree = tree_mnt_root(mnt);

@@ -36,6 +36,7 @@
 - fix invalidated map entry handling in hosts module.
 - dont call mkdir if dir exists.
 - check map source in master_parse_entry().
+- fix possible memory leak in mnts_get_expire_list().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
