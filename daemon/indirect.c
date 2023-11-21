@@ -369,7 +369,7 @@ void *expire_proc_indirect(void *arg)
 	left = 0;
 
 	/* Get the list of real mounts and expire them if possible */
-	mnts_get_expire_list(&mnts, ap);
+	mnts_get_expire_list(&ap->mounts, &mnts);
 	if (list_empty(&mnts))
 		goto done;
 	pthread_cleanup_push(mnts_cleanup, &mnts);
@@ -514,7 +514,7 @@ void *expire_proc_indirect(void *arg)
 	pthread_cleanup_pop(1);
 
 	count = offsets = submnts = 0;
-	mnts_get_expire_list(&mnts, ap);
+	mnts_get_expire_list(&ap->mounts, &mnts);
 	pthread_cleanup_push(mnts_cleanup, &mnts);
 	/* Are there any real mounts left */
 	list_for_each_entry(mnt, &mnts, expire) {

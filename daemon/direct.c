@@ -837,7 +837,7 @@ void *expire_proc_direct(void *arg)
 	left = 0;
 
 	/* Get the list of real mounts and expire them if possible */
-	mnts_get_expire_list(&mnts, ap);
+	mnts_get_expire_list(&ap->mounts, &mnts);
 	if (list_empty(&mnts))
 		goto done;
 	pthread_cleanup_push(mnts_cleanup, &mnts);

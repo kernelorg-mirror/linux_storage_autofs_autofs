@@ -178,7 +178,7 @@ struct mnt_list *get_mnt_list(const char *path, int include);
 unsigned int mnts_has_mounted_mounts(struct autofs_point *ap);
 int tree_traverse_inorder(struct tree_node *n, tree_work_fn_t work, void *ptr);
 void tree_free(struct tree_node *root);
-void mnts_get_expire_list(struct list_head *mnts, struct autofs_point *ap);
+void mnts_get_expire_list(struct list_head *mounted, struct list_head *mnts);
 void mnts_put_expire_list(struct list_head *mnts);
 void mnts_set_mounted_mount(struct autofs_point *ap, const char *name, unsigned int flags);
 struct tree_node *tree_host_root(struct exportinfo *exp);

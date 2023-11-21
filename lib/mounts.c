@@ -1493,42 +1493,47 @@ static int tree_mnt_expire_list_work(struct tree_node *n, void *ptr)
 	return 1;
 }
 
-void mnts_get_expire_list(struct list_head *mnts, struct autofs_point *ap)
+static struct tree_node *mnts_add_tree_node(struct tree_node *tree, struct mnt_list *mnt)
+{
+	struct tree_node *n;
+
+	if (!tree) {
+		tree = tree_mnt_root(mnt);
+		if (!tree)
+			error(LOGOPT_ANY, "failed to create expire tree root");
+		return tree;
+	}
+
+	n = tree_add_node(tree, mnt);
+	if (!n) {
+		error(LOGOPT_ANY, "failed to add expire tree node");
+		tree_free(tree);
+		tree = NULL;
+	}
+
+	return tree;
+}
+
+void mnts_get_expire_list(struct list_head *mounted, struct list_head *mnts)
 {
 	struct tree_node *tree = NULL;
 	struct mnt_list *mnt;
 
 	mnts_hash_mutex_lock();
-	if (list_empty(&ap->mounts))
+	if (list_empty(mounted))
 		goto done;
 
-	list_for_each_entry(mnt, &ap->mounts, mount) {
-		struct tree_node *n;
-
+	list_for_each_entry(mnt, mounted, mount) {
 		if (!(mnt->flags & MNTS_MOUNTED))
 			continue;
 
-		if (!tree) {
-			tree = tree_mnt_root(mnt);
-			if (!tree) {
-				error(LOGOPT_ANY, "failed to create expire tree root");
-				goto done;
-			}
-			continue;
-		}
-
-		n = tree_add_node(tree, mnt);
-		if (!n) {
-			error(LOGOPT_ANY, "failed to add expire tree node");
-			tree_free(tree);
+		tree = mnts_add_tree_node(tree, mnt);
+		if (!tree)
 			goto done;
-		}
 	}
 
-	if (tree) {
-		tree_traverse_inorder(tree, tree_mnt_expire_list_work, mnts);
-		tree_free(tree);
-	}
+	tree_traverse_inorder(tree, tree_mnt_expire_list_work, mnts);
+	tree_free(tree);
 done:
 	mnts_hash_mutex_unlock();
 }

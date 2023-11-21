@@ -67,6 +67,7 @@
 - fix leak with non-strict mount fails.
 - fix timed_read() error return.
 - fix state queue not processing state changes.
+- refactor mnts_get_expire_list().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
