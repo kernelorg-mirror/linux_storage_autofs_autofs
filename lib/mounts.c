@@ -1407,13 +1407,15 @@ static struct tree_node *tree_add_node(struct tree_node *root, void *ptr)
 
 void tree_free(struct tree_node *root)
 {
-	struct tree_ops *ops = root->ops;
+	if (root) {
+		struct tree_ops *ops = root->ops;
 
-	if (root->right)
-		tree_free(root->right);
-	if (root->left)
-		tree_free(root->left);
-	ops->free(root);
+		if (root->right)
+			tree_free(root->right);
+		if (root->left)
+			tree_free(root->left);
+		ops->free(root);
+	}
 }
 
 int tree_traverse_inorder(struct tree_node *n, tree_work_fn_t work, void *ptr)

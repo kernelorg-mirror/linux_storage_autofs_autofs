@@ -57,6 +57,7 @@
 - fix error return in do_mount_indirect().
 - use sizeof for buffer length in set_log_priority.
 - fix sublink option check length in update_with_defaults().
+- dont assume non null tree node in tree_free().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
