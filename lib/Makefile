@@ -7,10 +7,10 @@ include ../Makefile.rules
 
 SRCS = cache.c cat_path.c rpc_subs.c mounts.c log.c nsswitch.c \
 	nss_tok.c nss_parse.tab.c args.c alarm.c macros.c defaults.c \
-	parse_subs.c dev-ioctl-lib.c
+	parse_subs.c dev-ioctl-lib.c misc.c
 OBJS = cache.o cat_path.o rpc_subs.o mounts.o log.o nsswitch.o \
 	nss_tok.o nss_parse.tab.o args.o alarm.o macros.o defaults.o \
-	parse_subs.o dev-ioctl-lib.o
+	parse_subs.o dev-ioctl-lib.o misc.o
 
 YACCSRC = nss_tok.c nss_parse.tab.c nss_parse.tab.h
 

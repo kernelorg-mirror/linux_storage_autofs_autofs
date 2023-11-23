@@ -37,6 +37,7 @@
 #include "parse_subs.h"
 #include "dev-ioctl-lib.h"
 #include "parse_amd.h"
+#include "misc.h"
 
 #ifdef WITH_DMALLOC
 #include <dmalloc.h>
@@ -237,7 +238,6 @@ int free_argv(int argc, const char **argv);
 struct pending_args;
 void set_thread_mount_request_log_id(struct pending_args *mt);
 
-void dump_core(void);
 int aquire_lock(void);
 void release_lock(void);
 int spawnl(unsigned logopt, const char *prog, ...);
