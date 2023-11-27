@@ -1571,7 +1571,7 @@ static int set_log_priority(const char *path, int priority)
 	 * representation of the integer log priority.
 	 */
 	ret = snprintf(buf, sizeof(buf), "%ld %d", devid, priority);
-	if (ret >= FIFO_BUF_SIZE) {
+	if (ret >= sizeof(buf)) {
 		fprintf(stderr, "Invalid device id or log priotity\n");
 		return -1;
 	}
