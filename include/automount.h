@@ -410,7 +410,6 @@ struct master_readmap_cond {
 	pthread_mutex_t mutex;
 	pthread_cond_t  cond;
 	pthread_t thid;		 /* map reader thread id */
-	struct master *master;
 	time_t age;		 /* Last time read */
 	enum states state;	 /* Next state */
 	unsigned int signaled;   /* Condition has been signaled */

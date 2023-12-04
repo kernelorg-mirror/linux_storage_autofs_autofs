@@ -102,6 +102,11 @@ void map_module_lock_cleanup(void *arg)
 	map_module_unlock(map);
 }
 
+struct master *master_get_master(void)
+{
+	return master_list;
+}
+
 int master_add_autofs_point(struct master_mapent *entry, unsigned logopt,
 			    unsigned nobind, unsigned ghost, int submount)
 {
@@ -688,8 +693,9 @@ void master_source_lock_cleanup(void *arg)
 	return;
 }
 
-struct master_mapent *master_find_mapent(struct master *master, const char *path)
+struct master_mapent *master_find_mapent(const char *path)
 {
+	struct master *master = master_list;
 	struct list_head *head, *p;
 
 	head = &master->mounts;
@@ -705,8 +711,9 @@ struct master_mapent *master_find_mapent(struct master *master, const char *path
 	return NULL;
 }
 
-struct autofs_point *master_find_mapent_by_devid(struct master *master, dev_t devid)
+struct autofs_point *master_find_mapent_by_devid(dev_t devid)
 {
+	struct master *master = master_list;
 	struct autofs_point *ap = NULL;
 	struct list_head *head, *p;
 
@@ -733,8 +740,9 @@ struct autofs_point *master_find_mapent_by_devid(struct master *master, dev_t de
 	return ap;
 }
 
-static unsigned int master_partial_match_amd_mapent(struct master *master, const char *path)
+static unsigned int master_partial_match_amd_mapent(const char *path)
 {
+	struct master *master = master_list;
 	struct list_head *head, *p;
 	size_t path_len = strlen(path);
 	int ret = 0;
@@ -780,7 +788,7 @@ static unsigned int master_partial_match_amd_mapent(struct master *master, const
 	return ret;
 }
 
-struct master_mapent *master_new_mapent(struct master *master, const char *path, time_t age)
+struct master_mapent *master_new_mapent(const char *path, time_t age)
 {
 	struct master_mapent *entry;
 	int status;
@@ -801,7 +809,7 @@ struct master_mapent *master_new_mapent(struct master *master, const char *path,
 	entry->len = strlen(tmp);
 
 	entry->age = age;
-	entry->master = master;
+	entry->master = master_list;
 	entry->maps = NULL;
 	entry->ap = NULL;
 
@@ -815,10 +823,9 @@ struct master_mapent *master_new_mapent(struct master *master, const char *path,
 	return entry;
 }
 
-void master_add_mapent(struct master *master, struct master_mapent *entry)
+void master_add_mapent(struct master_mapent *entry)
 {
-	list_add_tail(&entry->list, &master->mounts);
-	return;
+	list_add_tail(&entry->list, &master_list->mounts);
 }
 
 void master_remove_mapent(struct master_mapent *entry)
@@ -882,14 +889,14 @@ void master_free_mapent(struct master_mapent *entry)
 	return;
 }
 
-struct master *master_new(const char *name, unsigned int timeout, unsigned int flags)
+int master_new(const char *name, unsigned int timeout, unsigned int flags)
 {
 	struct master *master;
 	char *tmp;
 
 	master = malloc(sizeof(struct master));
 	if (!master)
-		return NULL;
+		return ENOMEM;
 
 	if (!name)
 		tmp = (char *) defaults_get_master_map();
@@ -898,7 +905,7 @@ struct master *master_new(const char *name, unsigned int timeout, unsigned int f
 
 	if (!tmp) {
 		free(master);
-		return NULL;
+		return ENOMEM;
 	}
 
 	master->name = tmp;
@@ -917,13 +924,14 @@ struct master *master_new(const char *name, unsigned int timeout, unsigned int f
 	INIT_LIST_HEAD(&master->mounts);
 	INIT_LIST_HEAD(&master->completed);
 
-	return master;
+	master_list = master;
+
+	return 0;
 }
 
-static void master_update_amd_mount_section_mount(struct master *master,
-						  const char *path, time_t age)
+static void master_update_amd_mount_section_mount(const char *path, time_t age)
 {
-	unsigned int m_logopt = master->logopt;
+	unsigned int m_logopt = master_list->logopt;
 	struct master_mapent *entry;
 	struct map_source *source;
 	unsigned int loglevel;
@@ -933,7 +941,7 @@ static void master_update_amd_mount_section_mount(struct master *master,
 	char *map;
 	char *opts;
 
-	entry = master_find_mapent(master, path);
+	entry = master_find_mapent(path);
 	if (!entry)
 		return;
 
@@ -997,9 +1005,9 @@ out:
 	free(map);
 }
 
-static void master_add_amd_mount_section_mounts(struct master *master, time_t age)
+static void master_add_amd_mount_section_mounts(time_t age)
 {
-	unsigned int m_logopt = master->logopt;
+	unsigned int m_logopt = master_list->logopt;
 	struct master_mapent *entry;
 	struct map_source *source;
 	unsigned int loglevel;
@@ -1025,14 +1033,14 @@ static void master_add_amd_mount_section_mounts(struct master *master, time_t ag
 		char *map = NULL;
 		char *opts;
 
-		ret = master_partial_match_amd_mapent(master, path);
+		ret = master_partial_match_amd_mapent(path);
 		if (ret) {
 			/* If this amd entry is already present in the
 			 * master map it's not a duplicate, don't issue
 			 * an error message.
 			 */
 			if (ret == 1) {
-				master_update_amd_mount_section_mount(master, path, age);
+				master_update_amd_mount_section_mount(path, age);
 				goto next;
 			}
 			info(m_logopt,
@@ -1049,7 +1057,7 @@ static void master_add_amd_mount_section_mounts(struct master *master, time_t ag
 			goto next;
 		}
 
-		entry = master_new_mapent(master, path, age);
+		entry = master_new_mapent(path, age);
 		if (!entry) {
 			error(m_logopt,
 			      "failed to allocate new amd section mount %s",
@@ -1114,7 +1122,7 @@ static void master_add_amd_mount_section_mounts(struct master *master, time_t ag
 
 		entry->age = age;
 
-		master_add_mapent(master, entry);
+		master_add_mapent(entry);
 next:
 		if (type)
 			free(type);
@@ -1129,8 +1137,9 @@ next:
 	free(paths);
 }
 
-static void wait_for_lookups_and_lock(struct master *master)
+static void wait_for_lookups_and_lock(void)
 {
+	struct master *master = master_list;
 	struct list_head *p, *head;
 	int status;
 
@@ -1162,8 +1171,9 @@ again:
 	}
 }
 
-int master_read_master(struct master *master, time_t age)
+int master_read_master(time_t age)
 {
+	struct master *master = master_list;
 	unsigned int logopt = master->logopt;
 	struct mapent_cache *nc;
 	int ret = 1;
@@ -1172,7 +1182,7 @@ int master_read_master(struct master *master, time_t age)
 	 * We need to clear and re-populate the null map entry cache
 	 * before alowing anyone else to use it.
 	 */
-	wait_for_lookups_and_lock(master);
+	wait_for_lookups_and_lock();
 	pthread_cleanup_push(master_mutex_lock_cleanup, NULL);
 	if (master->nc) {
 		cache_writelock(master->nc);
@@ -1193,10 +1203,10 @@ int master_read_master(struct master *master, time_t age)
 	master_init_scan();
 	lookup_nss_read_master(master, age);
 	cache_unlock(nc);
-	master_add_amd_mount_section_mounts(master, age);
+	master_add_amd_mount_section_mounts(age);
 
 	if (!master->read_fail)
-		master_mount_mounts(master, age);
+		master_mount_mounts(age);
 	else {
 		master->read_fail = 0;
 		/* HUP signal sets master->readall == 1 only */
@@ -1204,10 +1214,10 @@ int master_read_master(struct master *master, time_t age)
 			ret = 0;
 			goto done;
 		} else
-			master_mount_mounts(master, age);
+			master_mount_mounts(age);
 	}
 
-	if (__master_list_empty(master))
+	if (__master_list_empty())
 		warn(logopt, "no mounts in table");
 done:
 	pthread_cleanup_pop(1);
@@ -1273,8 +1283,9 @@ done:
 	return ret;
 }
 
-void master_notify_state_change(struct master *master, int sig)
+void master_notify_state_change(int sig)
 {
+	struct master *master = master_list;
 	struct master_mapent *entry;
 	struct autofs_point *ap;
 	struct list_head *p;
@@ -1451,8 +1462,9 @@ void check_update_map_sources(struct master_mapent *entry, int readall)
 	return;
 }
 
-int master_mount_mounts(struct master *master, time_t age)
+int master_mount_mounts(time_t age)
 {
+	struct master *master = master_list;
 	struct mapent_cache *nc = master->nc;
 	struct list_head *p, *head;
 	int cur_state;
@@ -1693,11 +1705,12 @@ static int match_name(struct map_source *source, const char *name)
 	return ret;
 }
 
-int dump_map(struct master *master, const char *type, const char *name)
+int dump_map(const char *type, const char *name)
 {
+	struct master *master = master_list;
 	struct list_head *p, *head;
 
-	if (__master_list_empty(master)) {
+	if (__master_list_empty()) {
 		printf("no master map entries found\n");
 		return 1;
 	}
@@ -1798,8 +1811,9 @@ int dump_map(struct master *master, const char *type, const char *name)
 	return 0;
 }
 
-int master_show_mounts(struct master *master)
+int master_show_mounts(void)
 {
+	struct master *master = master_list;
 	struct list_head *p, *head;
 
 	printf("\nautofs dump map information\n"
@@ -1815,7 +1829,7 @@ int master_show_mounts(struct master *master)
 		printf("global options %s be appended to map entries\n", append);
 	}
 
-	if (__master_list_empty(master)) {
+	if (__master_list_empty()) {
 		printf("no master map entries found\n\n");
 		return 1;
 	}
@@ -1903,29 +1917,30 @@ int master_show_mounts(struct master *master)
 	return 1;
 }
 
-int __master_list_empty(struct master *master)
+int __master_list_empty(void)
 {
 	int res = 0;
 
-	if (list_empty(&master->mounts))
+	if (list_empty(&master_list->mounts))
 		res = 1;
 
 	return res;
 }
 
-int master_list_empty(struct master *master)
+int master_list_empty(void)
 {
 	int res;
 
 	master_mutex_lock();
-	res = __master_list_empty(master);
+	res = __master_list_empty();
 	master_mutex_unlock();
 
 	return res;
 }
 
-int master_done(struct master *master)
+int master_done(void)
 {
+	struct master *master = master_list;
 	struct list_head *head, *p;
 	struct master_mapent *entry;
 	int res = 0;
@@ -1941,7 +1956,7 @@ int master_done(struct master *master)
 		master_free_mapent(entry);
 	}
 
-	if (__master_list_empty(master))
+	if (__master_list_empty())
 		res = 1;
 
 	return res;
@@ -1952,12 +1967,14 @@ unsigned int master_get_logopt(void)
 	return master_list ? master_list->logopt : LOGOPT_NONE;
 }
 
-int master_kill(struct master *master)
+int master_kill(void)
 {
+	struct master *master = master_list;
+
 	if (!master)
 		return 1;
 
-	if (!master_list_empty(master))
+	if (!master_list_empty())
 		return 0;
 
 	if (master->name)

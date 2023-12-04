@@ -103,7 +103,7 @@ pthread_attr_t th_attr;
 pthread_attr_t th_attr_detached;
 
 struct master_readmap_cond mrc = {
-	PTHREAD_MUTEX_INITIALIZER, PTHREAD_COND_INITIALIZER, 0, NULL, 0, 0, 0, 0};
+	PTHREAD_MUTEX_INITIALIZER, PTHREAD_COND_INITIALIZER, 0, 0, 0, 0, 0};
 
 struct startup_cond suc = {
 	PTHREAD_MUTEX_INITIALIZER, PTHREAD_COND_INITIALIZER, 0, 0};
@@ -113,8 +113,6 @@ pthread_key_t key_thread_attempt_id = (pthread_key_t) 0L;
 
 int aquire_flag_file(void);
 void release_flag_file(void);
-
-extern struct master *master_list;
 
 /* simple string hash based on public domain sdbm library */
 static unsigned long sdbm_hash(const char *str, unsigned long seed)
@@ -1141,7 +1139,7 @@ static void do_master_cleanup_unlock(void *arg)
 
 static void *do_notify_state(void *arg)
 {
-	struct master *master;
+	unsigned int logopt = master_get_logopt();
 	int sig;
 	int status;
 
@@ -1151,14 +1149,12 @@ static void *do_notify_state(void *arg)
 	if (status)
 		fatal(status);
 
-	master = mrc.master;
-
-	debug(master->logopt, "signal %d", sig);
+	debug(logopt, "signal %d", sig);
 
 	mrc.signaled = 1;
 	status = pthread_cond_signal(&mrc.cond);
 	if (status) {
-		error(master->logopt,
+		error(logopt,
 		      "failed to signal state notify condition");
 		status = pthread_mutex_unlock(&mrc.mutex);
 		if (status)
@@ -1170,13 +1166,14 @@ static void *do_notify_state(void *arg)
 	if (status)
 		fatal(status);
 
-	master_notify_state_change(master, sig);
+	master_notify_state_change(sig);
 
 	return NULL;
 }
 
-static pthread_t do_signals(struct master *master, int sig)
+static pthread_t do_signals(int sig)
 {
+	unsigned int logopt = master_get_logopt();
 	pthread_t thid;
 	int r_sig = sig;
 	int status;
@@ -1187,7 +1184,7 @@ static pthread_t do_signals(struct master *master, int sig)
 
 	status = pthread_create(&thid, &th_attr_detached, do_notify_state, &r_sig);
 	if (status) {
-		error(master->logopt,
+		error(logopt,
 		      "mount state notify thread create failed");
 		status = pthread_mutex_unlock(&mrc.mutex);
 		if (status)
@@ -1196,7 +1193,6 @@ static pthread_t do_signals(struct master *master, int sig)
 	}
 
 	mrc.thid = thid;
-	mrc.master = master;
 
 	pthread_cleanup_push(do_master_cleanup_unlock, NULL);
 
@@ -1214,7 +1210,7 @@ static pthread_t do_signals(struct master *master, int sig)
 
 static void *do_read_master(void *arg)
 {
-	struct master *master;
+	struct master *master = master_get_master();
 	unsigned int logopt;
 	time_t age;
 	int status;
@@ -1223,7 +1219,6 @@ static void *do_read_master(void *arg)
 	if (status)
 		fatal(status);
 
-	master = mrc.master;
 	age = mrc.age;
 	logopt = master->logopt;
 
@@ -1256,7 +1251,7 @@ static void *do_read_master(void *arg)
 
 	master->readall = 1;
 
-	status = master_read_master(master, age);
+	status = master_read_master(age);
 
 	master->readall = 0;
 
@@ -1271,8 +1266,9 @@ static void *do_read_master(void *arg)
 	return NULL;
 }
 
-static int do_hup_signal(struct master *master)
+static int do_hup_signal(void)
 {
+	struct master *master = master_get_master();
 	unsigned int logopt = master->logopt;
 	time_t age = monotonic_time(NULL);
 	pthread_t thid;
@@ -1305,7 +1301,6 @@ static int do_hup_signal(struct master *master)
 	}
 
 	mrc.thid = thid;
-	mrc.master = master;
 	mrc.age = age;
 
 	pthread_cleanup_push(do_master_cleanup_unlock, NULL);
@@ -1325,6 +1320,7 @@ static int do_hup_signal(struct master *master)
 /* Deal with all the signal-driven events in the state machine */
 static void *signal_handler(void *arg)
 {
+	struct master *master = master_get_master();
 	sigset_t signalset;
 	int sig;
 
@@ -1340,13 +1336,13 @@ static void *signal_handler(void *arg)
 		case SIGINT:
 		case SIGUSR2:
 			master_mutex_lock();
-			if (list_empty(&master_list->completed)) {
-				if (__master_list_empty(master_list)) {
+			if (list_empty(&master->completed)) {
+				if (__master_list_empty()) {
 					master_mutex_unlock();
 					return NULL;
 				}
 			} else {
-				if (master_done(master_list)) {
+				if (master_done()) {
 					master_mutex_unlock();
 					return NULL;
 				}
@@ -1356,11 +1352,11 @@ static void *signal_handler(void *arg)
 			master_mutex_unlock();
 
 		case SIGUSR1:
-			do_signals(master_list, sig);
+			do_signals(sig);
 			break;
 
 		case SIGHUP:
-			do_hup_signal(master_list);
+			do_hup_signal();
 			break;
 
 		default:
@@ -1498,7 +1494,7 @@ static void handle_cmd_pipe_fifo_message(int fd)
 		return;
 	}
 
-	ap = master_find_mapent_by_devid(master_list, devid);
+	ap = master_find_mapent_by_devid(devid);
 	if (!ap) {
 		error(LOGOPT_ANY, "can't locate autofs_point for device id %ld.", devid);
 		return;
@@ -1774,6 +1770,7 @@ void handle_mounts_startup_cond_destroy(void *arg)
 
 static void handle_mounts_cleanup(void *arg)
 {
+	struct master *master = master_get_master();
 	struct autofs_point *ap;
 	char buf[MAX_ERR_BUF];
 	unsigned int clean = 0, submount, logopt;
@@ -1803,7 +1800,7 @@ static void handle_mounts_cleanup(void *arg)
 	}
 
 	/* Don't signal the handler if we have already done so */
-	if (!list_empty(&master_list->completed))
+	if (!list_empty(&master->completed))
 		pending = 1;
 
 	info(logopt, "shut down path %s", ap->path);
@@ -2180,8 +2177,9 @@ static void remove_empty_args(char **argv, int *argc)
 	*argc = j;
 }
 
-static void do_master_list_reset(struct master *master)
+static void do_master_list_reset(void)
 {
+	struct master *master = master_get_master();
 	struct list_head *head, *p, *n;
 
 	master_mutex_lock();
@@ -2205,7 +2203,7 @@ static void do_master_list_reset(struct master *master)
 	master_mutex_unlock();
 }
 
-static int do_master_read_master(struct master *master, time_t *age, int wait)
+static int do_master_read_master(time_t *age, int wait)
 {
 	sigset_t signalset, savesigset;
 	/* Wait must be at least 1 second */
@@ -2223,10 +2221,10 @@ static int do_master_read_master(struct master *master, time_t *age, int wait)
 	while (1) {
 		struct timespec t = { retry_wait, 0 };
 
-		do_master_list_reset(master);
+		do_master_list_reset();
 
 		*age = monotonic_time(NULL);
-		if (master_read_master(master, *age)) {
+		if (master_read_master(*age)) {
 			ret = 1;
 			break;
 		}
@@ -2251,6 +2249,7 @@ static int do_master_read_master(struct master *master, time_t *age, int wait)
 
 int main(int argc, char *argv[])
 {
+	struct master *master = NULL;
 	int res, opt, status;
 	int logpri = -1;
 	unsigned int flags;
@@ -2505,7 +2504,7 @@ int main(int argc, char *argv[])
 		struct mapent_cache *nc;
 		const char *type = NULL;
 		const char *name = NULL;
-		const char *master = NULL;
+		const char *map = NULL;
 
 		if (argc > 0) {
 			if (argc >= 2) {
@@ -2513,7 +2512,7 @@ int main(int argc, char *argv[])
 				name = argv[1];
 			}
 			if (argc == 3)
-				master = argv[2];
+				map = argv[2];
 		}
 
 		status = pthread_key_create(&key_thread_stdenv_vars,
@@ -2533,11 +2532,9 @@ int main(int argc, char *argv[])
 			exit(1);
 		}
 
-		if (master)
-			master_list = master_new(NULL, timeout, flags);
-		else
-			master_list = master_new(master, timeout, flags);
-		if (!master_list) {
+		if (!master_new(map, timeout, flags))
+			master = master_get_master();
+		if (!master) {
 			printf("%s: can't create master map", program);
 			macro_free_global_table();
 			exit(1);
@@ -2547,27 +2544,27 @@ int main(int argc, char *argv[])
 
 		master_init_scan();
 
-		nc = cache_init_null_cache(master_list);
+		nc = cache_init_null_cache(master);
 		if (!nc) {
 			printf("%s: failed to init null map cache for %s",
-				program, master_list->name);
+				program, master->name);
 			macro_free_global_table();
 			exit(1);
 		}
-		master_list->nc = nc;
+		master->nc = nc;
 
-		lookup_nss_read_master(master_list, 0);
+		lookup_nss_read_master(master, 0);
 		if (type) {
 			const char *map = basename(name);
 			if (!map)
 				printf("%s: invalid map name %s\n",
 					program, name);
 			else
-				dump_map(master_list, type, map);
+				dump_map(type, map);
 		} else
-			master_show_mounts(master_list);
+			master_show_mounts();
 
-		head = &master_list->mounts;
+		head = &master->mounts;
 		p = head->next;
 		while (p != head) {
 			entry = list_entry(p, struct master_mapent, list);
@@ -2575,18 +2572,20 @@ int main(int argc, char *argv[])
 			master_free_mapent_sources(entry, 1);
 			master_free_mapent(entry);
 		}
-		master_kill(master_list);
+		master_kill();
 		macro_free_global_table();
 
 		exit(0);
 	}
 
-	if (argc == 0)
-		master_list = master_new(NULL, timeout, flags);
-	else
-		master_list = master_new(argv[0], timeout, flags);
-
-	if (!master_list) {
+	if (argc == 0) {
+		if (!master_new(NULL, timeout, flags))
+			master = master_get_master();
+	} else {
+		if (!master_new(argv[0], timeout, flags))
+			master = master_get_master();
+	}
+	if (!master) {
 		printf("%s: can't create master map %s", program, argv[0]);
 		macro_free_global_table();
 		exit(1);
@@ -2632,7 +2631,7 @@ int main(int argc, char *argv[])
 	}
 
 	info(logging, "Starting automounter version %s, master map %s",
-		version, master_list->name);
+		version, master->name);
 	info(logging, "using kernel protocol version %d.%02d",
 		get_kver_major(), get_kver_minor());
 
@@ -2641,7 +2640,7 @@ int main(int argc, char *argv[])
 	if (status) {
 		logerr("%s: failed to create thread data key for std env vars!",
 		       program);
-		master_kill(master_list);
+		master_kill();
 		if (start_pipefd[1] != -1) {
 			res = write(start_pipefd[1], pst_stat, sizeof(*pst_stat));
 			close(start_pipefd[1]);
@@ -2655,7 +2654,7 @@ int main(int argc, char *argv[])
 	if (status) {
 		logerr("%s: failed to create thread data key for attempt ID!",
 		       program);
-		master_kill(master_list);
+		master_kill();
 		if (start_pipefd[1] != -1) {
 			res = write(start_pipefd[1], pst_stat, sizeof(*pst_stat));
 			close(start_pipefd[1]);
@@ -2669,7 +2668,7 @@ int main(int argc, char *argv[])
 
 	if (!start_cmd_pipe_handler()) {
 		logerr("%s: failed to create command pipe handler thread!", program);
-		master_kill(master_list);
+		master_kill();
 		if (start_pipefd[1] != -1) {
 			res = write(start_pipefd[1], pst_stat, sizeof(*pst_stat));
 			close(start_pipefd[1]);
@@ -2681,7 +2680,7 @@ int main(int argc, char *argv[])
 
 	if (!alarm_start_handler()) {
 		logerr("%s: failed to create alarm handler thread!", program);
-		master_kill(master_list);
+		master_kill();
 		if (start_pipefd[1] != -1) {
 			res = write(start_pipefd[1], pst_stat, sizeof(*pst_stat));
 			close(start_pipefd[1]);
@@ -2693,7 +2692,7 @@ int main(int argc, char *argv[])
 
 	if (!st_start_handler()) {
 		logerr("%s: failed to create FSM handler thread!", program);
-		master_kill(master_list);
+		master_kill();
 		if (start_pipefd[1] != -1) {
 			res = write(start_pipefd[1], pst_stat, sizeof(*pst_stat));
 			close(start_pipefd[1]);
@@ -2718,14 +2717,16 @@ int main(int argc, char *argv[])
 		dh_tirpc = dlopen("libtirpc.so.3", RTLD_NOW);
 #endif
 
-	master_read = master_read_master(master_list, age);
+	master_read = master_read_master(age);
 	if (!master_read) {
 		/*
 		 * Read master map, waiting until it is available, unless
 		 * a signal is received, in which case exit returning an
 		 * error.
 		 */
-		if (!do_master_read_master(master_list, &age, master_wait)) {
+		if (!do_master_read_master(&age, master_wait)) {
+			struct master *master = master_get_master();
+
 			logmsg("%s: warning: could not read at least one "
 				"map source after waiting, continuing ...",
 				 program);
@@ -2734,12 +2735,12 @@ int main(int argc, char *argv[])
 			 * we have anyway.
 			 */
 			master_mutex_lock();
-			master_list->readall = 1;
-			master_mount_mounts(master_list, age);
-			master_list->readall = 0;
+			master->readall = 1;
+			master_mount_mounts(age);
+			master->readall = 0;
 
-			if (list_empty(&master_list->mounts))
-				warn(master_list->logopt, "no mounts in table");
+			if (list_empty(&master->mounts))
+				warn(master_get_logopt(), "no mounts in table");
 			master_mutex_unlock();
 		}
 	}
@@ -2766,7 +2767,7 @@ int main(int argc, char *argv[])
 		signal_handler(NULL);
 	}
 
-	master_kill(master_list);
+	master_kill();
 
 	finish_cmd_pipe_handler();
 

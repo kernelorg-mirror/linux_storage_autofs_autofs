@@ -815,12 +815,11 @@ void master_init_scan(void)
 
 int master_parse_entry(const char *buffer, unsigned int default_timeout, unsigned int logging, time_t age)
 {
-	struct master *master = master_list;
 	struct mapent_cache *nc;
 	struct master_mapent *entry, *new;
 	struct map_source *source;
 	unsigned int logopt = logging;
-	unsigned int m_logopt = master->logopt;
+	unsigned int m_logopt = master_get_logopt();
 	size_t mp_len;
 	int ret;
 
@@ -840,7 +839,7 @@ int master_parse_entry(const char *buffer, unsigned int default_timeout, unsigne
 	while (mp_len && path[--mp_len] == '/')
 		path[mp_len] = 0;
 
-	nc = master->nc;
+	nc = master_get_master()->nc;
 
 	/* Add null map entries to the null map cache */
 	if (type && !strcmp(type, "null")) {
@@ -861,9 +860,9 @@ int master_parse_entry(const char *buffer, unsigned int default_timeout, unsigne
 	}
 
 	new = NULL;
-	entry = master_find_mapent(master, path);
+	entry = master_find_mapent(path);
 	if (!entry) {
-		new = master_new_mapent(master, path, age);
+		new = master_new_mapent(path, age);
 		if (!new) {
 			local_free_vars();
 			return 0;
@@ -981,7 +980,7 @@ int master_parse_entry(const char *buffer, unsigned int default_timeout, unsigne
 	entry->age = age;
 
 	if (new)
-		master_add_mapent(master, entry);
+		master_add_mapent(entry);
 
 	local_free_vars();
 
