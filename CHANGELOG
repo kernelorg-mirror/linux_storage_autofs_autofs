@@ -62,6 +62,7 @@
 - move open close on exec functions to autofs library.
 - fix locking when setting master map reading.
 - eliminate master map parameter where possible.
+- refactor umount_subtree_mounts().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
