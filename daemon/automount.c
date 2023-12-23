@@ -594,6 +594,7 @@ static int umount_subtree_mounts(struct autofs_point *ap, const char *path, unsi
 
 		if (me->len > PATH_MAX) {
 			crit(ap->logopt, "me->key too long for buffer");
+			cache_unlock(mc);
 			return 1;
 		}
 
