@@ -1239,15 +1239,18 @@ static void *do_read_master(void *arg)
 		pthread_exit(NULL);
 	}
 
-	status = pthread_mutex_unlock(&mrc.mutex);
-	if (status)
-		fatal(status);
-
 	if (!defaults_read_config(1)) {
 		error(logopt, "failed to read configuration, exiting");
 		master->reading = 0;
+		status = pthread_mutex_unlock(&mrc.mutex);
+		if (status)
+			fatal(status);
 		pthread_exit(NULL);
 	}
+
+	status = pthread_mutex_unlock(&mrc.mutex);
+	if (status)
+		fatal(status);
 
 	info(logopt, "re-reading master map %s", master->name);
 
@@ -1256,7 +1259,14 @@ static void *do_read_master(void *arg)
 	status = master_read_master(master, age);
 
 	master->readall = 0;
+
+	status = pthread_mutex_lock(&mrc.mutex);
+	if (status)
+		fatal(status);
 	master->reading = 0;
+	status = pthread_mutex_unlock(&mrc.mutex);
+	if (status)
+		fatal(status);
 
 	return NULL;
 }
@@ -1274,17 +1284,14 @@ static int do_hup_signal(struct master *master)
 
 	nfs_mount_uses_string_options = check_nfs_mount_version(&vers, &check);
 
-	master_mutex_lock();
 	/* Already doing a map read or shutdown or no mounts */
 	if (master->reading) {
 		status = pthread_mutex_unlock(&mrc.mutex);
 		if (status)
 			fatal(status);
-		master_mutex_unlock();
 		return 1;
 	}
 	master->reading = 1;
-	master_mutex_unlock();
 
 	status = pthread_create(&thid, &th_attr_detached, do_read_master, NULL);
 	if (status) {

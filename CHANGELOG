@@ -60,6 +60,7 @@
 - dont assume non null tree node in tree_free().
 - add missing cache_unlock() in umount_subtree_mounts().
 - move open close on exec functions to autofs library.
+- fix locking when setting master map reading.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
