@@ -165,11 +165,18 @@ void expire_cleanup(void *arg)
 
 static unsigned int st_ready(struct autofs_point *ap)
 {
+	int status;
+
 	debug(ap->logopt,
 	      "st_ready(): state = %d path %s", ap->state, ap->path);
 
 	ap->shutdown = 0;
 	ap->state = ST_READY;
+
+	signaled = 1;
+	status = pthread_cond_signal(&cond);
+	if (status)
+		fatal(status);
 
 	return 1;
 }
@@ -713,12 +720,6 @@ int __st_add_task(struct autofs_point *ap, enum states state)
 	/* Task termination marker, poke state machine */
 	if (state == ST_READY) {
 		st_ready(ap);
-
-		signaled = 1;
-		status = pthread_cond_signal(&cond);
-		if (status)
-			fatal(status);
-
 		return 1;
 	}
 
