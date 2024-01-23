@@ -1238,6 +1238,8 @@ struct mnt_list *mnts_add_amdmount(struct autofs_point *ap, struct amd_entry *en
 		mnts_hash_mutex_unlock();
 		goto fail;
 	}
+	if (!this->ap)
+		this->ap = ap;
 	this->ext_mp = ext_mp;
 	this->amd_pref = pref;
 	this->amd_type = type;
@@ -1341,6 +1343,8 @@ struct mnt_list *mnts_add_mount(struct autofs_point *ap,
 	mnts_hash_mutex_lock();
 	this = mnts_get_mount(mp);
 	if (this) {
+		if (!this->ap)
+			this->ap = ap;
 		this->flags |= flags;
 		if ((this->flags & MNTS_MOUNTED) && list_empty(&this->mount))
 			list_add(&this->mount, &ap->mounts);

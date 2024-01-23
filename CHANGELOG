@@ -98,6 +98,7 @@
 - make open_mutex usage more consistent at process spawn.
 - remove mount point directory at umount if we created it.
 - remove directory cleanup umount_multi().
+- always set ap for mnt_list entries.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
