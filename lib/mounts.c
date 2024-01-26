@@ -1340,7 +1340,7 @@ unsigned int mnts_has_mounted_mounts(struct autofs_point *ap)
 	unsigned int has_mounted_mounts = 0;
 
 	mnts_hash_mutex_lock();
-	if (list_empty(&ap->mounts))
+	if (list_empty(&ap->mounts) && list_empty(&ap->submounts))
 		goto done;
 	has_mounted_mounts = 1;
 done:
