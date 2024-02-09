@@ -39,6 +39,7 @@
 - fix possible memory leak in mnts_get_expire_list().
 - fix uninitialised list in struct master_mapent.
 - fix tsv memory leak in set_tsd_user_vars().
+- fix dont delay expire.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.

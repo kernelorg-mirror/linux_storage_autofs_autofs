@@ -1243,9 +1243,9 @@ int master_notify_submount(struct autofs_point *ap, const char *path, enum state
 		st_wait_task(found, state, 0);
 
 		/*
-		 * If our submount gets to state ST_SHUTDOWN_PENDING or
-		 * ST_SHUTDOWN_FORCE we need to wait until it goes away
-		 * or changes to state ST_SHUTDOWN or ST_READY.
+		 * If our submount gets to state ST_SHUTDOWN, ST_SHUTDOWN_PENDING or
+		 * ST_SHUTDOWN_FORCE we need to wait until it goes away or changes
+		 * to ST_READY.
 		 */
 		while ((sbmnt = mnts_find_submount(path))) {
 			struct timespec t = { 0, 300000000 };
@@ -1253,7 +1253,8 @@ int master_notify_submount(struct autofs_point *ap, const char *path, enum state
 
 			st_mutex_lock();
 			if (!sbmnt->ap ||
-			   (sbmnt->ap->state != ST_SHUTDOWN_PENDING &&
+			   (sbmnt->ap->state != ST_SHUTDOWN &&
+			    sbmnt->ap->state != ST_SHUTDOWN_PENDING &&
 			    sbmnt->ap->state != ST_SHUTDOWN_FORCE)) {
 				ret = 0;
 				st_mutex_unlock();
