@@ -1740,6 +1740,10 @@ static int tree_mapent_delete_offset_tree(struct tree_node *root)
 			MAPENT_SET_ROOT(me, root);
 			warn(logopt, "failed to delete offset %s", key);
 		}
+		/* Make sure we cleanup non-strict fails that didn't
+		 * actually have a mount.
+		 */
+		mnts_remove_mount(key, MNTS_MOUNTED);
 		free(key);
 	} else {
 		MAPENT_SET_ROOT(me, NULL);
