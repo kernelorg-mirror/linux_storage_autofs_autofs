@@ -518,9 +518,9 @@ void *expire_proc_indirect(void *arg)
 	pthread_cleanup_push(mnts_cleanup, &mnts);
 	/* Are there any real mounts left */
 	list_for_each_entry(mnt, &mnts, expire) {
-		if (!(mnt->flags & MNTS_AUTOFS))
+		if (!(mnt->flags & (MNTS_AUTOFS|MNTS_OFFSET))) {
 			count++;
-		else {
+		} else {
 			if (mnt->flags & MNTS_INDIRECT)
 				submnts++;
 			else
