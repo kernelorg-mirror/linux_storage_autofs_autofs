@@ -107,7 +107,7 @@ int mount_mount(struct autofs_point *ap, const char *root, const char *name, int
 		char *nfsp;
 		int o_len = strlen(options) + 1;
 
-		nfsp = nfsoptions = alloca(o_len + 1);
+		nfsp = nfsoptions = malloc(o_len + 1);
 		if (!nfsoptions)
 			return 1;
 
@@ -225,6 +225,8 @@ int mount_mount(struct autofs_point *ap, const char *root, const char *name, int
 
 	if (!parse_location(ap->logopt, &hosts, what, flags)) {
 		info(ap->logopt, MODPREFIX "no hosts available");
+		if (nfsoptions)
+			free(nfsoptions);
 		return 1;
 	}
 	/*
@@ -274,6 +276,8 @@ int mount_mount(struct autofs_point *ap, const char *root, const char *name, int
 dont_probe:
 	if (!hosts) {
 		info(ap->logopt, MODPREFIX "no hosts available");
+		if (nfsoptions)
+			free(nfsoptions);
 		return 1;
 	}
 
@@ -284,6 +288,8 @@ dont_probe:
 		char *estr = strerror_r(errno, buf, MAX_ERR_BUF);
 		error(ap->logopt,
 		      MODPREFIX "mkdir_path %s failed: %s", fullpath, estr);
+		if (nfsoptions)
+			free(nfsoptions);
 		free_host_list(&hosts);
 		return 1;
 	}
@@ -313,6 +319,8 @@ dont_probe:
 
 			/* Success - we're done */
 			if (!err) {
+				if (nfsoptions)
+					free(nfsoptions);
 				free_host_list(&hosts);
 				return 0;
 			}
@@ -407,6 +415,8 @@ dont_probe:
 			         MODPREFIX "mounted %s type %s on %s",
 				 loc, fstype, fullpath);
 			free(loc);
+			if (nfsoptions)
+				free(nfsoptions);
 			free_host_list(&hosts);
 			return 0;
 		}
@@ -416,6 +426,8 @@ next:
 	}
 
 forced_fail:
+	if (nfsoptions)
+		free(nfsoptions);
 	free_host_list(&hosts);
 
 	/* If we get here we've failed to complete the mount */
