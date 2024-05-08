@@ -59,268 +59,55 @@ int mount_reinit(void **context)
 	return 0;
 }
 
-int mount_mount(struct autofs_point *ap, const char *root, const char *name, int name_len,
-		const char *what, const char *fstype, const char *options,
-		void *context)
-{
+struct try_hosts_params {
+	struct host *hosts;
 	char fullpath[PATH_MAX];
-	char buf[MAX_ERR_BUF];
-	struct host *this, *hosts = NULL;
-	unsigned int mount_default_proto, vers;
-	char *nfsoptions = NULL;
-	unsigned int flags = ap->flags &
-			(MOUNT_FLAG_RANDOM_SELECT | MOUNT_FLAG_USE_WEIGHT_ONLY);
-	int symlink = (*name != '/' && (ap->flags & MOUNT_FLAG_SYMLINK));
-	int nobind = ap->flags & MOUNT_FLAG_NOBIND;
-	int len, status, err, existed = 1;
-	int port = -1;
-	int ro = 0;            /* Set if mount bind should be read-only */
-	int rdma = 0;
-	void (*mountlog)(unsigned int, const char*, ...) = &log_debug;
+	const char *root;
+	const char *name;
+	int name_len;
+	const char *fstype;
+	char *nfsoptions;
+	unsigned int vers;
+	int port;
+	int symlink;
+	int nobind;
+	int rdma;
+	int ro;
+};
 
-	if (ap->flags & MOUNT_FLAG_REMOUNT)
-		return 0;
+int try_hosts(struct autofs_point *ap, struct try_hosts_params *params)
+{
+	void (*mountlog)(unsigned int, const char*, ...) = &log_debug;
+	struct host *this;
+	char buf[MAX_ERR_BUF];
+	int err;
 
 	if (defaults_get_mount_verbose())
 		mountlog = &log_info;
 
-	mountlog(ap->logopt,
-		 MODPREFIX "root=%s name=%s what=%s, fstype=%s, options=%s",
-		 root, name, what, fstype, options);
-
-	mount_default_proto = defaults_get_mount_nfs_default_proto();
-	vers = NFS_VERS_DEFAULT | NFS_PROTO_DEFAULT;
-	if (strcmp(fstype, "nfs4") == 0)
-		vers = NFS4_VERS_DEFAULT | TCP_SUPPORTED | NFS4_ONLY_REQUESTED;
-	else if (mount_default_proto == 4)
-		vers = vers | NFS4_VERS_DEFAULT;
-
-	/* Extract "nosymlink" pseudo-option which stops local filesystems
-	 * from being symlinked.
-	 *
-	 * "nosymlink" is not used anymore. It is left for compatibility
-	 * only (so we don't choke on it).
-	 */
-	if (options) {
-		const char *comma;
-		char *nfsp;
-		int o_len = strlen(options) + 1;
-
-		nfsp = nfsoptions = malloc(o_len + 1);
-		if (!nfsoptions)
-			return 1;
-
-		memset(nfsoptions, '\0', o_len + 1);
-
-		for (comma = options; *comma != '\0';) {
-			const char *cp;
-			const char *end;
-
-			while (*comma == ',')
-				comma++;
-
-			/* Skip leading white space */
-			while (*comma == ' ' || *comma == '\t')
-				comma++;
-
-			cp = comma;
-			while (*comma != '\0' && *comma != ',')
-				comma++;
-
-			/* Skip trailing white space */
-			end = comma - 1;
-			while (*comma == ' ' || *comma == '\t')
-				end--;
-
-			o_len = end - cp + 1;
-
-			if (_strncmp("proto=rdma", cp, o_len) == 0 ||
-				   _strncmp("rdma", cp, o_len) == 0)
-				rdma = 1;
-
-			if (_strncmp("nosymlink", cp, o_len) == 0) {
-				warn(ap->logopt, MODPREFIX
-				     "the \"nosymlink\" option is depricated "
-				     "and will soon be removed, "
-				     "use the \"nobind\" option instead");
-				nobind = 1;
-			} else if (_strncmp("symlink", cp, o_len) == 0) {
-				if (*name != '/')
-					symlink = 1;
-			} else if (_strncmp("nobind", cp, o_len) == 0) {
-				nobind = 1;
-			} else if (_strncmp("no-use-weight-only", cp, o_len) == 0) {
-				flags &= ~MOUNT_FLAG_USE_WEIGHT_ONLY;
-			} else if (_strncmp("use-weight-only", cp, o_len) == 0) {
-				flags |= MOUNT_FLAG_USE_WEIGHT_ONLY;
-			} else {
-				/* Is any version of NFSv4 in the options */
-				if (_strncmp("vers=4", cp, 6) == 0 ||
-				    _strncmp("nfsvers=4", cp, 9) == 0) {
-					vers &= ~(NFS_VERS_MASK);
-					vers |= NFS4_VERS_MASK | TCP_SUPPORTED | NFS4_ONLY_REQUESTED;
-				} else if (_strncmp("vers=3", cp, o_len) == 0 ||
-					 _strncmp("nfsvers=3", cp, o_len) == 0) {
-					vers &= ~(NFS4_VERS_MASK | NFS_VERS_MASK | NFS4_ONLY_REQUESTED);
-					vers |= NFS3_REQUESTED;
-				} else if (_strncmp("vers=2", cp, o_len) == 0 ||
-					 _strncmp("nfsvers=2", cp, o_len) == 0) {
-					vers &= ~(NFS4_VERS_MASK | NFS_VERS_MASK | NFS4_ONLY_REQUESTED);
-					vers |= NFS2_REQUESTED;
-				} else if (strstr(cp, "port=") == cp &&
-					 o_len - 5 < 25) {
-					char optport[25];
-
-					strncpy(optport, cp + 5, o_len - 5);
-					optport[o_len - 5] = '\0';
-					port = atoi(optport);
-					if (port < 0)
-						port = 0;
-				} else if (_strncmp("proto=udp", cp, o_len) == 0 ||
-					   _strncmp("udp", cp, o_len) == 0) {
-					vers &= ~TCP_REQUESTED;
-					vers |= UDP_REQUESTED;
-				} else if (_strncmp("proto=udp6", cp, o_len) == 0 ||
-					   _strncmp("udp6", cp, o_len) == 0) {
-					vers &= ~(TCP_REQUESTED|TCP6_REQUESTED);
-					vers |= (UDP_REQUESTED|UDP6_REQUESTED);
-				} else if (_strncmp("proto=tcp", cp, o_len) == 0 ||
-					   _strncmp("tcp", cp, o_len) == 0) {
-					vers &= ~UDP_REQUESTED;
-					vers |= TCP_REQUESTED;
-				} else if (_strncmp("proto=tcp6", cp, o_len) == 0 ||
-					   _strncmp("tcp6", cp, o_len) == 0) {
-					vers &= ~(UDP_REQUESTED|UDP6_REQUESTED);
-					vers |= TCP_REQUESTED|TCP6_REQUESTED;
-				}
-				/* Check for options that also make sense
-				   with bind mounts */
-				else if (_strncmp("ro", cp, o_len) == 0)
-					ro = 1;
-				else if (_strncmp("rw", cp, o_len) == 0)
-					ro = 0;
-				/* and jump over trailing white space */
-				memcpy(nfsp, cp, comma - cp + 1);
-				nfsp += comma - cp + 1;
-			}
-		}
-
-		/* In case both tcp and udp options were given */
-		if ((vers & NFS_PROTO_MASK) == 0)
-			vers |= NFS_PROTO_MASK;
-
-		mountlog(ap->logopt, MODPREFIX
-			 "nfs options=\"%s\", nobind=%d, ro=%d", nfsoptions, nobind, ro);
-	}
-
-	/* Construct mount point directory */
-	len = mount_fullpath(fullpath, PATH_MAX, root, 0, name);
-	if (!len) {
-		error(ap->logopt,
-		      MODPREFIX "mount point path too long");
-		return 1;
-	}
-
-	if (!parse_location(ap->logopt, &hosts, what, flags)) {
-		info(ap->logopt, MODPREFIX "no hosts available");
-		if (nfsoptions)
-			free(nfsoptions);
-		return 1;
-	}
-	/*
-	 * We can't probe protocol rdma so leave it to mount.nfs(8)
-	 * and and suffer the delay if a server isn't available.
-	 */
-	if (rdma)
-		goto dont_probe;
-
-	/*
-	 * If this is a singleton mount, and NFSv4 only hasn't been asked
-	 * for, and the default NFS protocol is set to v4 in the autofs
-	 * configuration only probe NFSv4 and let mount.nfs(8) do fallback
-	 * to NFSv3 (if it can). If the NFSv4 probe fails then probe as
-	 * normal.
-	 *
-	 * Note: some NFS servers consider it a protocol violation to use
-	 * NFSv4 over UDP so if it has been requested in the mount options
-	 * we can't use this at all.
-	 */
-	if ((hosts && !hosts->next) &&
-	    mount_default_proto == 4 &&
-	    (vers & NFS_VERS_MASK) != 0 &&
-	    (vers & NFS4_VERS_MASK) != 0 &&
-	    !(vers & (UDP_REQUESTED|UDP6_REQUESTED))) {
-		unsigned int v4_probe_ok = 0;
-		struct host *tmp = new_host(hosts->name, 0,
-					    hosts->addr, hosts->addr_len,
-					    hosts->proximity,
-					    hosts->weight, hosts->options);
-		if (tmp) {
-			tmp->rr = hosts->rr;
-			prune_host_list(ap->logopt, &tmp,
-					NFS4_VERS_MASK|TCP_SUPPORTED, port);
-			/* If probe succeeds just try the mount with host in hosts */
-			if (tmp) {
-				v4_probe_ok = 1;
-				free_host_list(&tmp);
-			}
-		}
-		if (!v4_probe_ok)
-			prune_host_list(ap->logopt, &hosts, vers, port);
-	} else {
-		prune_host_list(ap->logopt, &hosts, vers, port);
-	}
-
-dont_probe:
-	if (!hosts) {
-		info(ap->logopt, MODPREFIX "no hosts available");
-		if (nfsoptions)
-			free(nfsoptions);
-		return 1;
-	}
-
-	debug(ap->logopt, MODPREFIX "calling mkdir_path %s", fullpath);
-
-	status = mkdir_path(fullpath, mp_mode);
-	if (status && errno != EEXIST) {
-		char *estr = strerror_r(errno, buf, MAX_ERR_BUF);
-		error(ap->logopt,
-		      MODPREFIX "mkdir_path %s failed: %s", fullpath, estr);
-		if (nfsoptions)
-			free(nfsoptions);
-		free_host_list(&hosts);
-		return 1;
-	}
-
-	if (!status)
-		existed = 0;
-
-	this = hosts;
+	this = params->hosts;
 	while (this) {
 		char *loc;
 
 		/* Port option specified, don't try to bind */
-		if (!nobind && this->proximity == PROXIMITY_LOCAL) {
+		if (!params->nobind && this->proximity == PROXIMITY_LOCAL) {
 			/* Local host -- do a "bind" */
 			const char *bind_options;
 
 			debug(ap->logopt,
 			      MODPREFIX "%s is local, attempt bind mount",
-			      name);
+			      params->name);
 
-			bind_options = symlink ? "symlink" : ro ? "ro" : "";
+			bind_options = params->symlink ? "symlink" : params->ro ? "ro" : "";
 
-			err = mount_bind->mount_mount(ap, root, name, name_len,
+			err = mount_bind->mount_mount(ap, params->root,
+					       params->name, params->name_len,
 					       this->path, "bind", bind_options,
 					       mount_bind->context);
 
 			/* Success - we're done */
-			if (!err) {
-				if (nfsoptions)
-					free(nfsoptions);
-				free_host_list(&hosts);
+			if (!err)
 				return 0;
-			}
 
 			/* Failed to update mtab, don't try any more */
 			if (err == MNT_FORCE_FAIL)
@@ -384,37 +171,35 @@ dont_probe:
 			 * nfs-server is local. Therefore, don't probe
 			 * when we're using RDMA.
 			 */
-			if(!rdma)
-				ret = rpc_ping(host, port, vers, 2, 0, RPC_CLOSE_DEFAULT);
+			if(!params->rdma)
+				ret = rpc_ping(host, params->port,
+					       params->vers, 2, 0, RPC_CLOSE_DEFAULT);
 			if (ret <= 0)
 				goto next;
 		}
 
-		if (nfsoptions && *nfsoptions) {
+		if (params->nfsoptions && *params->nfsoptions) {
 			mountlog(ap->logopt,
 				 MODPREFIX "calling mount -t %s " SLOPPY
-				 "-o %s %s %s", fstype, nfsoptions, loc,
-				 fullpath);
+				 "-o %s %s %s", params->fstype, params->nfsoptions, loc,
+				 params->fullpath);
 
 			err = spawn_mount(ap->logopt,
-					  "-t", fstype, SLOPPYOPT "-o",
-					  nfsoptions, loc, fullpath, NULL);
+					  "-t", params->fstype, SLOPPYOPT "-o",
+					  params->nfsoptions, loc, params->fullpath, NULL);
 		} else {
 			mountlog(ap->logopt,
 				 MODPREFIX "calling mount -t %s %s %s",
-				 fstype, loc, fullpath);
-			err = spawn_mount(ap->logopt,
-					  "-t", fstype, loc, fullpath, NULL);
+				 params->fstype, loc, params->fullpath);
+			err = spawn_mount(ap->logopt, "-t",
+				          params->fstype, loc, params->fullpath, NULL);
 		}
 
 		if (!err) {
 			mountlog(ap->logopt,
 			         MODPREFIX "mounted %s type %s on %s",
-				 loc, fstype, fullpath);
+				 loc, params->fstype, params->fullpath);
 			free(loc);
-			if (nfsoptions)
-				free(nfsoptions);
-			free_host_list(&hosts);
 			return 0;
 		}
 next:
@@ -422,20 +207,276 @@ next:
 		this = this->next;
 	}
 
+	return 1;
+
 forced_fail:
-	if (nfsoptions)
-		free(nfsoptions);
-	free_host_list(&hosts);
+	return MNT_FORCE_FAIL;
+}
+
+int mount_mount(struct autofs_point *ap, const char *root, const char *name, int name_len,
+		const char *what, const char *fstype, const char *options,
+		void *context)
+{
+	struct try_hosts_params params;
+	char buf[MAX_ERR_BUF];
+	unsigned int mount_default_proto;
+	unsigned int flags = ap->flags &
+			(MOUNT_FLAG_RANDOM_SELECT | MOUNT_FLAG_USE_WEIGHT_ONLY);
+	int len, status, err, existed = 1;
+	void (*mountlog)(unsigned int, const char*, ...) = &log_debug;
+
+	if (ap->flags & MOUNT_FLAG_REMOUNT)
+		return 0;
+
+	memset(&params, 0, sizeof(struct try_hosts_params));
+
+	params.root = root;
+	params.name = name;
+	params.name_len = name_len;
+	params.fstype = fstype;
+
+	params.symlink = (*name != '/' && (ap->flags & MOUNT_FLAG_SYMLINK));
+	params.nobind = ap->flags & MOUNT_FLAG_NOBIND;
+	params.port = -1;
+
+	if (defaults_get_mount_verbose())
+		mountlog = &log_info;
+
+	mountlog(ap->logopt,
+		 MODPREFIX "root=%s name=%s what=%s, fstype=%s, options=%s",
+		 root, name, what, fstype, options);
+
+	mount_default_proto = defaults_get_mount_nfs_default_proto();
+	params.vers = NFS_VERS_DEFAULT | NFS_PROTO_DEFAULT;
+	if (strcmp(fstype, "nfs4") == 0)
+		params.vers = NFS4_VERS_DEFAULT | TCP_SUPPORTED | NFS4_ONLY_REQUESTED;
+	else if (mount_default_proto == 4)
+		params.vers = params.vers | NFS4_VERS_DEFAULT;
+
+	/* Extract "nosymlink" pseudo-option which stops local filesystems
+	 * from being symlinked.
+	 *
+	 * "nosymlink" is not used anymore. It is left for compatibility
+	 * only (so we don't choke on it).
+	 */
+	if (options) {
+		const char *comma;
+		char *nfsp;
+		int o_len = strlen(options) + 1;
+
+		nfsp = params.nfsoptions = malloc(o_len + 1);
+		if (!params.nfsoptions)
+			return 1;
+
+		memset(params.nfsoptions, '\0', o_len + 1);
+
+		for (comma = options; *comma != '\0';) {
+			const char *cp;
+			const char *end;
+
+			while (*comma == ',')
+				comma++;
+
+			/* Skip leading white space */
+			while (*comma == ' ' || *comma == '\t')
+				comma++;
+
+			cp = comma;
+			while (*comma != '\0' && *comma != ',')
+				comma++;
+
+			/* Skip trailing white space */
+			end = comma - 1;
+			while (*comma == ' ' || *comma == '\t')
+				end--;
+
+			o_len = end - cp + 1;
+
+			if (_strncmp("proto=rdma", cp, o_len) == 0 ||
+				   _strncmp("rdma", cp, o_len) == 0)
+				params.rdma = 1;
+
+			if (_strncmp("nosymlink", cp, o_len) == 0) {
+				warn(ap->logopt, MODPREFIX
+				     "the \"nosymlink\" option is depricated "
+				     "and will soon be removed, "
+				     "use the \"nobind\" option instead");
+				params.nobind = 1;
+			} else if (_strncmp("symlink", cp, o_len) == 0) {
+				if (*name != '/')
+					params.symlink = 1;
+			} else if (_strncmp("nobind", cp, o_len) == 0) {
+				params.nobind = 1;
+			} else if (_strncmp("no-use-weight-only", cp, o_len) == 0) {
+				flags &= ~MOUNT_FLAG_USE_WEIGHT_ONLY;
+			} else if (_strncmp("use-weight-only", cp, o_len) == 0) {
+				flags |= MOUNT_FLAG_USE_WEIGHT_ONLY;
+			} else {
+				/* Is any version of NFSv4 in the options */
+				if (_strncmp("vers=4", cp, 6) == 0 ||
+				    _strncmp("nfsvers=4", cp, 9) == 0) {
+					params.vers &= ~(NFS_VERS_MASK);
+					params.vers |= NFS4_VERS_MASK | TCP_SUPPORTED | NFS4_ONLY_REQUESTED;
+				} else if (_strncmp("vers=3", cp, o_len) == 0 ||
+					 _strncmp("nfsvers=3", cp, o_len) == 0) {
+					params.vers &= ~(NFS4_VERS_MASK | NFS_VERS_MASK | NFS4_ONLY_REQUESTED);
+					params.vers |= NFS3_REQUESTED;
+				} else if (_strncmp("vers=2", cp, o_len) == 0 ||
+					 _strncmp("nfsvers=2", cp, o_len) == 0) {
+					params.vers &= ~(NFS4_VERS_MASK | NFS_VERS_MASK | NFS4_ONLY_REQUESTED);
+					params.vers |= NFS2_REQUESTED;
+				} else if (strstr(cp, "port=") == cp &&
+					 o_len - 5 < 25) {
+					char optport[25];
+
+					strncpy(optport, cp + 5, o_len - 5);
+					optport[o_len - 5] = '\0';
+					params.port = atoi(optport);
+					if (params.port < 0)
+						warn(ap->logopt, MODPREFIX "port is negative");
+				} else if (_strncmp("proto=udp", cp, o_len) == 0 ||
+					   _strncmp("udp", cp, o_len) == 0) {
+					params.vers &= ~TCP_REQUESTED;
+					params.vers |= UDP_REQUESTED;
+				} else if (_strncmp("proto=udp6", cp, o_len) == 0 ||
+					   _strncmp("udp6", cp, o_len) == 0) {
+					params.vers &= ~(TCP_REQUESTED|TCP6_REQUESTED);
+					params.vers |= (UDP_REQUESTED|UDP6_REQUESTED);
+				} else if (_strncmp("proto=tcp", cp, o_len) == 0 ||
+					   _strncmp("tcp", cp, o_len) == 0) {
+					params.vers &= ~UDP_REQUESTED;
+					params.vers |= TCP_REQUESTED;
+				} else if (_strncmp("proto=tcp6", cp, o_len) == 0 ||
+					   _strncmp("tcp6", cp, o_len) == 0) {
+					params.vers &= ~(UDP_REQUESTED|UDP6_REQUESTED);
+					params.vers |= TCP_REQUESTED|TCP6_REQUESTED;
+				}
+				/* Check for options that also make sense
+				   with bind mounts */
+				else if (_strncmp("ro", cp, o_len) == 0)
+					params.ro = 1;
+				else if (_strncmp("rw", cp, o_len) == 0)
+					params.ro = 0;
+				/* and jump over trailing white space */
+				memcpy(nfsp, cp, comma - cp + 1);
+				nfsp += comma - cp + 1;
+			}
+		}
+
+		/* In case both tcp and udp options were given */
+		if ((params.vers & NFS_PROTO_MASK) == 0)
+			params.vers |= NFS_PROTO_MASK;
+
+		mountlog(ap->logopt, MODPREFIX
+			 "nfs options=\"%s\", nobind=%d, ro=%d",
+			 params.nfsoptions, params.nobind, params.ro);
+	}
+
+	/* Construct mount point directory */
+	len = mount_fullpath(params.fullpath, PATH_MAX, root, 0, name);
+	if (!len) {
+		error(ap->logopt,
+		      MODPREFIX "mount point path too long");
+		if (params.nfsoptions)
+			free(params.nfsoptions);
+		return 1;
+	}
+
+	if (!parse_location(ap->logopt, &params.hosts, what, flags)) {
+		info(ap->logopt, MODPREFIX "no hosts available");
+		if (params.nfsoptions)
+			free(params.nfsoptions);
+		return 1;
+	}
+	/*
+	 * We can't probe protocol rdma so leave it to mount.nfs(8)
+	 * and and suffer the delay if a server isn't available.
+	 */
+	if (params.rdma)
+		goto dont_probe;
+
+	/*
+	 * If this is a singleton mount, and NFSv4 only hasn't been asked
+	 * for, and the default NFS protocol is set to v4 in the autofs
+	 * configuration only probe NFSv4 and let mount.nfs(8) do fallback
+	 * to NFSv3 (if it can). If the NFSv4 probe fails then probe as
+	 * normal.
+	 *
+	 * Note: some NFS servers consider it a protocol violation to use
+	 * NFSv4 over UDP so if it has been requested in the mount options
+	 * we can't use this at all.
+	 */
+	if ((params.hosts && !params.hosts->next) &&
+	    mount_default_proto == 4 &&
+	    (params.vers & NFS_VERS_MASK) != 0 &&
+	    (params.vers & NFS4_VERS_MASK) != 0 &&
+	    !(params.vers & (UDP_REQUESTED|UDP6_REQUESTED))) {
+		unsigned int v4_probe_ok = 0;
+		struct host *tmp = new_host(params.hosts->name, 0,
+					    params.hosts->addr, params.hosts->addr_len,
+					    params.hosts->proximity,
+					    params.hosts->weight, params.hosts->options);
+		if (tmp) {
+			tmp->rr = params.hosts->rr;
+			prune_host_list(ap->logopt, &tmp,
+					NFS4_VERS_MASK|TCP_SUPPORTED, params.port);
+			/* If probe succeeds just try the mount with host in hosts */
+			if (tmp) {
+				v4_probe_ok = 1;
+				free_host_list(&tmp);
+			}
+		}
+		if (!v4_probe_ok)
+			prune_host_list(ap->logopt, &params.hosts, params.vers, params.port);
+	} else {
+		prune_host_list(ap->logopt, &params.hosts, params.vers, params.port);
+	}
+
+dont_probe:
+	if (!params.hosts) {
+		info(ap->logopt, MODPREFIX "no hosts available");
+		if (params.nfsoptions)
+			free(params.nfsoptions);
+		return 1;
+	}
+
+	debug(ap->logopt, MODPREFIX "calling mkdir_path %s", params.fullpath);
+
+	status = mkdir_path(params.fullpath, mp_mode);
+	if (status && errno != EEXIST) {
+		char *estr = strerror_r(errno, buf, MAX_ERR_BUF);
+		error(ap->logopt,
+		      MODPREFIX "mkdir_path %s failed: %s", params.fullpath, estr);
+		if (params.nfsoptions)
+			free(params.nfsoptions);
+		free_host_list(&params.hosts);
+		return 1;
+	}
+
+	if (!status)
+		existed = 0;
+
+	err = try_hosts(ap, &params);
+	if(!err) {
+		if (params.nfsoptions)
+			free(params.nfsoptions);
+		free_host_list(&params.hosts);
+		return 0;
+	}
 
 	/* If we get here we've failed to complete the mount */
 
-	info(ap->logopt, MODPREFIX "nfs: mount failure %s on %s", what, fullpath);
+	if (params.nfsoptions)
+		free(params.nfsoptions);
+	free_host_list(&params.hosts);
+
+	info(ap->logopt, MODPREFIX "nfs: mount failure %s on %s", what, params.fullpath);
 
 	if (ap->type != LKP_INDIRECT)
 		return 1;
 
 	if ((!(ap->flags & MOUNT_FLAG_GHOST) && name_len) || !existed)
-		rmdir_path(ap, fullpath, ap->dev);
+		rmdir_path(ap, params.fullpath, ap->dev);
 
 	return 1;
 }
