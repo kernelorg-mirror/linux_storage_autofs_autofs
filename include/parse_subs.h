@@ -18,13 +18,6 @@
 #ifndef PARSE_SUBS_H
 #define PARSE_SUBS_H
 
-#define PROXIMITY_ERROR		0x0000
-#define PROXIMITY_LOCAL         0x0001
-#define PROXIMITY_SUBNET        0x0002
-#define PROXIMITY_NET           0x0004
-#define PROXIMITY_OTHER         0x0008
-#define PROXIMITY_UNSUPPORTED   0x0010
-
 #define SEL_ARCH		0x00000001
 #define SEL_KARCH		0x00000002
 #define SEL_OS			0x00000004

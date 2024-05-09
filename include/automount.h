@@ -33,6 +33,7 @@
 #include "log.h"
 #include "mounts.h"
 #include "rpc_subs.h"
+#include "replicated.h"
 #include "parse_subs.h"
 #include "dev-ioctl-lib.h"
 #include "parse_amd.h"
