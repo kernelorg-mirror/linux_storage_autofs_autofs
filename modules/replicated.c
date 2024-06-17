@@ -130,11 +130,6 @@ static int add_host(struct host **list, struct host *host)
 {
 	struct host *this, *last;
 
-	if (!*list) {
-		*list = host;
-		return 1;
-	}
-
 	this = *list;
 	last = this;
 	while (this) {
@@ -961,9 +956,13 @@ static int add_new_host(struct host **list,
 	if (!new)
 		return 0;
 
-	if (!add_host(list, new)) {
-		free_host(new);
-		return 0;
+	if (!*list)
+		*list = new;
+	else {
+		if (!add_host(list, new)) {
+			free_host(new);
+			return 0;
+		}
 	}
 	new->rr = rr;
 
@@ -1104,7 +1103,10 @@ static int add_local_path(struct host **hosts, const char *path)
 	new->addr = NULL;
 	new->weight = new->cost = 0;
 
-	add_host(hosts, new);
+	if (!*hosts)
+		*hosts = new;
+	else
+		add_host(hosts, new);
 
 	return 1;
 }

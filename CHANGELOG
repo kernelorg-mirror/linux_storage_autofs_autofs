@@ -42,6 +42,7 @@
 - fix dont delay expire.
 - make mnts_has_mounted_mounts() check submounts.
 - fix string length check in merge_options()
+- dont initialize hosts list in add_host().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
