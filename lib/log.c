@@ -350,8 +350,8 @@ pid_t log_pidinfo(struct autofs_point *ap, pid_t pid, char *label) {
 	char buf[PATH_MAX + 1] = "";
 	FILE *statfile;
 
-	pid_t tgid, ppid;
-	int uid, euid, gid, egid;
+	pid_t tgid = 0, ppid = 0;
+	int uid = 0, euid = 0, gid = 0, egid = 0;
 	char comm[64] = "";
 
 	sprintf(buf, "/proc/%d/status", pid);
