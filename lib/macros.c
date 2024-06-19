@@ -25,7 +25,7 @@
 static struct utsname un;
 static char processor[65];		/* Not defined on Linux, so we make our own */
 static char hostname[HOST_NAME_MAX + 1];
-static char host[HOST_NAME_MAX];
+static char host[HOST_NAME_MAX + 1];
 static char domain[HOST_NAME_MAX];
 static char hostd[HOST_NAME_MAX + 1];
 static char endian[] = "unknown";
@@ -80,7 +80,7 @@ void macro_init(void)
 	char *local_domain;
 
 	memset(hostname, 0, HOST_NAME_MAX + 1);
-	memset(host, 0, HOST_NAME_MAX);
+	memset(host, 0, HOST_NAME_MAX + 1);
 	memset(domain, 0, HOST_NAME_MAX);
 	memset(hostd, 0, HOST_NAME_MAX + 1);
 
