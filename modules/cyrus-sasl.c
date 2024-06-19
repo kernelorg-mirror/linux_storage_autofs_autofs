@@ -811,7 +811,7 @@ sasl_do_kinit_ext_cc(unsigned logopt, struct lookup_context *ctxt)
 	if (ret) {
 		error(logopt, "krb5_cc_resolve failed with error %d",
 		      ret);
-		goto out_cleanup_cc;
+		goto out_cleanup_context;
 	}
 
 	ret = krb5_cc_get_principal(ctxt->krb5ctxt, ctxt->krb5_ccache, &def_princ);
@@ -913,6 +913,7 @@ out_cleanup_def_princ:
 	krb5_free_principal(ctxt->krb5ctxt, def_princ);
 out_cleanup_cc:
 	krb5_cc_close(ctxt->krb5ctxt, ctxt->krb5_ccache);
+out_cleanup_context:
 	krb5_free_context(ctxt->krb5ctxt);
 out_unlock:
 	status = pthread_mutex_unlock(&krb5cc_mutex);

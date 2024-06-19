@@ -44,6 +44,7 @@
 - fix string length check in merge_options()
 - dont initialize hosts list in add_host().
 - initialise process variables in log_pidinfo().
+- fix incorrect error handling in sasl_do_kinit_ext_cc().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
