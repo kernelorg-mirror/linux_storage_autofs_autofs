@@ -3721,7 +3721,7 @@ static int match_key(struct autofs_point *ap,
 		char *match;
 		size_t len;
 		*prefix = '\0';
-		len = strlen(lkp_key + 3);
+		len = strlen(lkp_key) + 3;
 		match = malloc(len);
 		if (!match) {
 			char *estr = strerror_r(errno, buf, MAX_ERR_BUF);

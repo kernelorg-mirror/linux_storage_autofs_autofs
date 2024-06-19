@@ -46,6 +46,7 @@
 - initialise process variables in log_pidinfo().
 - fix incorrect error handling in sasl_do_kinit_ext_cc().
 - fix off by one error in macro_init().
+- fix incorrect allocation in match_key().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
