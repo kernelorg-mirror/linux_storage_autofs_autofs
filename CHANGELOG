@@ -50,6 +50,7 @@
 - dont use alloca for nfsoptions.
 - fix type mismatch in mount_autofs_direct().
 - fix multiply defined proximity.
+- fix incorrect call in dev_ioctl_requester().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.

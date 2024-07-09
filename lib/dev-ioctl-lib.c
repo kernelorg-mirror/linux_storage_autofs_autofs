@@ -640,7 +640,7 @@ static int dev_ioctl_requester(unsigned int logopt,
 	err = ioctl(ctl.devfd, AUTOFS_DEV_IOCTL_REQUESTER, param);
 	if (err == -1) {
 		int save_errno = errno;
-		free_dev_ioctl_open(param);
+		free_dev_ioctl_path(param);
 		errno = save_errno;
 		return -1;
 	}
