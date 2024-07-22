@@ -48,6 +48,7 @@
 - fix off by one error in macro_init().
 - fix incorrect allocation in match_key().
 - dont use alloca for nfsoptions.
+- fix type mismatch in mount_autofs_direct().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.

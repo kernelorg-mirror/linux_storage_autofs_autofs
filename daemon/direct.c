@@ -486,7 +486,7 @@ int mount_autofs_direct(struct autofs_point *ap)
 			cache_writelock(nc);
 			ne = cache_lookup_distinct(nc, me->key);
 			if (ne) {
-				unsigned int ne_age = ne->age;
+				time_t ne_age = ne->age;
 
 				cache_unlock(nc);
 				if (map->master_line < ne_age) {
