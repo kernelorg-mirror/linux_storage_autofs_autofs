@@ -273,6 +273,7 @@ int rmdir_path(struct autofs_point *ap, const char *path, dev_t dev)
 	do {
 		*cp = '\0';
 
+		errno = 0;
 		/*
 		 *  Before removing anything, perform some sanity checks to
 		 *  ensure that we are looking at files in the automount
@@ -280,7 +281,11 @@ int rmdir_path(struct autofs_point *ap, const char *path, dev_t dev)
 		 */
 		memset(&st, 0, sizeof(st));
 		if (lstat(buf, &st) != 0) {
-			crit(ap->logopt, "lstat of %s failed", buf);
+			if (errno == ENOENT) {
+				info(ap->logopt, "ENOENT return from lstat of %s", buf);
+				goto next;
+			}
+			crit(ap->logopt, "lstat of %s failed (errno %d)", buf, errno);
 			return -1;
 		}
 
@@ -288,8 +293,13 @@ int rmdir_path(struct autofs_point *ap, const char *path, dev_t dev)
 		if (st.st_dev != dev)
 			return 0;
 
+		memset(&fs, 0, sizeof(fs));
 		if (statfs(buf, &fs) != 0) {
-			error(ap->logopt, "could not stat fs of %s", buf);
+			if (errno == ENOENT) {
+				info(ap->logopt, "ENOENT return from lstat of %s", buf);
+				goto next;
+			}
+			error(ap->logopt, "could not stat fs of %s (errno %d)", buf, errno);
 			return -1;
 		}
 
@@ -316,6 +326,7 @@ int rmdir_path(struct autofs_point *ap, const char *path, dev_t dev)
 				if (S_ISLNK(st.st_mode)) {
 					if (unlink(buf) == -1)
 						return -1;
+					goto next;
 				} else {
 					crit(ap->logopt,
 					   "file \"%s\" is neither a directory"
@@ -331,7 +342,7 @@ int rmdir_path(struct autofs_point *ap, const char *path, dev_t dev)
 			 */
 			return -1;
 		}
-
+next:
 		first = 0;
 	} while ((cp = strrchr(buf, '/')) != NULL && cp != buf);
 
