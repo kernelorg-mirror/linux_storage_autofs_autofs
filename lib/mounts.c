@@ -3358,8 +3358,19 @@ int umount_ent(struct autofs_point *ap, const char *path)
 	}
 
 	/* If mount is gone remove it from mounted mounts list. */
-	if (!mounted)
+	if (!mounted) {
 		mnts_remove_mount(path, MNTS_MOUNTED);
+		if (ap->flags & MOUNT_FLAG_DIR_CREATED) {
+			unsigned int browse = ap->flags & MOUNT_FLAG_GHOST;
+
+			if (!browse && (rmdir(path) == -1)) {
+				char buf[MAX_ERR_BUF];
+				char *estr = strerror_r(errno, buf, MAX_ERR_BUF);
+				warn(ap->logopt,
+				     "failed to remove dir %s: %s", path, estr);
+			}
+		}
+	}
 
 	return mounted;
 }

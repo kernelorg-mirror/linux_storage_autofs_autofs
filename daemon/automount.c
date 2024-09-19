@@ -1778,20 +1778,11 @@ static void handle_mounts_cleanup(void *arg)
 {
 	struct master *master = master_get_master();
 	struct autofs_point *ap;
-	char buf[MAX_ERR_BUF];
-	unsigned int clean = 0, submount, logopt;
 	unsigned int pending = 0;
 
 	ap = (struct autofs_point *) arg;
 
-	logopt = ap->logopt;
-	submount = ap->submount;
-
-	if (!submount && strcmp(ap->path, "/-") &&
-	    ap->flags & MOUNT_FLAG_DIR_CREATED)
-		clean = 1;
-
-	if (submount) {
+	if (ap->submount) {
 		struct mnt_list *mnt;
 
 		/* Submount at ap->path belongs to parent submount list. */
@@ -1809,15 +1800,7 @@ static void handle_mounts_cleanup(void *arg)
 	if (!list_empty(&master->completed))
 		pending = 1;
 
-	info(logopt, "shut down path %s", ap->path);
-
-	if (clean) {
-		if (rmdir(ap->path) == -1) {
-			char *estr = strerror_r(errno, buf, MAX_ERR_BUF);
-			warn(logopt, "failed to remove dir %s: %s",
-			     ap->path, estr);
-		}
-	}
+	info(ap->logopt, "shut down path %s", ap->path);
 
 	master_remove_mapent(ap->entry);
 	master_source_unlock(ap->entry);

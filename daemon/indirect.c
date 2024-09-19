@@ -317,8 +317,15 @@ force_umount:
 		rv = umount2(ap->path, MNT_DETACH);
 	} else {
 		info(ap->logopt, "umounting indirect mount %s succeeded", ap->path);
-		if (ap->submount)
-			rm_unwanted(ap, ap->path, 1);
+		if (ap->flags & MOUNT_FLAG_DIR_CREATED) {
+			unsigned int browse = ap->flags & MOUNT_FLAG_GHOST;
+
+	                if (!browse && (rmdir(ap->path) == -1)) {
+				char buf[MAX_ERR_BUF];
+				char *estr = strerror_r(errno, buf, MAX_ERR_BUF);
+				warn(ap->logopt, "failed to remove dir %s: %s", ap->path, estr);
+			}
+		}
 	}
 
 	return rv;
