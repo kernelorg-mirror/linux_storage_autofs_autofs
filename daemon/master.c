@@ -361,7 +361,7 @@ master_get_map_source(struct master_mapent *entry,
 {
 	struct map_source *source = NULL;
 
-	master_source_readlock(entry);
+	master_source_writelock(entry);
 	source = __master_find_map_source(entry, type, format, argc, argv);
 	if (source)
 		source->ref++;
