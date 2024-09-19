@@ -22,6 +22,7 @@
 - man/autofs.conf.5: fix manpage formatting.
 - fix memory leak in cache_release().
 - fix submount shutdown race.
+- fix lookup search type in umount_subtree_mounts().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
