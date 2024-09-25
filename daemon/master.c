@@ -811,6 +811,7 @@ struct master_mapent *master_new_mapent(struct master *master, const char *path,
 		fatal(status);
 
 	INIT_LIST_HEAD(&entry->list);
+	INIT_LIST_HEAD(&entry->join);
 
 	return entry;
 }
