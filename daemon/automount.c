@@ -1941,7 +1941,7 @@ void *handle_mounts(void *arg)
 	return NULL;
 }
 
-static void key_thread_stdenv_vars_destroy(void *arg)
+void key_thread_stdenv_vars_destroy(void *arg)
 {
 	struct thread_stdenv_vars *tsv;
 

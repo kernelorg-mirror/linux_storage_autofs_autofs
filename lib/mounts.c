@@ -52,6 +52,8 @@ static const char kver_options_template[]  = "fd=%d,pgrp=%u,minproto=3,maxproto=
 extern size_t detached_thread_stack_size;
 static size_t maxgrpbuf = 0;
 
+void key_thread_stdenv_vars_destroy(void *arg);
+
 #define EXT_MOUNTS_HASH_BITS	6
 
 struct ext_mount {
@@ -2421,12 +2423,17 @@ void set_tsd_user_vars(unsigned int logopt, uid_t uid, gid_t gid)
 	char *pw_tmp, *gr_tmp;
 	int status, tmplen, grplen;
 
+	tsv = pthread_getspecific(key_thread_stdenv_vars);
+	if (tsv) {
+		key_thread_stdenv_vars_destroy(tsv);
+		pthread_setspecific(key_thread_stdenv_vars, NULL);
+	}
+
 	/*
 	 * Setup thread specific data values for macro
 	 * substution in map entries during the mount.
 	 * Best effort only as it must go ahead.
 	 */
-
 	tsv = malloc(sizeof(struct thread_stdenv_vars));
 	if (!tsv) {
 		error(logopt, "failed alloc tsv storage");
