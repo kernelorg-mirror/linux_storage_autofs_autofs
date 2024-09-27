@@ -831,13 +831,13 @@ void cache_release(struct map_source *map)
 {
 	struct mapent_cache *mc;
 	struct mapent *me, *next;
+	struct stack *s;
 	int status;
 	unsigned int i;
 
 	mc = map->mc;
 
 	cache_writelock(mc);
-
 	for (i = 0; i < mc->size; i++) {
 		me = mc->hash[i];
 		if (me == NULL)
@@ -846,6 +846,14 @@ void cache_release(struct map_source *map)
 		free(me->key);
 		if (me->mapent)
 			free(me->mapent);
+		s = me->stack;
+		while (s) {
+			struct stack *next = s->next;
+			if (s->mapent)
+				free(s->mapent);
+			free(s);
+			s = next;
+		}
 		free(me);
 
 		while (next != NULL) {
@@ -854,12 +862,18 @@ void cache_release(struct map_source *map)
 			free(me->key);
 			if (me->mapent)
 				free(me->mapent);
+			s = me->stack;
+			while (s) {
+				struct stack *next = s->next;
+				if (s->mapent)
+					free(s->mapent);
+				free(s);
+				s = next;
+			}
 			free(me);
 		}
 	}
-
 	map->mc = NULL;
-
 	cache_unlock(mc);
 
 	status = pthread_mutex_destroy(&mc->ino_index_mutex);
@@ -903,9 +917,7 @@ void cache_release_null_cache(struct master *master)
 			free(me);
 		}
 	}
-
 	master->nc = NULL;
-
 	cache_unlock(mc);
 
 	status = pthread_mutex_destroy(&mc->ino_index_mutex);

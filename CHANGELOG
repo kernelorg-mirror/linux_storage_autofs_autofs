@@ -20,6 +20,7 @@
 - Remove mentioning of nonstrict option in comment in samples/auto.net.
 - Use AUTOFS_ prefixed environment variables in sample/auto.smb.
 - man/autofs.conf.5: fix manpage formatting.
+- fix memory leak in cache_release().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
