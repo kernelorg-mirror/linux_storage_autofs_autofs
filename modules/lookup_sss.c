@@ -658,8 +658,8 @@ static int getautomntbyname(unsigned int logopt,
 				err = NSS_STATUS_NOTFOUND;
 				goto free;
 			}
-			if (ret != EHOSTDOWN)
-				goto error;
+			if (ret == EINVAL || ret == EHOSTDOWN)
+				goto free;
 		}
 
 		ret = getautomntbyname_wait(logopt, ctxt,
@@ -670,7 +670,7 @@ static int getautomntbyname(unsigned int logopt,
 			if (ret == ETIMEDOUT)
 				goto error;
 			/* sss proto version 0 and sss timeout not set */
-			if (ret == EINVAL)
+			if (ret == EINVAL || ret == EHOSTDOWN)
 				goto free;
 			if (ret == ENOENT) {
 				err = NSS_STATUS_NOTFOUND;

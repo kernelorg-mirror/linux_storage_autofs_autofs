@@ -27,6 +27,7 @@
 - log when setting amd per-mount timeout.
 - update per-mount expire timeout on readmap.
 - clear per-mount timeout if not set.
+- handle sss special case getautomntbyname() error.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
