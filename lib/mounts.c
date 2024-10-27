@@ -2802,16 +2802,14 @@ static int remount_active_mount(struct autofs_point *ap,
 		ops->close(ap->logopt, fd);
 		return REMOUNT_FAIL;
 	}
-	if (!mounted) {
+	if (!mounted && type != t_indirect) {
 		/*
 		 * If we're an indirect mount we pass back the fd.
-		 * But if were a direct or offset mount with no active
-		 * mount we don't retain an open file descriptor.
+		 * But if we're a direct or offset mount with no active
+		 * mount we don't retain the open file descriptor.
 		 */
-		if (type != t_indirect) {
-			ops->close(ap->logopt, fd);
-			*ioctlfd = -1;
-		}
+		ops->close(ap->logopt, fd);
+		*ioctlfd = -1;
 	} else {
 		/*
 		 * What can I do if we can't remount the existing
