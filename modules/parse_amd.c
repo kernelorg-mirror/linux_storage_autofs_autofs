@@ -1762,16 +1762,24 @@ static int amd_mount(struct autofs_point *ap, const char *name,
 				"non-zero timeout set, possible conflicting options");
 
 			/* "nounmount" option, don't expire this mount. */
-			if (ops)
+			if (ops) {
+				info(ap->logopt,
+				     "set amd per-mount expire timeout to 0 for %s",
+				     name);
 				ops->timeout(ap->logopt, ap->ioctlfd, name, 0);
+			}
 		} else if (per_mnt_flags & AMD_MOUNT_OPT_UTIMEOUT) {
 			if (!entry->utimeout)
 				warn(ap->logopt,
 				"zero timeout set, possible conflicting options");
 
 			/* "utimeout" option, expire this mount according to a timeout. */
-			if (ops)
+			if (ops) {
+				info(ap->logopt,
+				     "set amd per-dentry expire timeout to %d for %s",
+				     entry->utimeout, name);
 				ops->timeout(ap->logopt, ap->ioctlfd, name, entry->utimeout);
+			}
 		}
 	}
 done:

@@ -24,6 +24,7 @@
 - fix submount shutdown race.
 - fix lookup search type in umount_subtree_mounts().
 - fix remount_active_mount() not remounting symlinks.
+- log when setting amd per-mount timeout.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
