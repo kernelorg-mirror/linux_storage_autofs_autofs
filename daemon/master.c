@@ -1388,7 +1388,7 @@ static int master_do_mount(struct master_mapent *entry)
 	return 1;
 }
 
-static void check_update_map_sources(struct master_mapent *entry, int readall)
+void check_update_map_sources(struct master_mapent *entry, int readall)
 {
 	struct map_source *source, *last;
 	struct autofs_point *ap;

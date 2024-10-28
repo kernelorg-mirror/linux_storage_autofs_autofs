@@ -2605,6 +2605,128 @@ void notify_mount_result(struct autofs_point *ap,
 	return;
 }
 
+void update_mounted_mounts_timeout(struct autofs_point *ap, const char *path)
+{
+	struct ioctl_ops *ops = get_ioctl_ops();
+	struct dirent **de;
+	char buf[PATH_MAX + 1];
+	int n, size;
+
+	n = scandir(path, &de, 0, alphasort);
+	if (n < 0)
+		return;
+
+	size = sizeof(buf);
+
+	while (n--) {
+		unsigned int mounted = 0;
+		struct mnt_list *mnt;
+		int ret;
+
+		if (strcmp(de[n]->d_name, ".") == 0 ||
+		    strcmp(de[n]->d_name, "..") == 0) {
+			free(de[n]);
+			continue;
+		}
+
+		ret = cat_path(buf, size, path, de[n]->d_name);
+		if (!ret) {
+			do {
+				free(de[n]);
+			} while (n--);
+			free(de);
+			return;
+		}
+
+		ops->ismountpoint(ap->logopt, -1, buf, &mounted);
+		if (!mounted) {
+			struct dirent **de2;
+			int i, j;
+
+			i = j = scandir(buf, &de2, 0, alphasort);
+			if (i < 0) {
+				free(de[n]);
+				continue;
+			}
+			while (i--)
+				free(de2[i]);
+			free(de2);
+			if (j <= 2) {
+				free(de[n]);
+				continue;
+			}
+		}
+
+		/* For submounts we need to propogate the read map
+		 * request.
+		 */
+		mnt = mnts_find_submount(buf);
+		if (mnt) {
+			check_update_map_sources(mnt->ap->entry, 1);
+			mnts_put_mount(mnt);
+		}
+
+		mnt = mnts_find_amdmount(buf);
+		if (!mnt) {
+			free(de[n]);
+			continue;
+		}
+
+		/* For amd type auto mounts the timeout is the per-mount
+		 * timeout.
+		 */
+		if (mnt->amd_flags & AMD_MOUNT_TYPE_AUTO)
+			goto next;
+
+		/* No per-mount timeout set? */
+		if (!(mnt->amd_flags & AMD_MOUNT_OPT_MASK))
+			goto next;
+
+		/* The default in autofs is to always expire mounts according to
+		 * a timeout set in the autofs mount super block information
+		 * structure. But amd allows for differing expire timeouts on a
+		 * per-mount basis. It also has (context sensitive) options "unmount"
+		 * to say expire this mount and "nounmount" to say don't expire this
+		 * mount. In amd mounts these options are set by default according
+		 * to whether a mount should expire or not, for example a cd mount
+		 * is set "nounmount". Setting defaults like this is not used in the
+		 * autofs amd implementation because there's only one, little used,
+		 * removable file system available.
+		 *
+		 * But the "nounmount" and "utimeout" options can be useful.
+		 */
+		if (mnt->amd_flags & AMD_MOUNT_OPT_NOUNMOUNT) {
+			if (mnt->amd_utimeout)
+				warn(ap->logopt,
+				"non-zero timeout set, possible conflicting options");
+
+			/* "nounmount" option, don't expire this mount. */
+			if (ops) {
+				info(ap->logopt,
+				     "set amd per-mount expire timeout to 0 for %s",
+				     buf);
+				ops->timeout(ap->logopt, ap->ioctlfd, de[n]->d_name, 0);
+			}
+		} else if (mnt->amd_flags & AMD_MOUNT_OPT_UTIMEOUT) {
+			if (!mnt->amd_utimeout)
+				warn(ap->logopt,
+				"zero timeout set, possible conflicting options");
+
+			/* "utimeout" option, expire this mount according to a timeout. */
+			if (ops) {
+				info(ap->logopt,
+				     "set amd per-mount expire timeout to %d for %s",
+				     mnt->amd_utimeout, buf);
+				ops->timeout(ap->logopt, ap->ioctlfd, de[n]->d_name, mnt->amd_utimeout);
+			}
+		}
+next:
+		mnts_put_mount(mnt);
+		free(de[n]);
+	}
+	free(de);
+}
+
 static int do_remount_direct(struct autofs_point *ap,
 			     const unsigned int type, int fd, const char *path)
 {

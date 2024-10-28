@@ -1765,7 +1765,7 @@ static int amd_mount(struct autofs_point *ap, const char *name,
 			if (ops) {
 				info(ap->logopt,
 				     "set amd per-mount expire timeout to 0 for %s",
-				     name);
+				     entry->path);
 				ops->timeout(ap->logopt, ap->ioctlfd, name, 0);
 			}
 		} else if (per_mnt_flags & AMD_MOUNT_OPT_UTIMEOUT) {
@@ -1776,8 +1776,8 @@ static int amd_mount(struct autofs_point *ap, const char *name,
 			/* "utimeout" option, expire this mount according to a timeout. */
 			if (ops) {
 				info(ap->logopt,
-				     "set amd per-dentry expire timeout to %d for %s",
-				     entry->utimeout, name);
+				     "set amd per-mount expire timeout to %d for %s",
+				     entry->utimeout, entry->path);
 				ops->timeout(ap->logopt, ap->ioctlfd, name, entry->utimeout);
 			}
 		}
