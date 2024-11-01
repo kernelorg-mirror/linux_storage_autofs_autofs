@@ -2679,8 +2679,14 @@ void update_mounted_mounts_timeout(struct autofs_point *ap, const char *path)
 			goto next;
 
 		/* No per-mount timeout set? */
-		if (!(mnt->amd_flags & AMD_MOUNT_OPT_MASK))
+		if (!(mnt->amd_flags & AMD_MOUNT_OPT_MASK)) {
+			/* Per-mount timeout setting isn't present, reset to
+			 * be sure updates are seen.
+			 */
+			if (ops)
+				ops->timeout(ap->logopt, ap->ioctlfd, de[n]->d_name, -1);
 			goto next;
+		}
 
 		/* The default in autofs is to always expire mounts according to
 		 * a timeout set in the autofs mount super block information

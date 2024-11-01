@@ -1727,10 +1727,16 @@ static int amd_mount(struct autofs_point *ap, const char *name,
 	}
 
 	if (!ret) {
-		struct ioctl_ops *ops;
+		struct ioctl_ops *ops = get_ioctl_ops();
 
-		if (!(per_mnt_flags & AMD_MOUNT_OPT_MASK))
+		if (!(per_mnt_flags & AMD_MOUNT_OPT_MASK)) {
+			/* Per-mount timeout setting isn't present, reset to
+			 * be sure updates are seen.
+			 */
+			if (ops)
+				ops->timeout(ap->logopt, ap->ioctlfd, name, -1);
 			goto done;
+		}
 
 		/* The mount succeeded, make sure there's no path component
 		 * seperator in "name" as it must be the last component of
@@ -1740,8 +1746,6 @@ static int amd_mount(struct autofs_point *ap, const char *name,
 			warn(ap->logopt, "path component seperator not valid here");
 			goto done;
 		}
-
-		ops = get_ioctl_ops();
 
 		/* The default in autofs is to always expire mounts according to
 		 * a timeout set in the autofs mount super block information
