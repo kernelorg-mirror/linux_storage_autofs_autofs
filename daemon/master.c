@@ -1246,26 +1246,25 @@ int master_notify_submount(struct autofs_point *ap, const char *path, enum state
 		 * ST_SHUTDOWN_FORCE we need to wait until it goes away
 		 * or changes to state ST_SHUTDOWN or ST_READY.
 		 */
-		st_mutex_lock();
 		while ((sbmnt = mnts_find_submount(path))) {
 			struct timespec t = { 0, 300000000 };
 			struct timespec r;
 
+			st_mutex_lock();
 			if (!sbmnt->ap ||
 			   (sbmnt->ap->state != ST_SHUTDOWN_PENDING &&
 			    sbmnt->ap->state != ST_SHUTDOWN_FORCE)) {
 				ret = 0;
+				st_mutex_unlock();
 				mnts_put_mount(sbmnt);
 				break;
 			}
+			st_mutex_unlock();
 			mnts_put_mount(sbmnt);
 
-			st_mutex_unlock();
 			while (nanosleep(&t, &r) == -1 && errno == EINTR)
 				memcpy(&t, &r, sizeof(struct timespec));
-			st_mutex_lock();
 		}
-		st_mutex_unlock();
 done:
 		mnts_put_mount(this);
 	}

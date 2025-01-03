@@ -28,6 +28,7 @@
 - update per-mount expire timeout on readmap.
 - clear per-mount timeout if not set.
 - handle sss special case getautomntbyname() error.
+- fix deadlock in master_notify_submount().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
