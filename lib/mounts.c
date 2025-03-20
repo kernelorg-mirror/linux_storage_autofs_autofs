@@ -1189,8 +1189,10 @@ struct mnt_list *mnts_add_amdmount(struct autofs_point *ap, struct amd_entry *en
 
 	mnts_hash_mutex_lock();
 	this = mnts_get_mount(entry->path);
-	if (!this)
+	if (!this) {
+		mnts_hash_mutex_unlock();
 		goto fail;
+	}
 	this->ext_mp = ext_mp;
 	this->amd_pref = pref;
 	this->amd_type = type;

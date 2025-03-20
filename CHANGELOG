@@ -30,6 +30,7 @@
 - handle sss special case getautomntbyname() error.
 - fix deadlock in master_notify_submount().
 - remove mounts_mutex macros.
+- fix lock not released on error in mnts_add_amdmount().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
