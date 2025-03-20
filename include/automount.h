@@ -612,20 +612,6 @@ int handle_packet_missing_direct(struct autofs_point *ap, autofs_packet_missing_
 void rm_unwanted(struct autofs_point *ap, const char *path, int incl);
 int count_mounts(struct autofs_point *ap, const char *path, dev_t dev);
 
-#define mounts_mutex_lock(ap) \
-do { \
-	int _m_lock = pthread_mutex_lock(&ap->mounts_mutex); \
-	if (_m_lock) \
-		fatal(_m_lock); \
-} while (0)
-
-#define mounts_mutex_unlock(ap) \
-do { \
-	int _m_unlock = pthread_mutex_unlock(&ap->mounts_mutex); \
-	if (_m_unlock) \
-		fatal(_m_unlock); \
-} while(0)
-
 static inline time_t monotonic_time(time_t *t)
 {
 	struct timespec ts;
