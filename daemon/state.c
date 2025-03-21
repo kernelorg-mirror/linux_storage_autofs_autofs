@@ -62,8 +62,9 @@ void expire_cleanup(void *arg)
 	pthread_t thid = pthread_self();
 	struct expire_args *ec;
 	struct autofs_point *ap;
-	int success;
 	enum states next = ST_INVAL;
+	unsigned int need_alarm = 0;
+	int success;
 
 	ec = (struct expire_args *) arg;
 	ap = ec->ap;
@@ -99,7 +100,7 @@ void expire_cleanup(void *arg)
 			}
 
 			if (ap->state == ST_EXPIRE)
-				conditional_alarm_add(ap, ap->exp_runfreq);
+				need_alarm = 1;
 
 			/* FALLTHROUGH */
 
@@ -116,7 +117,7 @@ void expire_cleanup(void *arg)
 			rv = ops->askumount(ap->logopt, ap->ioctlfd, &idle);
 			if (!rv && !idle && !ap->shutdown) {
 				next = ST_READY;
-				conditional_alarm_add(ap, ap->exp_runfreq);
+				need_alarm = 1;
 				break;
 			}
 
@@ -129,7 +130,7 @@ void expire_cleanup(void *arg)
 
 			/* Failed shutdown returns to ready */
 			warn(ap->logopt, "filesystem %s still busy", ap->path);
-			conditional_alarm_add(ap, ap->exp_runfreq);
+			need_alarm = 1;
 			next = ST_READY;
 			break;
 #endif
@@ -155,6 +156,9 @@ void expire_cleanup(void *arg)
 		__st_add_task(ap, next);
 
 	st_mutex_unlock();
+
+	if (need_alarm)
+		conditional_alarm_add(ap, ap->exp_runfreq);
 
 	return;
 }
