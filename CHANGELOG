@@ -34,6 +34,7 @@
 - fix lock ordering deadlock in expire_cleanup().
 - fix handling of ignored offsets.
 - fix invalidated map entry handling in hosts module.
+- dont call mkdir if dir exists.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
