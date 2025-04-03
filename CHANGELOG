@@ -68,6 +68,7 @@
 - fix timed_read() error return.
 - fix state queue not processing state changes.
 - refactor mnts_get_expire_list().
+- add en extra logging entry to tree_mapent_mount_offsets().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.

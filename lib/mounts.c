@@ -2032,6 +2032,8 @@ int tree_mapent_mount_offsets(struct mapent *oe, int nonstrict)
 		.strict = !nonstrict,
 	};
 
+	debug(ctxt.ap->logopt, "mounting offsets at base %s", oe->key);
+
 	return tree_mapent_traverse_subtree(base,
 				tree_mapent_mount_offsets_work, &ctxt);
 }
