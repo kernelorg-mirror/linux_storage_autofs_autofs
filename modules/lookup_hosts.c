@@ -428,6 +428,11 @@ int lookup_mount(struct autofs_point *ap, struct map_source *map, const char *na
 	 * it must be a mount request for one of the exports.
 	 */
 	if (*name == '/') {
+		/* Multi-mounts must be able to ignore offsets that have
+		 * been auto-mounted by NFS itself.
+		 */
+		if (!me->mapent)
+			return NSS_STATUS_SUCCESS;
 		pthread_cleanup_push(cache_lock_cleanup, mc);
 		mapent_len = strlen(me->mapent);
 		mapent = malloc(mapent_len + 1);
