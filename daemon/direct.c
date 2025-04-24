@@ -541,6 +541,7 @@ int umount_autofs_offset(struct autofs_point *ap, struct mapent *me)
 			debug(ap->logopt,
 			      "offset %s not mounted",
 			      me->key);
+			me->flags &= ~MOUNT_FLAG_OFFSET_MOUNTED;
 			return 0;
 		}
 		ioctlfd = open_ioctlfd(ap, me->key, me->dev);
@@ -629,6 +630,7 @@ force_umount:
 		rv = umount2(me->key, MNT_DETACH);
 	} else
 		info(ap->logopt, "umounted offset mount %s", me->key);
+	me->flags &= ~MOUNT_FLAG_OFFSET_MOUNTED;
 
 	return rv;
 }
@@ -783,6 +785,7 @@ int mount_autofs_offset(struct autofs_point *ap, struct mapent *me)
 	cache_set_ino_index(me->mc, me);
 	notify_mount_result(ap, me->key, timeout, str_offset);
 	ops->close(ap->logopt, ioctlfd);
+	me->flags |= MOUNT_FLAG_OFFSET_MOUNTED;
 
 	debug(ap->logopt, "mounted trigger %s", me->key);
 

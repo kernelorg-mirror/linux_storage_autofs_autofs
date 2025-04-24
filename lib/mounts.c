@@ -1867,7 +1867,12 @@ static int tree_mapent_mount_offset(struct mapent *oe, void *ptr)
 		if (ret != MOUNT_OFFSET_IGNORE) {
 			warn(ap->logopt, "failed to mount offset");
 			return 0;
-		} else {
+		}
+
+		/* Only invalidate the offset trigger if a real mount
+		 * is not covering it.
+		 */
+		if (!(oe->flags & MOUNT_FLAG_OFFSET_MOUNTED)) {
 			debug(ap->logopt,
 			      "ignoring \"nohide\" trigger %s", oe->key);
 			/*
