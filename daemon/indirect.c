@@ -377,6 +377,11 @@ void *expire_proc_indirect(void *arg)
 		char *ind_key;
 		int ret;
 
+		/* No need to check "nounmount" amd mounts */
+		if (mnt->flags & MNTS_AMD_MOUNT &&
+		    mnt->amd_flags & AMD_MOUNT_OPT_NOUNMOUNT)
+			continue;
+
 		if (mnt->flags & (MNTS_AUTOFS|MNTS_OFFSET)) {
 			/*
 			 * If we have submounts check if this path lives below
