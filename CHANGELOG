@@ -87,6 +87,7 @@
 - initialise fields after free in clear_amd_entry().
 - fix some fields not copied in dup_defaults_entry().
 - do_reconnect() expiry check of dclist BEFORE lookup using it.
+- fix mailing list subscription address.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
