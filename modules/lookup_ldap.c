@@ -1155,17 +1155,11 @@ static int do_reconnect(unsigned logopt,
 		return ret;
 	}
 
-	if (ctxt->dclist) {
-		dcrv = find_dc_server(logopt, conn, ctxt->dclist->uri, ctxt);
-		if (dcrv == NSS_STATUS_SUCCESS) {
-			ldapinit_mutex_unlock();
-			return dcrv;
-		}
-	}
-
 	uris_mutex_lock(ctxt);
 	if (ctxt->dclist) {
 		if (!conn->ldap || ctxt->dclist->expire < monotonic_time(NULL)) {
+			debug(logopt, MODPREFIX
+			      "dclist expired, removing it to force new lookup");
 			free_dclist(ctxt->dclist);
 			ctxt->dclist = NULL;
 		}
@@ -1175,6 +1169,14 @@ static int do_reconnect(unsigned logopt,
 		goto find_server;
 	}
 	uris_mutex_unlock(ctxt);
+
+	if (ctxt->dclist) {
+		dcrv = find_dc_server(logopt, conn, ctxt->dclist->uri, ctxt);
+		if (dcrv == NSS_STATUS_SUCCESS) {
+			ldapinit_mutex_unlock();
+			return dcrv;
+		}
+	}
 
 	if (!ctxt->uri)
 		goto find_server;
