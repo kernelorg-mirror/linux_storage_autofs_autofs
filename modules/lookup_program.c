@@ -238,6 +238,8 @@ static char *lookup_one(struct autofs_point *ap,
 		dup2(epipefd[1], STDERR_FILENO);
 		close(pipefd[1]);
 		close(epipefd[1]);
+		open_mutex_unlock();
+
 		if (chdir(ap->path))
 			warn(ap->logopt,
 			     MODPREFIX "failed to set PWD to %s for map %s",

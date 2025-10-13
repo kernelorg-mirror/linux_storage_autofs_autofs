@@ -304,6 +304,7 @@ int check_nfs_mount_version(struct nfs_mount_vers *vers,
 		dup2(pipefd[1], STDOUT_FILENO);
 		dup2(pipefd[1], STDERR_FILENO);
 		close(pipefd[1]);
+		open_mutex_unlock();
 
 		execl(PATH_MOUNT_NFS, PATH_MOUNT_NFS, "-V", (char *) NULL);
 		_exit(255);	/* execv() failed */

@@ -95,6 +95,7 @@
 - fix lookup_hosts module leaks read lock on early return.
 - quiet unset environment variable message on start.
 - improve local mount localion path resolution.
+- make open_mutex usage more consistent at process spawn.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
