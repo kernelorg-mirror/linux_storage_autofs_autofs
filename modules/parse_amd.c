@@ -758,7 +758,7 @@ static void update_with_defaults(struct amd_entry *defaults,
 			if (tmp)
 				entry->sublink = tmp;
 		} else {
-			v = macro_findvar(sv, "sublink", 2);
+			v = macro_findvar(sv, "sublink", 7);
 			if (v)
 				entry->sublink = strdup(v->val);
 		}
