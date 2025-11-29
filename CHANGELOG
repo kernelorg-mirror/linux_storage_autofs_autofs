@@ -111,6 +111,7 @@
 - fix thinko in __mnt_find_submount_by_devid().
 - fix setting submount autofs_point in mnts_add_submount().
 - improve function mnt_find_submount_by_devid().
+- dont auto readmap for hosts map.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
