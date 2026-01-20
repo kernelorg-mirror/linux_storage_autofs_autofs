@@ -661,7 +661,9 @@ static void update_with_defaults(struct amd_entry *defaults,
 		if (deftype != AMD_MOUNT_TYPE_NONE)
 			entry->flags |= (defaults->flags & AMD_MOUNT_TYPE_MASK);
 		else {
-			entry->flags = AMD_MOUNT_TYPE_NFS;
+			unsigned long per_mnt_flags = entry->flags & AMD_MOUNT_OPT_MASK;
+
+			entry->flags = AMD_MOUNT_TYPE_NFS | per_mnt_flags;
 			tmp = strdup("nfs");
 			if (tmp)
 				entry->type = tmp;
