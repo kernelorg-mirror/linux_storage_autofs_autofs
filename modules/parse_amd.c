@@ -1970,6 +1970,13 @@ static struct amd_entry *dup_defaults_entry(struct amd_entry *defaults)
 	memset(entry, 0, sizeof(struct amd_entry));
 
 	entry->flags = defaults->flags;
+	entry->cache_opts = defaults->cache_opts;
+
+	if (defaults->path) {
+		tmp = strdup(defaults->path);
+		if (tmp)
+			entry->path = tmp;
+	}
 
 	if (defaults->type) {
 		tmp = strdup(defaults->type);
@@ -1993,6 +2000,24 @@ static struct amd_entry *dup_defaults_entry(struct amd_entry *defaults)
 		tmp = strdup(defaults->fs);
 		if (tmp)
 			entry->fs = tmp;
+	}
+
+	if (defaults->sublink) {
+		tmp = strdup(defaults->sublink);
+		if (tmp)
+			entry->sublink = tmp;
+	}
+
+	if (defaults->mount) {
+		tmp = strdup(defaults->mount);
+		if (tmp)
+			entry->mount = tmp;
+	}
+
+	if (defaults->umount) {
+		tmp = strdup(defaults->umount);
+		if (tmp)
+			entry->umount = tmp;
 	}
 
 	/* These shouldn't be blank in a defaults entry but ... */
