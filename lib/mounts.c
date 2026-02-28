@@ -645,6 +645,8 @@ void clear_amd_entry(struct amd_entry *entry)
 		return;
 	if (entry->path)
 		free(entry->path);
+	if (entry->type)
+		free(entry->type);
 	if (entry->map_type)
 		free(entry->map_type);
 	if (entry->pref)
@@ -655,6 +657,8 @@ void clear_amd_entry(struct amd_entry *entry)
 		free(entry->rhost);
 	if (entry->rfs)
 		free(entry->rfs);
+	if (entry->dev)
+		free(entry->dev);
 	if (entry->opts)
 		free(entry->opts);
 	if (entry->addopts)
@@ -663,6 +667,10 @@ void clear_amd_entry(struct amd_entry *entry)
 		free(entry->remopts);
 	if (entry->sublink)
 		free(entry->sublink);
+	if (entry->mount)
+		free(entry->mount);
+	if (entry->umount)
+		free(entry->umount);
 	if (entry->selector)
 		free_selector(entry->selector);
 	return;
