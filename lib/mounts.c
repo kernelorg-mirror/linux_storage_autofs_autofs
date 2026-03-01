@@ -643,6 +643,10 @@ void clear_amd_entry(struct amd_entry *entry)
 {
 	if (!entry)
 		return;
+	entry->flags = 0;
+	entry->utimeout = -1;
+	entry->cache_opts = 0;
+	entry->entry_flags = 0;
 	if (entry->path) {
 		free(entry->path);
 		entry->path = NULL;
