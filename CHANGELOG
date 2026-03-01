@@ -84,6 +84,7 @@
 - skip expire check for amd nounmount mounts.
 - Fix masks in parse_sub.c, so that hosts are correctly matched.
 - fix fields not freed in clear_amd_entry().
+- initialise fields after free in clear_amd_entry().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.

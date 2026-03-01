@@ -643,36 +643,66 @@ void clear_amd_entry(struct amd_entry *entry)
 {
 	if (!entry)
 		return;
-	if (entry->path)
+	if (entry->path) {
 		free(entry->path);
-	if (entry->type)
+		entry->path = NULL;
+	}
+	if (entry->type) {
 		free(entry->type);
-	if (entry->map_type)
+		entry->type = NULL;
+	}
+	if (entry->map_type) {
 		free(entry->map_type);
-	if (entry->pref)
+		entry->map_type = NULL;
+	}
+	if (entry->pref) {
 		free(entry->pref);
-	if (entry->fs)
+		entry->pref = NULL;
+	}
+	if (entry->fs) {
 		free(entry->fs);
-	if (entry->rhost)
+		entry->fs = NULL;
+	}
+	if (entry->rhost) {
 		free(entry->rhost);
-	if (entry->rfs)
+		entry->rhost = NULL;
+	}
+	if (entry->rfs) {
 		free(entry->rfs);
-	if (entry->dev)
+		entry->rfs = NULL;
+	}
+	if (entry->dev) {
 		free(entry->dev);
-	if (entry->opts)
+		entry->dev = NULL;
+	}
+	if (entry->opts) {
 		free(entry->opts);
-	if (entry->addopts)
+		entry->opts = NULL;
+	}
+	if (entry->addopts) {
 		free(entry->addopts);
-	if (entry->remopts)
+		entry->addopts = NULL;
+	}
+	if (entry->remopts) {
 		free(entry->remopts);
-	if (entry->sublink)
+		entry->remopts = NULL;
+	}
+	if (entry->sublink) {
 		free(entry->sublink);
-	if (entry->mount)
+		entry->sublink = NULL;
+	}
+	if (entry->mount) {
 		free(entry->mount);
-	if (entry->umount)
+		entry->mount = NULL;
+	}
+	if (entry->umount) {
 		free(entry->umount);
-	if (entry->selector)
+		entry->umount = NULL;
+	}
+	if (entry->selector) {
 		free_selector(entry->selector);
+		entry->selector = NULL;
+	}
 	return;
 }
 
