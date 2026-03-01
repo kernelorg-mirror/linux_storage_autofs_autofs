@@ -1971,6 +1971,8 @@ static struct amd_entry *dup_defaults_entry(struct amd_entry *defaults)
 
 	entry->flags = defaults->flags;
 	entry->cache_opts = defaults->cache_opts;
+	entry->utimeout = defaults->utimeout;
+	entry->entry_flags = defaults->entry_flags;
 
 	if (defaults->path) {
 		tmp = strdup(defaults->path);
