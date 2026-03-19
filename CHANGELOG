@@ -82,6 +82,7 @@
 - improve handling of missing map entry for mount request.
 - fix incorrect flags update in update_with_defaults().
 - skip expire check for amd nounmount mounts.
+- Fix masks in parse_sub.c, so that hosts are correctly matched.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
