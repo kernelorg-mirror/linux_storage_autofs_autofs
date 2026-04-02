@@ -2389,6 +2389,14 @@ char *table_lookup_ino(struct autofs_point *ap,
 	FILE *tab;
 	int ret = 0;
 
+	/* fd is used to pass back an open fd and path if an entry is
+	 * found. So it needs to be present and valid.
+	 */
+	if (!fd) {
+		errno = EINVAL;
+		return NULL;
+	}
+
 	ops = get_ioctl_ops();
 	if (!ops) {
 		errno = EINVAL;
@@ -2403,6 +2411,7 @@ char *table_lookup_ino(struct autofs_point *ap,
 
 	while ((mnt = local_getmntent_r(tab, &mnt_wrk, tmp, PATH_MAX * 3))) {
 		unsigned int type;
+		struct stat st;
 		int ioctlfd;
 		dev_t devid;
 
@@ -2426,29 +2435,27 @@ char *table_lookup_ino(struct autofs_point *ap,
 		/* errno will be set on fail */
 		if (ioctlfd == -1)
 			break;
-		if (fd > 0) {
-			struct stat st;
-
-			if (fstat(ioctlfd, &st) == -1) {
-				ops->close(ap->logopt, ioctlfd);
-				break;
-			}
-
-			if (strlen(mnt->mnt_dir) >= len) {
-				ops->close(ap->logopt, ioctlfd);
-				errno = ENAMETOOLONG;
-				break;
-			}
-
-			if (st.st_dev == dev && st.st_ino == ino) {
-				strcpy(buf, mnt->mnt_dir);
-				path = buf;
-				*fd = ioctlfd;
-				break;
-			}
+		/* Shouldn't happen as the open succeeded */
+		if (fstat(ioctlfd, &st) == -1) {
 			ops->close(ap->logopt, ioctlfd);
 			break;
 		}
+
+		if (strlen(mnt->mnt_dir) >= len) {
+			ops->close(ap->logopt, ioctlfd);
+			errno = ENAMETOOLONG;
+			break;
+		}
+
+		if (st.st_dev == dev && st.st_ino == ino) {
+			strcpy(buf, mnt->mnt_dir);
+			path = buf;
+			*fd = ioctlfd;
+			break;
+		}
+
+		ops->close(ap->logopt, ioctlfd);
+		continue;
 	}
 	fclose(tab);
 
