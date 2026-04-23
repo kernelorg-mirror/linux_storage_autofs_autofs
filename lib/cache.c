@@ -625,12 +625,19 @@ int cache_update_offset(struct mapent_cache *mc, const char *mkey, const char *k
 	return ret; 
 }
 
+int cache_negative_expired(struct mapent *me)
+{
+	if (me->status >= monotonic_time(NULL))
+		return 0;
+	return 1;
+}
+
 /* Called with cache_lock held for map entry me and is released
  * on return.
  */
 int cache_lookup_negative(struct mapent *me, const char *key)
 {
-	if (me->status >= monotonic_time(NULL)) {
+	if (!cache_negative_expired(me)) {
 		cache_unlock(me->mc);
 		return CHE_UNAVAIL;
 	} else {

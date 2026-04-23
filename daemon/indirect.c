@@ -812,7 +812,7 @@ int handle_packet_missing_indirect(struct autofs_point *ap, autofs_packet_missin
 	me = lookup_source_mapent(ap, pkt->name, LKP_DISTINCT);
 	if (me) {
 		/* Check if we recorded a mount fail for this key */
-		if (me->status >= monotonic_time(NULL)) {
+		if (!cache_negative_expired(me)) {
 			ops->send_fail(ap->logopt, ap->ioctlfd,
 				       pkt->wait_queue_token, -ENOENT);
 			cache_unlock(me->mc);
