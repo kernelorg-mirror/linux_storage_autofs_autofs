@@ -625,6 +625,20 @@ int cache_update_offset(struct mapent_cache *mc, const char *mkey, const char *k
 	return ret; 
 }
 
+void cache_disable_negative(struct mapent *me)
+{
+	if (!(me->flags & MOUNT_FLAG_DISABLE_NEGATIVE)) {
+		me->flags |= MOUNT_FLAG_DISABLE_NEGATIVE;
+		me->status = 0;
+	}
+}
+
+void cache_enable_negative(struct mapent *me)
+{
+	if (me->flags & MOUNT_FLAG_DISABLE_NEGATIVE)
+		me->flags &= ~MOUNT_FLAG_DISABLE_NEGATIVE;
+}
+
 int cache_negative_expired(struct mapent *me)
 {
 	if (me->status >= monotonic_time(NULL))
@@ -632,36 +646,49 @@ int cache_negative_expired(struct mapent *me)
 	return 1;
 }
 
+static void cache_restore_mapent(struct mapent_cache *mc, const char *key)
+{
+	struct mapent *me;
+
+	cache_writelock(mc);
+	me = cache_lookup_distinct(mc, key);
+	if (me && !me->mapent) {
+		if (cache_pop_mapent(me) == CHE_FAIL)
+			cache_delete(mc, key);
+	}
+	cache_unlock(mc);
+}
+
 /* Called with cache_lock held for map entry me and is released
  * on return.
+ * Note: Must be called only on lookup so that expired negative
+ * entry can be restored.
  */
 int cache_lookup_negative(struct mapent *me, const char *key)
 {
+	struct mapent_cache *mc = me->mc;
+
+	if (me->flags & MOUNT_FLAG_DISABLE_NEGATIVE) {
+		cache_unlock(mc);
+		cache_restore_mapent(mc, key);
+		return CHE_OK;
+	}
+
 	if (!cache_negative_expired(me)) {
-		cache_unlock(me->mc);
+		cache_unlock(mc);
 		return CHE_UNAVAIL;
 	} else {
-		struct mapent_cache *smc = me->mc;
-		struct mapent *sme;
-
-		if (me->mapent)
-			cache_unlock(smc);
-		else {
-			cache_unlock(smc);
-			cache_writelock(smc);
-			sme = cache_lookup_distinct(smc, key);
-			/* Negative timeout expired for non-existent entry. */
-			if (sme && !sme->mapent) {
-				if (cache_pop_mapent(sme) == CHE_FAIL)
-					cache_delete(smc, key);
-			}
-			cache_unlock(smc);
-		}
+		cache_unlock(mc);
+		cache_restore_mapent(mc, key);
 	}
 
 	return CHE_OK;
 }
 
+/*
+ * Note: Must be called only on lookup failure so that entry location
+ * can be saved and entry set negative.
+ */
 void cache_update_negative(struct mapent_cache *mc,
 			   struct map_source *ms, const char *key,
 			   time_t timeout)
@@ -675,10 +702,13 @@ void cache_update_negative(struct mapent_cache *mc,
 		return;
 
 	me = cache_lookup_distinct(mc, key);
-	if (me)
-		rv = cache_push_mapent(me, NULL);
-	else
+	if (!me)
 		rv = cache_update(mc, ms, key, NULL, now);
+	else {
+		if (me->flags & MOUNT_FLAG_DISABLE_NEGATIVE)
+			return;
+		rv = cache_push_mapent(me, NULL);
+	}
 	if (rv != CHE_FAIL) {
 		me = cache_lookup_distinct(mc, key);
 		if (me)

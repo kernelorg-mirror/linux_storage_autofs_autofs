@@ -217,6 +217,8 @@ struct mapent *cache_partial_match(struct mapent_cache *mc, const char *prefix);
 struct mapent *cache_partial_match_wild(struct mapent_cache *mc, const char *prefix);
 int cache_add(struct mapent_cache *mc, struct map_source *ms, const char *key, const char *mapent, time_t age);
 int cache_update_offset(struct mapent_cache *mc, const char *mkey, const char *key, const char *mapent, time_t age);
+void cache_disable_negative(struct mapent *me);
+void cache_enable_negative(struct mapent *me);
 int cache_negative_expired(struct mapent *me);
 int cache_lookup_negative(struct mapent *me, const char *key);
 void cache_update_negative(struct mapent_cache *mc, struct map_source *ms, const char *key, time_t timeout);
@@ -551,6 +553,9 @@ struct kernel_mod_version {
 
 /* Flag to show we have mounted the offset mount trigger */
 #define MOUNT_FLAG_OFFSET_MOUNTED	0x2000
+
+/* Flag to show disable negative caching for the map entry */
+#define MOUNT_FLAG_DISABLE_NEGATIVE	0x4000
 
 struct autofs_point {
 	pthread_t thid;
