@@ -100,6 +100,7 @@
 - remove directory cleanup umount_multi().
 - always set ap for mnt_list entries.
 - improve handling of missing map entry for expire request.
+- don't open code negative update in lookup.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
