@@ -9,13 +9,13 @@ SRCS :=	lookup_file.c lookup_program.c  lookup_userhome.c \
 	lookup_multi.c lookup_hosts.c lookup_dir.c \
 	parse_sun.c parse_amd.c \
 	mount_generic.c  mount_nfs.c  mount_afs.c  mount_autofs.c \
-	mount_changer.c  mount_bind.c
+	mount_changer.c  mount_bind.c mount_cifs.c
 
 MODS :=	lookup_file.so lookup_program.so lookup_userhome.so \
 	lookup_multi.so lookup_hosts.so lookup_dir.so \
 	parse_sun.so parse_amd.so \
-	mount_generic.so mount_nfs.so mount_afs.so mount_autofs.so \
-	mount_changer.so mount_bind.so
+	mount_generic.so mount_nfs.so  mount_afs.so mount_autofs.so \
+	mount_changer.so mount_bind.so mount_cifs.so
 
 YACCSRC = amd_tok.c amd_parse.tab.c amd_parse.tab.h
 

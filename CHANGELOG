@@ -103,6 +103,7 @@
 - don't open code negative update in lookup.
 - make negative timeout check consistent.
 - add ability to disable negative cache.
+- add cifs mount module.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.

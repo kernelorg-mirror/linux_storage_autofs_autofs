@@ -27,7 +27,7 @@
 /* These filesystems are known not to work with the "generic" module */
 /* Note: starting with Samba 2.0.6, smbfs is handled generically.    */
 static char *not_generic[] = { "nfs", "userfs", "afs", "autofs",
-			       "changer", "bind", NULL
+			       "changer", "bind", "cifs", NULL
 };
 
 int do_mount(struct autofs_point *ap, const char *root, const char *name, int name_len,
