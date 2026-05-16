@@ -711,6 +711,17 @@ struct master_mapent *master_find_mapent(const char *path)
 	return NULL;
 }
 
+struct autofs_point *master_find_mapent_by_path(const char *path)
+{
+	struct autofs_point *ap = NULL;
+	struct master_mapent *entry;
+
+	entry = master_find_mapent(path);
+	if (entry)
+		ap = entry->ap;
+	return ap;
+}
+
 struct autofs_point *master_find_mapent_by_devid(dev_t devid)
 {
 	struct master *master = master_list;

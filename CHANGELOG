@@ -89,6 +89,7 @@
 - do_reconnect() expiry check of dclist BEFORE lookup using it.
 - fix mailing list subscription address.
 - fix table_lookup_ino() fd reference.
+- fix handling of direct mount path in command handler.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.

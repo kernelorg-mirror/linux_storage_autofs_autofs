@@ -1487,7 +1487,13 @@ static void handle_cmd_pipe_fifo_message(int fd)
 		return;
 	}
 
-	ap = master_find_mapent_by_devid(devid);
+	/* There's no "real" devid for the top level direct mount
+	 * container so we use -1.
+	 */
+	if (devid == -1)
+		ap = master_find_mapent_by_path("/-");
+	else
+		ap = master_find_mapent_by_devid(devid);
 	if (!ap) {
 		error(LOGOPT_ANY, "can't locate autofs_point for device id %ld.", devid);
 		return;
@@ -1548,7 +1554,14 @@ static int set_log_priority(const char *path, int priority)
 	if (!ops) {
 		fprintf(stderr, "Could not get ioctl ops\n");
 		return -1;
-	} else {
+	}
+
+	/* There's no "real" devid for the top level direct mount
+	 * container so we use -1.
+	 */
+	if (!strcmp(path, "/-"))
+		devid = -1;
+	else {
 		ret = ops->mount_device(LOGOPT_ANY, path, 0, &devid);
 		if (ret == -1 || ret == 0) {
 			fprintf(stderr,
