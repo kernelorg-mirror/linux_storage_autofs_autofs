@@ -431,14 +431,16 @@ int lookup_mount(struct autofs_point *ap, struct map_source *map, const char *na
 		/* Multi-mounts must be able to ignore offsets that have
 		 * been auto-mounted by NFS itself.
 		 */
-		if (!me->mapent)
+		if (!me->mapent) {
+			cache_unlock(mc);
 			return NSS_STATUS_SUCCESS;
-		pthread_cleanup_push(cache_lock_cleanup, mc);
+		}
 		mapent_len = strlen(me->mapent);
 		mapent = malloc(mapent_len + 1);
-		if (mapent)
+		if (mapent) {
 			strcpy(mapent, me->mapent);
-		pthread_cleanup_pop(0);
+			mapent[mapent_len] = 0;
+		}
 	}
 	cache_unlock(mc);
 

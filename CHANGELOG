@@ -92,6 +92,7 @@
 - fix handling of direct mount path in command handler.
 - fix useless complexity in get_proximity().
 - fix buffer overflow in prepend_opt().
+- fix lookup_hosts module leaks read lock on early return.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
