@@ -91,6 +91,7 @@
 - fix table_lookup_ino() fd reference.
 - fix handling of direct mount path in command handler.
 - fix useless complexity in get_proximity().
+- fix buffer overflow in prepend_opt().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
