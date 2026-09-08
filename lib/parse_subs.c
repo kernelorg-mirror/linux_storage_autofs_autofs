@@ -41,9 +41,6 @@ static int volatile ifc_last_len = 0;
 #define MASK_B  0xFFFF0000
 #define MASK_C  0xFFFFFF00
 
-/* Get numeric value of the n bits starting at position p */
-#define getbits(x, p, n)	((x >> (p + 1 - n)) & ~(~0 << n))
-
 #define EXPAND_LEADING_SLASH	0x0001
 #define EXPAND_TRAILING_SLASH	0x0002
 #define EXPAND_LEADING_DOT	0x0004
@@ -362,11 +359,11 @@ unsigned int get_proximity(struct sockaddr *host_addr)
 			 * Bit position 29 == 0 => class C.
 			 */
 
-			if (!getbits(ia, 31, 1))
+			if (!(ia & (1 << 31)))
 				mask = MASK_A;
-			else if (!getbits(ia, 30, 1))
+			else if (!(ia & (1 << 30)))
 				mask = MASK_B;
-			else if (!getbits(ia, 29, 1))
+			else if (!(ia & (1 << 29)))
 				mask = MASK_C;
 			else
 				break;
