@@ -141,8 +141,9 @@ int mount_mount(struct autofs_point *ap, const char *root, const char *name,
 			else if (_strncmp("hosts", cp, 5) == 0)
 				hosts = 1;
 			else if (_strncmp("timeout=", cp, 8) == 0) {
-				char *val = strchr(cp, '=');
+				const char *val = strchr(cp, '=');
 				unsigned tout;
+
 				if (val) {
 					int ret = sscanf(cp, "timeout=%u", &tout);
 					if (ret)

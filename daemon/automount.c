@@ -502,7 +502,7 @@ static int umount_subtree_mounts(struct autofs_point *ap, const char *path, unsi
 
 	me = lookup_source_mapent(ap, path, LKP_DISTINCT);
 	if (!me) {
-		char *ind_key;
+		const char *ind_key;
 
 		ind_key = strrchr(path, '/');
 		if (ind_key)

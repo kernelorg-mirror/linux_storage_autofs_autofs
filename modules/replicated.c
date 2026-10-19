@@ -1111,9 +1111,9 @@ static int add_local_path(struct host **hosts, const char *path)
 	return 1;
 }
 
-static char *seek_delim(const char *s)
+static char *seek_delim(char *s)
 {
-	const char *p = s;
+	char *p = s;
 	char *delim;
 
 	delim = strpbrk(p, "(, \t:");

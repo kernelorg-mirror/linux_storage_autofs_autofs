@@ -829,8 +829,8 @@ int span_space(const char *str, unsigned int maxlen)
 
 char *sanitize_path(const char *path, int origlen, unsigned int type, unsigned int logopt)
 {
-	char *slash, *cp, *s_path;
-	const char *scp;
+	char *cp, *s_path;
+	const char *slash, *scp;
 	int len = origlen;
 	unsigned int seen_slash = 0, quote = 0, dquote = 0;
 
@@ -977,7 +977,7 @@ char *merge_options(const char *opt1, const char *opt2)
 	resultlen = 0;
 	tok = strtok_r(str, ",", &ptr);
 	while (tok) {
-		const char *this = (const char *) tok;
+		char *this = tok;
 		char *eq = strchr(this, '=');
 		size_t this_len = strlen(this);
 
