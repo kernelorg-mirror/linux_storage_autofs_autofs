@@ -284,6 +284,10 @@ master_add_map_source(struct master_mapent *entry,
 
 	master_source_unlock(entry);
 
+	status = pthread_mutex_init(&source->ref_mutex, NULL);
+	if (status)
+		fatal(status);
+
 	status = pthread_rwlock_init(&source->module_lock, NULL);
 	if (status)
 		fatal(status);
@@ -366,10 +370,13 @@ master_get_map_source(struct master_mapent *entry,
 {
 	struct map_source *source = NULL;
 
-	master_source_writelock(entry);
+	master_source_readlock(entry);
 	source = __master_find_map_source(entry, type, format, argc, argv);
-	if (source)
+	if (source) {
+		source_ref_lock(source);
 		source->ref++;
+		source_ref_unlock(source);
+	}
 	master_source_unlock(entry);
 
 	return source;
@@ -417,6 +424,10 @@ static void __master_free_map_source(struct map_source *source, unsigned int fre
 		}
 		source->instance = NULL;
 	}
+
+	status = pthread_mutex_destroy(&source->ref_mutex);
+	if (status)
+		fatal(status);
 
 	status = pthread_rwlock_destroy(&source->module_lock);
 	if (status)
@@ -626,6 +637,30 @@ void send_map_update_request(struct autofs_point *ap)
 
 	st_add_task(ap, ST_READMAP);
 
+	return;
+}
+
+void source_ref_lock(struct map_source *source)
+{
+	int status;
+
+	status = pthread_mutex_lock(&source->ref_mutex);
+	if (status) {
+		logmsg("map source write lock failed");
+		fatal(status);
+	}
+	return;
+}
+
+void source_ref_unlock(struct map_source *source)
+{
+	int status;
+
+	status = pthread_mutex_unlock(&source->ref_mutex);
+	if (status) {
+		logmsg("map source unlock failed");
+		fatal(status);
+	}
 	return;
 }
 

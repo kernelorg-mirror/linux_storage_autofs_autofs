@@ -24,6 +24,7 @@
 
 struct map_source {
 	unsigned int ref;
+	pthread_mutex_t ref_mutex;
 	unsigned int flags;
 	char *type;
 	char *format;
@@ -90,6 +91,8 @@ struct map_source *
 master_add_map_source(struct master_mapent *, char *, char *, time_t, int, const char **);
 struct map_source *
 master_find_map_source(struct master_mapent *, const char *, const char *, int, const char **);
+void source_ref_lock(struct map_source *);
+void source_ref_unlock(struct map_source *);
 struct map_source *
 master_get_map_source(struct master_mapent *, const char *, const char *, int, const char **);
 void master_free_map_source(struct map_source *, unsigned int);

@@ -106,6 +106,7 @@
 - add cifs mount module.
 - refactor mount_nfs.c:mount_mount().
 - fix a couple of compile warnings.
+- fix map source deadlock for recursive submounts.
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
