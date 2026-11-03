@@ -776,7 +776,7 @@ struct autofs_point *master_find_mapent_by_devid(dev_t devid)
 			break;
 		}
 
-		ap = mnt_find_submount_by_devid(&entry->ap->submounts, devid);
+		ap = mnt_find_submount_by_devid(&entry->ap->mounts, &entry->ap->submounts, devid);
 		if (ap)
 			break;
 	}

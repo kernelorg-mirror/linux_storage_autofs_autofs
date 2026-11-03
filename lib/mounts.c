@@ -1113,35 +1113,46 @@ struct mnt_list *mnts_find_submount(const char *path)
 	return NULL;
 }
 
-static struct autofs_point *__mnt_find_submount_by_devid(struct list_head *submounts, dev_t devid)
+static struct autofs_point *__mnt_find_submount_by_devid(struct list_head *mounts, struct list_head *submounts, dev_t devid)
 {
 	struct autofs_point *ap = NULL;
+	struct mnt_list *this;
 	struct list_head *p;
 
-	list_for_each(p, submounts) {
-		struct mnt_list *this;
+	if (mounts) {
+		list_for_each(p, mounts) {
+			this = list_entry(p, struct mnt_list, mount);
 
-		this = list_entry(p, struct mnt_list, submount);
-
-		if (this->ap->dev == devid) {
-			ap = this->ap;
-			break;
+			ap = __mnt_find_submount_by_devid(&this->ap->mounts, &this->ap->submounts, devid);
+			if (ap)
+				goto out;
 		}
-
-		ap = __mnt_find_submount_by_devid(&this->ap->submounts, devid);
-		if (ap)
-			break;
 	}
 
+	if (submounts) {
+		list_for_each(p, submounts) {
+			this = list_entry(p, struct mnt_list, submount);
+
+			if (this->ap->dev == devid) {
+				ap = this->ap;
+				break;
+			}
+
+			ap = __mnt_find_submount_by_devid(&this->ap->mounts, &this->ap->submounts, devid);
+			if (ap)
+				goto out;
+		}
+	}
+out:
 	return ap;
 }
 
-struct autofs_point *mnt_find_submount_by_devid(struct list_head *submounts, dev_t devid)
+struct autofs_point *mnt_find_submount_by_devid(struct list_head *mounts, struct list_head *submounts, dev_t devid)
 {
 	struct autofs_point *ap = NULL;
 
 	mnts_hash_mutex_lock();
-	ap = __mnt_find_submount_by_devid(submounts, devid);
+	ap = __mnt_find_submount_by_devid(mounts, submounts, devid);
 	mnts_hash_mutex_unlock();
 
 	return ap;

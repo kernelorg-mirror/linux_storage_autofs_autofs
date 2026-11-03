@@ -110,6 +110,7 @@
 - fix master_notify_submount() return.
 - fix thinko in __mnt_find_submount_by_devid().
 - fix setting submount autofs_point in mnts_add_submount().
+- improve function mnt_find_submount_by_devid().
 
 02/11/2023 autofs-5.1.9
 - fix kernel mount status notification.
