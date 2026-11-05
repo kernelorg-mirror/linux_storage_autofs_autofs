@@ -1284,6 +1284,7 @@ int master_notify_submount(struct autofs_point *ap, const char *path, enum state
 		st_mutex_lock();
 		found = this->ap;
 		if (!found || found->state == ST_SHUTDOWN) {
+			ret = 0;
 			this = NULL;
 			st_mutex_unlock();
 			goto done;
