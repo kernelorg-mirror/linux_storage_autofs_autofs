@@ -1149,27 +1149,19 @@ struct autofs_point *mnt_find_submount_by_devid(struct list_head *submounts, dev
 
 struct mnt_list *mnts_add_submount(struct autofs_point *ap)
 {
-	struct mnt_list *this;
+	struct mnt_list *this = NULL;
 
 	mnts_hash_mutex_lock();
 	this = mnts_get_mount(ap->path);
 	if (this) {
-		if (!this->ap)
+		if (!this->ap || this->ap != ap)
 			this->ap = ap;
-		else if (this->ap != ap ||
-			 this->ap->parent != ap->parent) {
-			__mnts_put_mount(this);
-			mnts_hash_mutex_unlock();
-			error(ap->logopt,
-			      "conflict with submount owner: %s", ap->path);
-			goto fail;
-		}
 		this->flags |= MNTS_AUTOFS;
 		if (list_empty(&this->submount))
 			list_add_tail(&this->submount, &ap->parent->submounts);
 	}
 	mnts_hash_mutex_unlock();
-fail:
+
 	return this;
 }
 
