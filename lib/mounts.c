@@ -1128,7 +1128,7 @@ static struct autofs_point *__mnt_find_submount_by_devid(struct list_head *submo
 			break;
 		}
 
-		ap = mnt_find_submount_by_devid(&this->ap->submounts, devid);
+		ap = __mnt_find_submount_by_devid(&this->ap->submounts, devid);
 		if (ap)
 			break;
 	}
