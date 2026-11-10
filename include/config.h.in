@@ -24,19 +24,19 @@
 /* define if you have E4FSCK */
 #undef HAVE_E4FSCK
 
-/* Define to 1 if you have the `getrpcbyname' function. */
+/* Define to 1 if you have the 'getrpcbyname' function. */
 #undef HAVE_GETRPCBYNAME
 
-/* Define to 1 if you have the `getservbyname' function. */
+/* Define to 1 if you have the 'getservbyname' function. */
 #undef HAVE_GETSERVBYNAME
 
-/* Define to 1 if you have the `innetgr' function. */
+/* Define to 1 if you have the 'innetgr' function. */
 #undef HAVE_INNETGR
 
 /* Define to 1 if you have the <inttypes.h> header file. */
 #undef HAVE_INTTYPES_H
 
-/* Define to 1 if you have the `krb5_principal_get_realm' function. */
+/* Define to 1 if you have the 'krb5_principal_get_realm' function. */
 #undef HAVE_KRB5_PRINCIPAL_GET_REALM
 
 /* Define to 1 if you have the `ldap_create_page_control' function. */
@@ -60,7 +60,7 @@
 /* define if the umount command supports the -c option */
 #undef HAVE_NO_CANON_UMOUNT
 
-/* Define to 1 if you have the `pipe2' function. */
+/* Define to 1 if you have the 'pipe2' function. */
 #undef HAVE_PIPE2
 
 /* define if the mount command supports the -s option */
@@ -144,7 +144,7 @@
 /* define if you have YACC */
 #undef PATH_YACC
 
-/* Define to 1 if all of the C90 standard headers exist (not just the ones
+/* Define to 1 if all of the C89 standard headers exist (not just the ones
    required in a freestanding environment). This macro is provided for
    backward compatibility; new code need not use it. */
 #undef STDC_HEADERS
