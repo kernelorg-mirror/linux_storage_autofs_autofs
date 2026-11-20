@@ -613,10 +613,14 @@ void send_map_update_request(struct autofs_point *ap)
 	struct map_source *map;
 	int status, need_update = 0;
 
+	/* Don't bother if there are no maps. */
+	if (!ap->entry->maps)
+		return;
+
 	/* Don't send an update request if the primary map is the
 	 * "hosts" map.
 	 */
-	if (!strcmp(ap->entry->maps->type, "hosts"))
+	if (ap->entry->maps->type && !strcmp(ap->entry->maps->type, "hosts"))
 		return;
 
 	status = pthread_mutex_lock(&instance_mutex);
@@ -1513,7 +1517,8 @@ void check_update_map_sources(struct master_mapent *entry, int readall)
 		/* Don't send an update request if the primary map is
 		 * the "hosts" map.
 		 */
-		if (strcmp(ap->entry->maps->type, "hosts"))
+		if (entry->maps &&
+		   (!entry->maps->type || strcmp(entry->maps->type, "hosts")))
 			st_add_task(ap, ST_READMAP);
 	}
 

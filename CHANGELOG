@@ -1,3 +1,5 @@
+- fix map type check when reading master map.
+
 10/11/2026 autofs-5.2.0
 - Update configure script.
 - fix ldap_parse_page_control() check.
