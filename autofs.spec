@@ -22,7 +22,7 @@
 
 Summary: A tool from automatically mounting and umounting filesystems.
 Name: autofs
-%define version 5.2.0
+%define version 5.2.1
 %define release 1
 Version: %{version}
 Release: %{release}
@@ -216,6 +216,9 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Tue Dec 08 2026 Ian Kent <raven@themaw.net>
+- Update package to version 5.2.1.
+
 * Tue Nov 10 2026 Ian Kent <raven@themaw.net>
 - Update package to version 5.2.0.
 

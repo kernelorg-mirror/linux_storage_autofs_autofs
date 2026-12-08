@@ -605,7 +605,7 @@ PACKAGE_STRING=''
 PACKAGE_BUGREPORT=''
 PACKAGE_URL=''
 
-ac_unique_file=".autofs-5.2.0"
+ac_unique_file=".autofs-5.2.1"
 ac_default_prefix=/usr
 # Factoring default headers for most tests.
 ac_includes_default="\
